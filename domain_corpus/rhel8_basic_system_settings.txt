@@ -1,0 +1,3700 @@
+
+----- page 5 -----
+Table of Contents
+PROVIDING FEEDBACK ON RED HAT DOCUMENTATION
+CHAPTER 1. CONFIGURING AND MANAGING BASIC NETWORK ACCESS
+1.1. CONFIGURING THE NETWORK AND HOST NAME IN THE GRAPHICAL INSTALLATION MODE
+1.2. CONFIGURING AN ETHERNET CONNECTION BY USING NMCLI
+1.3. CONFIGURING AN ETHERNET CONNECTION BY USING NMTUI
+1.4. CONFIGURING AN ETHERNET CONNECTION WITH A DYNAMIC IP ADDRESS BY USING THE NETWORK
+RHEL SYSTEM ROLE WITH AN INTERFACE NAME
+1.5. ADDITIONAL RESOURCES
+CHAPTER 2. REGISTERING THE SYSTEM AND MANAGING SUBSCRIPTIONS
+2.1. REGISTERING A SYSTEM BY USING THE COMMAND LINE
+2.2. REGISTERING A SYSTEM BY USING THE WEB CONSOLE
+2.3. REGISTERING A SYSTEM IN THE GNOME DESKTOP ENVIRONMENT
+2.4. REGISTERING RHEL 8 USING THE INSTALLER GUI
+CHAPTER 3. ACCESSING THE RED HAT SUPPORT
+3.1. USING THE SOSREPORT UTILITY TO COLLECT DIAGNOSTIC INFORMATION ABOUT A SYSTEM TO
+ATTACH IT TO A SUPPORT TICKET
+CHAPTER 4. CHANGING BASIC ENVIRONMENT SETTINGS
+4.1. CONFIGURING THE DATE AND TIME
+4.1.1. Manually configuring the date, time, and timezone settings
+4.2. CONFIGURING TIME SETTINGS BY USING THE WEB CONSOLE
+4.3. CONFIGURING THE SYSTEM LOCALE
+4.4. CONFIGURING THE KEYBOARD LAYOUT
+4.5. CHANGING THE FONT SIZE IN TEXT CONSOLE MODE
+CHAPTER 5. USING SECURE COMMUNICATIONS BETWEEN TWO SYSTEMS WITH OPENSSH
+5.1. GENERATING SSH KEY PAIRS
+5.2. SETTING KEY-BASED AUTHENTICATION AS THE ONLY METHOD ON AN OPENSSH SERVER
+5.3. CACHING YOUR SSH CREDENTIALS BY USING SSH-AGENT
+5.4. AUTHENTICATING BY SSH KEYS STORED ON A SMART CARD
+5.5. ADDITIONAL RESOURCES
+CHAPTER 6. CONFIGURING LOGGING
+6.1. CONFIGURING A REMOTE LOGGING SOLUTION
+6.1.1. The Rsyslog logging service
+6.1.2. Installing Rsyslog documentation
+6.1.3. Configuring a server for remote logging over TCP
+6.1.4. Configuring remote logging to a server over TCP
+6.1.5. Configuring TLS-encrypted remote logging
+6.1.6. Configuring a server for receiving remote logging information over UDP
+6.1.7. Configuring remote logging to a server over UDP
+6.1.8. Load balancing helper in Rsyslog
+6.1.9. Configuring reliable remote logging
+6.1.10. Supported Rsyslog modules
+6.1.11. Configuring the netconsole service to log kernel messages to a remote host
+6.1.12. Additional resources
+6.2. USING THE LOGGING SYSTEM ROLE
+6.2.1. Filtering local log messages by using the logging RHEL system role
+6.2.2. Applying a remote logging solution by using the logging RHEL system role
+6.2.3. Using the logging RHEL system role with TLS
+Table of Contents
+
+----- page 6 -----
+6.2.3.1. Configuring client logging with TLS
+6.2.3.2. Configuring server logging with TLS
+6.2.4. Using the logging RHEL system roles with RELP
+6.2.4.1. Configuring client logging with RELP
+6.2.4.2. Configuring server logging with RELP
+6.2.5. Additional resources
+CHAPTER 7. TROUBLESHOOTING PROBLEMS BY USING LOG FILES
+7.1. SERVICES HANDLING SYSLOG MESSAGES
+7.2. LOG FILES STORING SYSLOG MESSAGES
+7.3. VIEWING LOGS USING THE COMMAND LINE
+7.4. REVIEWING LOGS IN THE WEB CONSOLE
+7.4.1. Reviewing logs in the web console
+7.4.2. Filtering logs in the web console
+7.4.3. Text search options for filtering logs in the web console
+7.4.4. Using a text search box to filter logs in the web console
+7.4.5. Options for logs filtering
+7.5. ADDITIONAL RESOURCES
+CHAPTER 8. MANAGING USERS AND GROUPS
+8.1. INTRODUCTION TO MANAGING USER AND GROUP ACCOUNTS
+8.1.1. Introduction to users and groups
+8.1.2. Configuring reserved user and group IDs
+8.1.3. User private groups
+8.2. GETTING STARTED WITH MANAGING USER ACCOUNTS
+8.2.1. Managing accounts and groups using command line tools
+8.3. MANAGING USERS FROM THE COMMAND LINE
+8.3.1. Adding a new user from the command line
+8.3.2. Adding a new group from the command line
+8.3.3. Adding a user to a supplementary group from the command line
+8.3.4. Creating a group directory
+8.3.5. Removing a user on the command line
+8.4. MANAGING USER ACCOUNTS IN THE WEB CONSOLE
+8.4.1. Adding new accounts by using the web console
+8.4.2. Enforcing password expiration in the web console
+8.5. EDITING USER GROUPS USING THE COMMAND LINE
+8.5.1. Primary and supplementary user groups
+8.5.2. Listing the primary and supplementary groups of a user
+8.5.3. Changing the primary group of a user
+8.5.4. Adding a user to a supplementary group from the command line
+8.5.5. Removing a user from a supplementary group
+8.5.6. Changing all of the supplementary groups of a user
+8.6. CHANGING AND RESETTING THE ROOT PASSWORD
+8.6.1. Changing the root password as the root user
+8.6.2. Changing or resetting the forgotten root password as a non-root user
+8.6.3. Resetting the root password
+CHAPTER 9. MANAGING SUDO ACCESS
+9.1. USER AUTHORIZATIONS IN SUDOERS
+9.2. ADDING A SUDO RULE TO ALLOW MEMBERS OF A GROUP TO EXECUTE COMMANDS AS ROOT
+9.3. ENABLING UNPRIVILEGED USERS TO RUN CERTAIN COMMANDS
+CHAPTER 10. MANAGING FILE SYSTEM PERMISSIONS
+10.1. MANAGING FILE PERMISSIONS
+
+----- page 7 -----
+10.1.1. Base file permissions
+10.1.2. User file-creation mode mask
+10.1.3. Default file permissions
+10.1.4. Changing file permissions using symbolic values
+10.1.5. Changing file permissions using octal values
+10.2. MANAGING THE ACCESS CONTROL LIST
+10.2.1. Setting the Access Control List
+10.2.2. Interaction between ACLs and standard file permissions
+10.2.2.1. The ACL mask and the ls command
+10.2.2.2. The behavior of chmod on ACL-enabled files
+10.3. MANAGING THE UMASK
+10.3.1. Displaying the current value of the umask
+10.3.2. Setting the umask using symbolic values
+10.3.3. Setting the umask using octal values
+10.3.4. Changing the default umask for the non-login shell
+10.3.5. Changing the default umask for the login shell
+10.3.6. Changing the default umask for a specific user
+10.3.7. Setting default permissions for newly created home directories
+CHAPTER 11. MANAGING SYSTEMD
+11.1. MANAGING SYSTEM SERVICES WITH SYSTEMCTL
+11.1.1. Listing system services
+11.1.2. Displaying system service status
+11.1.3. Starting and stopping a systemd unit
+11.1.4. Stopping a system service
+11.1.5. Restarting and Reload a system service
+11.1.6. Enabling a system service to start at boot
+11.1.7. Disabling a system service to start at boot
+11.2. BOOTING INTO A TARGET SYSTEM STATE
+11.2.1. Target unit files
+11.2.2. Changing the default target to boot into
+11.2.3. Changing the current target
+11.2.4. Switching to rescue mode on a running system
+11.2.5. Troubleshooting the boot process
+11.3. SHUTTING DOWN, SUSPENDING, AND HIBERNATING THE SYSTEM
+11.3.1. System shutdown
+11.3.2. Scheduling a system shutdown
+11.3.3. Shutting down the system using the systemctl command
+11.3.4. Restarting the system
+11.3.5. Optimizing power consumption by suspending and hibernating the system
+11.3.6. Changing the power button behavior
+11.3.6.1. Changing the behavior of the power button when pressing the button and GNOME is not running
+11.3.6.2. Changing the behavior of the power button when pressing the button and GNOME is running
+11.4. SYSTEMD UNIT FILES LOCATIONS
+CHAPTER 12. CONFIGURING TIME SYNCHRONIZATION
+12.1. INTRODUCTION TO CHRONY SUITE
+12.2. USING CHRONYC TO CONTROL CHRONYD
+12.3. MIGRATING TO CHRONY
+12.3.1. Migration script
+12.4. USING CHRONY
+12.4.1. Managing chrony
+12.4.2. Checking if chrony is synchronized
+Table of Contents
+
+----- page 8 -----
+12.4.3. Manually adjusting the System Clock
+12.4.4. Disabling a chrony dispatcher script
+12.4.5. Setting up chrony in an isolated network
+12.4.6. Configuring remote monitoring access
+12.4.7. Monitoring NTP clients
+12.4.8. Managing time synchronization using RHEL system roles
+12.4.9. Additional resources
+12.5. CHRONY WITH HW TIMESTAMPING
+12.5.1. Verifying support for hardware timestamping
+12.5.2. Enabling hardware timestamping
+12.5.3. Configuring PTP-NTP bridge
+12.6. ACHIEVING SOME SETTINGS PREVIOUSLY SUPPORTED BY NTP IN CHRONY
+12.6.1. Monitoring by ntpq and ntpdc
+12.6.2. Using authentication mechanism based on public key cryptography
+12.6.3. Using ephemeral symmetric associations
+12.6.4. multicast/broadcast client
+12.7. OVERVIEW OF NETWORK TIME SECURITY (NTS) IN CHRONY
+12.7.1. Enabling Network Time Security (NTS) on a client
+12.7.2. Enabling Network Time Security (NTS) on a time server
+CHAPTER 13. USING LANGPACKS
+13.1. CHECKING LANGUAGES THAT PROVIDE LANGPACKS
+13.2. WORKING WITH RPM WEAK DEPENDENCY-BASED LANGPACKS
+13.2.1. Listing already installed language support
+13.2.2. Checking the availability of language support
+13.2.3. Listing packages installed for a language
+13.2.4. Installing language support
+13.2.5. Removing language support
+13.3. SAVING DISK SPACE BY USING GLIBC-LANGPACK-<LOCALE_CODE>
+CHAPTER 14. DUMPING A CRASHED KERNEL FOR LATER ANALYSIS
+14.1. WHAT IS KDUMP
+14.2. CONFIGURING KDUMP MEMORY USAGE AND TARGET LOCATION IN WEB CONSOLE
+14.3. KDUMP USING RHEL SYSTEM ROLES
+14.4. ADDITIONAL RESOURCES
+CHAPTER 15. RECOVERING AND RESTORING A SYSTEM
+15.1. SETTING UP REAR AND MANUALLY CREATING A BACKUP
+15.2. USING A REAR RESCUE IMAGE ON THE 64-BIT IBM Z ARCHITECTURE
+15.3. RECOVERING YOUR SYSTEM BY USING REAR
+15.4. MODIFYING THE CONTENT OF THE REAR BACKUP
+CHAPTER 16. INSTALLING AND USING DYNAMIC PROGRAMMING LANGUAGES
+16.1. INTRODUCTION TO PYTHON
+16.1.1. Python versions
+16.1.2. Notable differences between Python versions
+16.2. INSTALLING AND USING PYTHON
+16.2.1. Installing Python 3
+16.2.2. Installing additional Python 3 packages
+16.2.3. Installing additional Python 3 tools for developers
+16.2.4. Migrating from Python 2 to Python 3
+16.2.5. Using Python
+16.3. CONFIGURING THE UNVERSIONED PYTHON
+16.3.1. Configuring the unversioned python command directly
+
+----- page 9 -----
+16.3.2. Configuring the unversioned python command to the required Python version interactively
+16.3.3. Additional resources
+16.4. PACKAGING PYTHON 3 RPMS
+16.4.1. The spec file description for a Python package
+16.4.2. Common macros for Python 3 RPMs
+16.4.3. Automatic provides for Python RPMs
+16.5. HANDLING INTERPRETER DIRECTIVES IN PYTHON SCRIPTS
+16.5.1. Modifying interpreter directives in Python scripts
+16.5.2. Changing /usr/bin/python3 interpreter directives in your custom packages
+16.6. USING THE PHP SCRIPTING LANGUAGE
+16.6.1. Installing the PHP scripting language
+16.6.2. Using the PHP scripting language with a web server
+16.6.2.1. Using PHP with the Apache HTTP Server
+16.6.2.2. Using PHP with the nginx web server
+16.6.3. Running a PHP script using the command line
+16.6.4. Additional resources
+16.7. GETTING STARTED WITH TCL/TK
+16.7.1. Introduction to Tcl/Tk
+16.7.2. Notable changes in Tcl/Tk 8.6
+16.7.3. Migrating to Tcl/Tk 8.6
+16.7.3.1. Migration path for developers of Tcl extensions
+16.7.3.2. Migration path for users scripting their tasks with Tcl/Tk
+Table of Contents
+
+----- page 25 -----
+6. Click Register.
+Verification
+Check details of your subscription in the Hybrid Cloud Console.
+2.3. REGISTERING A SYSTEM IN THE GNOME DESKTOP
+ENVIRONMENT
+Subscriptions cover products installed on Red Hat Enterprise Linux, including the operating system
+itself. If you have not registered the system, you have no access to the RHEL repositories. You cannot
+install software updates such as security, bug fixes. Even if you have a self-support subscription, it grants
+access to the knowledge base while more resources remain unavailable in the lack of subscriptions.
+Follow the steps in this procedure to enroll the system with your Red Hat account.
+Prerequisites
+You have created a Red Hat account .
+You are a root user and logged in to the GNOME desktop environment. For details, see Register
+and subscribe RHEL system to Red Hat Subscription Manager.
+Procedure
+1. Open the system menu, which is accessible from the upper-right screen corner, and click the
+Settings icon.
+2. In the Details → About section, click Register.
+3. Select Registration Server.
+4. If you are not using the Red Hat server, enter the server address in the URL field.
+5. In the Registration Type menu, select Red Hat Account.
+
+----- page 26 -----
+6. Under Registration Details:
+Enter your Red Hat account user name in the Login field.
+Enter your Red Hat account password in the Password field.
+Enter the name of your organization in the Organization field.
+7. Click Register.
+2.4. REGISTERING RHEL 8 USING THE INSTALLER GUI
+You can register a Red Hat Enterprise Linux 8 by using the RHEL installer GUI.
+Prerequisites
+You have a valid user account on the Red Hat Customer Portal. See the Create a Red Hat Login
+page.
+You have a valid Activation Key and Organization id.
+Procedure
+1. From the Installation Summary screen, under Software, click Connect to Red Hat.
+2. Authenticate your Red Hat account using the Account or Activation Key option.
+3. Optional: In the Set System Purpose field select the Role, SLA, and Usage attribute that you
+want to set from the drop-down menu.
+At this point, your Red Hat Enterprise Linux 8 system has been successfully registered.
+
+----- page 38 -----
+Most services in Red Hat Enterprise Linux log status messages, warnings, and errors. You can use the
+rsyslogd service to log these entries to local files or to a remote logging server.
+6.1. CONFIGURING A REMOTE LOGGING SOLUTION
+To ensure that logs from various machines in your environment are recorded centrally on a logging
+server, you can configure the Rsyslog application to record logs that fit specific criteria from the client
+system to the server.
+6.1.1. The Rsyslog logging service
+The Rsyslog application, in combination with the systemd-journald service, provides local and remote
+logging support in Red Hat Enterprise Linux. The rsyslogd daemon continuously reads syslog
+messages received by the systemd-journald service from the Journal. rsyslogd then filters and
+processes these syslog events and records them to rsyslog log files or forwards them to other services
+according to its configuration.
+The rsyslogd daemon also provides extended filtering, encryption protected relaying of messages,
+input and output modules, and support for transportation using the TCP and UDP protocols.
+In /etc/rsyslog.conf, which is the main configuration file for rsyslog, you can specify the rules according
+to which rsyslogd handles the messages. Generally, you can classify messages by their source and topic
+(facility) and urgency (priority), and then assign an action that should be performed when a message fits
+these criteria.
+In /etc/rsyslog.conf, you can also see a list of log files maintained by rsyslogd. Most log files are
+located in the /var/log/ directory. Some applications, such as httpd and samba, store their log files in a
+subdirectory within /var/log/.
+Additional resources
+rsyslogd(8) and rsyslog.conf(5) man pages on your system
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+6.1.2. Installing Rsyslog documentation
+The Rsyslog application has extensive online documentation that is available at
+https://www.rsyslog.com/doc/, but you can also install the rsyslog-doc documentation package locally.
+Prerequisites
+You have activated the AppStream repository on your system.
+You are authorized to install new packages using sudo.
+Procedure
+Install the rsyslog-doc package:
+
+----- page 39 -----
+# yum install rsyslog-doc
+Verification
+Open the /usr/share/doc/rsyslog/html/index.html file in a browser of your choice, for example:
+$ firefox /usr/share/doc/rsyslog/html/index.html &
+6.1.3. Configuring a server for remote logging over TCP
+The Rsyslog application enables you to both run a logging server and configure individual systems to
+send their log files to the logging server. To use remote logging through TCP, configure both the server
+and the client. The server collects and analyzes the logs sent by one or more client systems.
+With the Rsyslog application, you can maintain a centralized logging system where log messages are
+forwarded to a server over the network. To avoid message loss when the server is not available, you can
+configure an action queue for the forwarding action. This way, messages that failed to be sent are stored
+locally until the server is reachable again. Note that such queues cannot be configured for connections
+using the UDP protocol.
+The omfwd plug-in provides forwarding over UDP or TCP. The default protocol is UDP. Because the
+plug-in is built in, it does not have to be loaded.
+By default, rsyslog uses TCP on port 514.
+Prerequisites
+Rsyslog is installed on the server system.
+You are logged in as root on the server.
+The policycoreutils-python-utils package is installed for the optional step using the
+semanage command.
+The firewalld service is running.
+Procedure
+1. Optional: To use a different port for rsyslog traffic, add the syslogd_port_t SELinux type to
+port. For example, enable port 30514:
+# semanage port -a -t syslogd_port_t -p tcp 30514
+2. Optional: To use a different port for rsyslog traffic, configure firewalld to allow incoming
+rsyslog traffic on that port. For example, allow TCP traffic on port 30514:
+# firewall-cmd --zone=<zone-name> --permanent --add-port=30514/tcp
+success
+# firewall-cmd --reload
+3. Create a new file in the /etc/rsyslog.d/ directory named, for example, remotelog.conf, and
+insert the following content:
+
+----- page 40 -----
+# Define templates before the rules that use them
+# Per-Host templates for remote systems
+template(name="TmplAuthpriv" type="list") {
+constant(value="/var/log/remote/auth/")
+property(name="hostname")
+constant(value="/")
+property(name="programname" SecurePath="replace")
+constant(value=".log")
+}
+template(name="TmplMsg" type="list") {
+constant(value="/var/log/remote/msg/")
+property(name="hostname")
+constant(value="/")
+property(name="programname" SecurePath="replace")
+constant(value=".log")
+}
+# Provides TCP syslog reception
+module(load="imtcp")
+# Adding this ruleset to process remote messages
+ruleset(name="remote1"){
+authpriv.* action(type="omfile" DynaFile="TmplAuthpriv")
+*.info;mail.none;authpriv.none;cron.none
+action(type="omfile" DynaFile="TmplMsg")
+}
+input(type="imtcp" port="30514" ruleset="remote1")
+4. Save the changes to the /etc/rsyslog.d/remotelog.conf file.
+5. Test the syntax of the /etc/rsyslog.conf file:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-2.el8, config validation run...
+rsyslogd: End of config validation run. Bye.
+6. Make sure the rsyslog service is running and enabled on the logging server:
+# systemctl status rsyslog
+7. Restart the rsyslog service.
+# systemctl restart rsyslog
+8. Optional: If rsyslog is not enabled, ensure the rsyslog service starts automatically after reboot:
+# systemctl enable rsyslog
+Your log server is now configured to receive and store log files from the other systems in your
+environment.
+Additional resources
+
+----- page 41 -----
+Additional resources
+rsyslogd(8), rsyslog.conf(5), semanage(8), and firewall-cmd(1) man pages on your system
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+6.1.4. Configuring remote logging to a server over TCP
+You can configure a system for forwarding log messages to a server over the TCP protocol. The omfwd
+plug-in provides forwarding over UDP or TCP. The default protocol is UDP. Because the plug-in is built
+in, you do not have to load it.
+Prerequisites
+The rsyslog package is installed on the client systems that should report to the server.
+You have configured the server for remote logging.
+The specified port is permitted in SELinux and open in firewall.
+The system contains the policycoreutils-python-utils package, which provides the semanage
+command for adding a non-standard port to the SELinux configuration.
+Procedure
+1. Create a new file in the /etc/rsyslog.d/ directory named, for example, 10-remotelog.conf, and
+insert the following content:
+*.* action(type="omfwd"
+queue.type="linkedlist"
+queue.filename="example_fwd"
+action.resumeRetryCount="-1"
+queue.saveOnShutdown="on"
+target="example.com" port="30514" protocol="tcp"
+)
+Where:
+The queue.type="linkedlist" setting enables a LinkedList in-memory queue,
+The queue.filename setting defines a disk storage. The backup files are created with the
+example_fwd prefix in the working directory specified by the preceding global
+workDirectory directive.
+The action.resumeRetryCount -1 setting prevents rsyslog from dropping messages when
+retrying to connect if server is not responding,
+The queue.saveOnShutdown="on" setting saves in-memory data if rsyslog shuts down.
+The last line forwards all received messages to the logging server. Port specification is
+optional.
+With this configuration, rsyslog sends messages to the server but keeps messages in
+memory if the remote server is not reachable. A file on disk is created only if rsyslog runs
+out of the configured memory queue space or needs to shut down, which benefits the
+
+----- page 42 -----
+system performance.
+NOTE
+Rsyslog processes configuration files /etc/rsyslog.d/ in the lexical order.
+2. Restart the rsyslog service.
+# systemctl restart rsyslog
+Verification
+To verify that the client system sends messages to the server, follow these steps:
+1. On the client system, send a test message:
+# logger test
+2. On the server system, view the /var/log/messages log, for example:
+# cat /var/log/remote/msg/hostname/root.log
+Feb 25 03:53:17 hostname root[6064]: test
+Where hostname is the host name of the client system. Note that the log contains the user
+name of the user that entered the logger command, in this case root.
+Additional resources
+rsyslogd(8) and rsyslog.conf(5) man pages on your system
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+6.1.5. Configuring TLS-encrypted remote logging
+By default, Rsyslog sends remote-logging communication in the plain text format. If your scenario
+requires to secure this communication channel, you can encrypt it using TLS.
+To use encrypted transport through TLS, configure both the server and the client. The server collects
+and analyzes the logs sent by one or more client systems.
+You can use either the ossl network stream driver (OpenSSL) or the gtls stream driver (GnuTLS).
+NOTE
+If you have a separate system with higher security, for example, a system that is not
+connected to any network or has stricter authorizations, use the separate system as the
+certifying authority (CA).
+You can customize your connection settings with stream drivers on the server side on the global,
+module, and input levels, and on the client side on the global and action levels. The more specific
+configuration overrides the more general configuration. This means, for example, that you can use ossl
+
+----- page 43 -----
+in global settings for most connections and gtls on the input and action settings only for specific
+connections.
+Prerequisites
+You have root access to both the client and server systems.
+The following packages are installed on the server and the client systems:
+The rsyslog package.
+For the ossl network stream driver, the rsyslog-openssl package.
+For the gtls network stream driver, the rsyslog-gnutls package.
+For generating certificates by using the certtool command, the gnutls-utils package.
+On your logging server, the following certificates are in the /etc/pki/ca-trust/source/anchors/
+directory and your system configuration is updated by using the update-ca-trust command:
+ca-cert.pem - a CA certificate that can verify keys and certificates on logging servers and
+clients.
+server-cert.pem - a public key of the logging server.
+server-key.pem - a private key of the logging server.
+On your logging clients, the following certificates are in the /etc/pki/ca-trust/source/anchors/
+directory and your system configuration is updated by using update-ca-trust:
+ca-cert.pem - a CA certificate that can verify keys and certificates on logging servers and
+clients.
+client-cert.pem - a public key of a client.
+client-key.pem - a private key of a client.
+Procedure
+1. Configure the server for receiving encrypted logs from your client systems:
+a. Create a new file in the /etc/rsyslog.d/ directory named, for example, securelogser.conf.
+b. To encrypt the communication, the configuration file must contain paths to certificate files
+on your server, a selected authentication method, and a stream driver that supports TLS
+encryption. Add the following lines to the /etc/rsyslog.d/securelogser.conf file:
+# Set certificate files
+global(
+DefaultNetstreamDriverCAFile="/etc/pki/ca-trust/source/anchors/ca-cert.pem"
+DefaultNetstreamDriverCertFile="/etc/pki/ca-trust/source/anchors/server-cert.pem"
+DefaultNetstreamDriverKeyFile="/etc/pki/ca-trust/source/anchors/server-key.pem"
+)
+# TCP listener
+module(
+
+----- page 44 -----
+load="imtcp"
+PermittedPeer=["client1.example.com", "client2.example.com"]
+StreamDriver.AuthMode="x509/name"
+StreamDriver.Mode="1"
+StreamDriver.Name="ossl"
+)
+# Start up listener at port 514
+input(
+type="imtcp"
+port="514"
+)
+NOTE
+If you prefer the GnuTLS driver, use the StreamDriver.Name="gtls"
+configuration option. See the documentation installed with the rsyslog-doc
+package for more information about less strict authentication modes than
+x509/name.
+c. Save the changes to the /etc/rsyslog.d/securelogser.conf file.
+d. Verify the syntax of the /etc/rsyslog.conf file and any files in the /etc/rsyslog.d/ directory:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-2.el8, config validation run (level 1)...
+rsyslogd: End of config validation run. Bye.
+e. Make sure the rsyslog service is running and enabled on the logging server:
+# systemctl status rsyslog
+f. Restart the rsyslog service:
+# systemctl restart rsyslog
+g. Optional: If Rsyslog is not enabled, ensure the rsyslog service starts automatically after
+reboot:
+# systemctl enable rsyslog
+2. Configure clients for sending encrypted logs to the server:
+a. On a client system, create a new file in the /etc/rsyslog.d/ directory named, for example,
+securelogcli.conf.
+b. Add the following lines to the /etc/rsyslog.d/securelogcli.conf file:
+# Set certificate files
+global(
+DefaultNetstreamDriverCAFile="/etc/pki/ca-trust/source/anchors/ca-cert.pem"
+DefaultNetstreamDriverCertFile="/etc/pki/ca-trust/source/anchors/client-cert.pem"
+DefaultNetstreamDriverKeyFile="/etc/pki/ca-trust/source/anchors/client-key.pem"
+
+----- page 45 -----
+)
+# Set up the action for all messages
+*.* action(
+type="omfwd"
+StreamDriver="ossl"
+StreamDriverMode="1"
+StreamDriverPermittedPeers="server.example.com"
+StreamDriverAuthMode="x509/name"
+target="server.example.com" port="514" protocol="tcp"
+)
+NOTE
+If you prefer the GnuTLS driver, use the StreamDriver.Name="gtls"
+configuration option.
+c. Save the changes to the /etc/rsyslog.d/securelogcli.conf file.
+d. Verify the syntax of the /etc/rsyslog.conf file and other files in the /etc/rsyslog.d/
+directory:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-2.el8, config validation run (level 1)...
+rsyslogd: End of config validation run. Bye.
+e. Make sure the rsyslog service is running and enabled on the logging server:
+# systemctl status rsyslog
+f. Restart the rsyslog service:
+# systemctl restart rsyslog
+g. Optional: If Rsyslog is not enabled, ensure the rsyslog service starts automatically after
+reboot:
+# systemctl enable rsyslog
+Verification
+To verify that the client system sends messages to the server, follow these steps:
+1. On the client system, send a test message:
+# logger test
+2. On the server system, view the /var/log/messages log, for example:
+# cat /var/log/remote/msg/<hostname>/root.log
+Feb 25 03:53:17 <hostname> root[6064]: test
+
+----- page 46 -----
+Where <hostname> is the hostname of the client system. Note that the log contains the user
+name of the user that entered the logger command, in this case root.
+Additional resources
+certtool(1), openssl(1), update-ca-trust(8), rsyslogd(8), and rsyslog.conf(5) man pages on
+your system
+Documentation installed with the rsyslog-doc package at
+/usr/share/doc/rsyslog/html/index.html.
+Using the logging system role with TLS .
+6.1.6. Configuring a server for receiving remote logging information over UDP
+The Rsyslog application enables you to configure a system to receive logging information from remote
+systems. To use remote logging through UDP, configure both the server and the client. The receiving
+server collects and analyzes the logs sent by one or more client systems. By default, rsyslog uses UDP
+on port 514 to receive log information from remote systems.
+Follow this procedure to configure a server for collecting and analyzing logs sent by one or more client
+systems over the UDP protocol.
+Prerequisites
+Rsyslog is installed on the server system.
+You are logged in as root on the server.
+The policycoreutils-python-utils package is installed for the optional step using the
+semanage command.
+The firewalld service is running.
+Procedure
+1. Optional: To use a different port for rsyslog traffic than the default port 514:
+a. Add the syslogd_port_t SELinux type to the SELinux policy configuration, replacing
+portno with the port number you want rsyslog to use:
+# semanage port -a -t syslogd_port_t -p udp portno
+b. Configure firewalld to allow incoming rsyslog traffic, replacing portno with the port
+number and zone with the zone you want rsyslog to use:
+# firewall-cmd --zone=zone --permanent --add-port=portno/udp
+success
+# firewall-cmd --reload
+c. Reload the firewall rules:
+# firewall-cmd --reload
+
+----- page 47 -----
+2. Create a new .conf file in the /etc/rsyslog.d/ directory, for example, remotelogserv.conf, and
+insert the following content:
+# Define templates before the rules that use them
+# Per-Host templates for remote systems
+template(name="TmplAuthpriv" type="list") {
+constant(value="/var/log/remote/auth/")
+property(name="hostname")
+constant(value="/")
+property(name="programname" SecurePath="replace")
+constant(value=".log")
+}
+template(name="TmplMsg" type="list") {
+constant(value="/var/log/remote/msg/")
+property(name="hostname")
+constant(value="/")
+property(name="programname" SecurePath="replace")
+constant(value=".log")
+}
+# Provides UDP syslog reception
+module(load="imudp")
+# This ruleset processes remote messages
+ruleset(name="remote1"){
+authpriv.* action(type="omfile" DynaFile="TmplAuthpriv")
+*.info;mail.none;authpriv.none;cron.none
+action(type="omfile" DynaFile="TmplMsg")
+}
+input(type="imudp" port="514" ruleset="remote1")
+Where 514 is the port number rsyslog uses by default. You can specify a different port instead.
+3. Verify the syntax of the /etc/rsyslog.conf file and all .conf files in the /etc/rsyslog.d/ directory:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-2.el8, config validation run...
+4. Restart the rsyslog service.
+# systemctl restart rsyslog
+5. Optional: If rsyslog is not enabled, ensure the rsyslog service starts automatically after reboot:
+# systemctl enable rsyslog
+Additional resources
+rsyslogd(8) , rsyslog.conf(5), semanage(8), and firewall-cmd(1) man pages on your system
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+
+----- page 48 -----
+6.1.7. Configuring remote logging to a server over UDP
+You can configure a system for forwarding log messages to a server over the UDP protocol. The omfwd
+plug-in provides forwarding over UDP or TCP. The default protocol is UDP. Because the plug-in is built
+in, you do not have to load it.
+Prerequisites
+The rsyslog package is installed on the client systems that should report to the server.
+You have configured the server for remote logging as described in Configuring a server for
+receiving remote logging information over UDP.
+Procedure
+1. Create a new .conf file in the /etc/rsyslog.d/ directory, for example, 10-remotelogcli.conf, and
+insert the following content:
+*.* action(type="omfwd"
+queue.type="linkedlist"
+queue.filename="example_fwd"
+action.resumeRetryCount="-1"
+queue.saveOnShutdown="on"
+target="example.com" port="portno" protocol="udp"
+)
+Where:
+The queue.type="linkedlist" setting enables a LinkedList in-memory queue.
+The queue.filename setting defines a disk storage. The backup files are created with the
+example_fwd prefix in the working directory specified by the preceding global
+workDirectory directive.
+The action.resumeRetryCount -1 setting prevents rsyslog from dropping messages when
+retrying to connect if the server is not responding.
+The enabled queue.saveOnShutdown="on" setting saves in-memory data if rsyslog
+shuts down.
+The portno value is the port number you want rsyslog to use. The default value is 514.
+The last line forwards all received messages to the logging server, port specification is
+optional.
+With this configuration, rsyslog sends messages to the server but keeps messages in
+memory if the remote server is not reachable. A file on disk is created only if rsyslog runs
+out of the configured memory queue space or needs to shut down, which benefits the
+system performance.
+NOTE
+Rsyslog processes configuration files /etc/rsyslog.d/ in the lexical order.
+2. Restart the rsyslog service.
+
+----- page 49 -----
+# systemctl restart rsyslog
+3. Optional: If rsyslog is not enabled, ensure the rsyslog service starts automatically after reboot:
+# systemctl enable rsyslog
+Verification
+To verify that the client system sends messages to the server, follow these steps:
+1. On the client system, send a test message:
+# logger test
+2. On the server system, view the /var/log/remote/msg/hostname/root.log log, for example:
+# cat /var/log/remote/msg/hostname/root.log
+Feb 25 03:53:17 hostname root[6064]: test
+Where hostname is the host name of the client system. Note that the log contains the user
+name of the user that entered the logger command, in this case root.
+Additional resources
+rsyslogd(8) and rsyslog.conf(5) man pages on your system
+Documentation installed with the rsyslog-doc package at
+/usr/share/doc/rsyslog/html/index.html
+6.1.8. Load balancing helper in Rsyslog
+When used in a cluster, you can improve Rsyslog load balancing by modifying the RebindInterval
+setting.
+RebindInterval specifies an interval at which the current connection is broken and is re-established. This
+setting applies to TCP, UDP, and RELP traffic. The load balancers perceive it as a new connection and
+forward the messages to another physical target system.
+RebindInterval is helpful in scenarios when a target system has changed its IP address. The Rsyslog
+application caches the IP address when the connection is established, therefore, the messages are sent
+to the same server. If the IP address changes, the UDP packets are lost until the Rsyslog service
+restarts. Re-establishing the connection ensures the IP is resolved by DNS again.
+Example usage of RebindInterval for TCP, UDP, and RELP traffic
+action(type="omfwd" protocol="tcp" RebindInterval="250" target="example.com" port="514" ...)
+action(type="omfwd" protocol="udp" RebindInterval="250" target="example.com" port="514" ...)
+action(type="omrelp" RebindInterval="250" target="example.com" port="6514" ...)
+6.1.9. Configuring reliable remote logging
+
+----- page 50 -----
+With the Reliable Event Logging Protocol (RELP), you can send and receive syslog messages over TCP
+with a much reduced risk of message loss. RELP provides reliable delivery of event messages, which
+makes it useful in environments where message loss is not acceptable. To use RELP, configure the
+imrelp input module, which runs on the server and receives the logs, and the omrelp output module,
+which runs on the client and sends logs to the logging server.
+Prerequisites
+You have installed the rsyslog, librelp, and rsyslog-relp packages on the server and the client
+systems.
+The specified port is permitted in SELinux and open in the firewall.
+Procedure
+1. Configure the client system for reliable remote logging:
+a. On the client system, create a new .conf file in the /etc/rsyslog.d/ directory named, for
+example, relpclient.conf, and insert the following content:
+module(load="omrelp")
+*.* action(type="omrelp" target="_target_IP_" port="_target_port_")
+Where:
+target_IP is the IP address of the logging server.
+target_port is the port of the logging server.
+b. Save the changes to the /etc/rsyslog.d/relpclient.conf file.
+c. Restart the rsyslog service.
+# systemctl restart rsyslog
+d. Optional: If rsyslog is not enabled, ensure the rsyslog service starts automatically after
+reboot:
+# systemctl enable rsyslog
+2. Configure the server system for reliable remote logging:
+a. On the server system, create a new .conf file in the /etc/rsyslog.d/ directory named, for
+example, relpserv.conf, and insert the following content:
+ruleset(name="relp"){
+*.* action(type="omfile" file="_log_path_")
+}
+module(load="imrelp")
+input(type="imrelp" port="_target_port_" ruleset="relp")
+Where:
+
+----- page 51 -----
+log_path specifies the path for storing messages.
+target_port is the port of the logging server. Use the same value as in the client
+configuration file.
+b. Save the changes to the /etc/rsyslog.d/relpserv.conf file.
+c. Restart the rsyslog service.
+# systemctl restart rsyslog
+d. Optional: If rsyslog is not enabled, ensure the rsyslog service starts automatically after
+reboot:
+# systemctl enable rsyslog
+Verification
+To verify that the client system sends messages to the server, follow these steps:
+1. On the client system, send a test message:
+# logger test
+2. On the server system, view the log at the specified log_path, for example:
+# cat /var/log/remote/msg/hostname/root.log
+Feb 25 03:53:17 hostname root[6064]: test
+Where hostname is the host name of the client system. Note that the log contains the user
+name of the user that entered the logger command, in this case root.
+Additional resources
+rsyslogd(8) and rsyslog.conf(5) man pages on your system
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+6.1.10. Supported Rsyslog modules
+To expand the functionality of the Rsyslog application, you can use specific modules. Modules provide
+additional inputs (Input Modules), outputs (Output Modules), and other functionalities. A module can
+also provide additional configuration directives that become available after you load the module.
+You can list the input and output modules installed on your system by entering the following command:
+# ls /usr/lib64/rsyslog/{i,o}m*
+You can view the list of all available rsyslog modules in the
+/usr/share/doc/rsyslog/html/configuration/modules/idx_output.html file after you install the
+rsyslog-doc package.
+
+----- page 52 -----
+6.1.11. Configuring the netconsole service to log kernel messages to a remote host
+When logging to disk or using a serial console is not possible, you can use the netconsole kernel module
+and the same-named service to log kernel messages over a network to a remote rsyslog service.
+Prerequisites
+A system log service, such as rsyslog is installed on the remote host.
+The remote system log service is configured to receive incoming log entries from this host.
+Procedure
+1. Install the netconsole-service package:
+# yum install netconsole-service
+2. Edit the /etc/sysconfig/netconsole file and set the SYSLOGADDR parameter to the IP
+address of the remote host:
+# SYSLOGADDR=192.0.2.1
+3. Enable and start the netconsole service:
+# systemctl enable --now netconsole
+Verification
+Display the /var/log/messages file on the remote system log server.
+6.1.12. Additional resources
+Documentation installed with the rsyslog-doc package in the
+/usr/share/doc/rsyslog/html/index.html file
+rsyslog.conf(5) and rsyslogd(8) man pages on your system
+Configuring system logging without journald or with minimized journald usage Knowledgebase
+article
+Negative effects of the RHEL default logging setup on performance and their mitigations
+Knowledgebase article
+The Using the Logging system role chapter
+6.2. USING THE LOGGING SYSTEM ROLE
+As a system administrator, you can use the logging system role to configure a Red Hat Enterprise Linux
+host as a logging server to collect logs from many client systems.
+6.2.1. Filtering local log messages by using the logging RHEL system role
+
+----- page 53 -----
+You can use the property-based filter of the logging RHEL system role to filter your local log messages
+based on various conditions.
+You can achieve, for example:
+Log clarity: In a high-traffic environment, logs can grow rapidly. The focus on specific messages,
+like errors, can help to identify problems faster.
+Optimized system performance: Excessive amount of logs is usually connected with system
+performance degradation. Selective logging for only the important events can prevent resource
+depletion, which enables your systems to run more efficiently.
+Enhanced security: Efficient filtering through security messages, like system errors and failed
+logins, helps to capture only the relevant logs. This is important for detecting breaches and
+meeting compliance standards.
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+The settings specified in the example playbook include the following:
+---
+- name: Deploy the logging solution
+hosts: managed-node-01.example.com
+tasks:
+- name: Filter logs based on a specific value they contain
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_inputs:
+- name: files_input
+type: basics
+logging_outputs:
+- name: files_output0
+type: files
+property: msg
+property_op: contains
+property_value: error
+path: /var/log/errors.log
+- name: files_output1
+type: files
+property: msg
+property_op: "!contains"
+property_value: error
+path: /var/log/others.log
+logging_flows:
+- name: flow0
+inputs: [files_input]
+outputs: [files_output0, files_output1]
+
+----- page 54 -----
+logging_inputs
+Defines a list of logging input dictionaries. The type: basics option covers inputs from
+systemd journal or Unix socket.
+logging_outputs
+Defines a list of logging output dictionaries. The type: files option supports storing logs in
+the local files, usually in the /var/log/ directory. The property: msg; property: contains; and
+property_value: error options specify that all logs that contain the error string are stored in
+the /var/log/errors.log file. The property: msg; property: !contains; and property_value:
+error options specify that all other logs are put in the /var/log/others.log file. You can
+replace the error value with the string by which you want to filter.
+logging_flows
+Defines a list of logging flow dictionaries to specify relationships between logging_inputs
+and logging_outputs. The inputs: [files_input] option specifies a list of inputs, from which
+processing of logs starts. The outputs: [files_output0, files_output1] option specifies a list
+of outputs, to which the logs are sent.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+Verification
+1. On the managed node, test the syntax of the /etc/rsyslog.conf file:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-6.el8, config validation run...
+rsyslogd: End of config validation run. Bye.
+2. On the managed node, verify that the system sends messages that contain the error string to
+the log:
+a. Send a test message:
+# logger error
+b. View the /var/log/errors.log log, for example:
+# cat /var/log/errors.log
+Aug 5 13:48:31 hostname root[6778]: error
+h
+h
+h h
+f h
+h
+h l
+h
+
+----- page 55 -----
+Where hostname is the host name of the client system. Note that the log contains the user
+name of the user that entered the logger command, in this case root.
+6.2.2. Applying a remote logging solution by using the logging RHEL system role
+You can use the logging RHEL system role to configure centralized log management across multiple
+systems. The server receives remote input from the remote_rsyslog and remote_files configurations,
+and outputs the logs to local files in directories named by remote host names.
+As a result, you can cover use cases where you need for example:
+Centralized log management: Collecting, accessing, and managing log messages of multiple
+machines from a single storage point simplifies day-to-day monitoring and troubleshooting
+tasks. Also, this use case reduces the need to log in to individual machines to check the log
+messages.
+Enhanced security: Storing log messages in one central place increases chances they are in a
+secure and tamper-proof environment. Such an environment makes it easier to detect and
+respond to security incidents more effectively and to meet audit requirements.
+Improved efficiency in log analysis: Correlating log messages from multiple systems is important
+for fast troubleshooting of complex problems that span multiple machines or services. That way
+you can quickly analyze and cross-reference events from different sources.
+Define the ports in the SELinux policy of the server or client system and open the firewall for
+those ports. The default SELinux policy includes ports 601, 514, 6514, 10514, and 20514. To use a
+different port, see modify the SELinux policy on the client and server systems .
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+---
+- name: Deploy the logging solution
+hosts: managed-node-01.example.com
+tasks:
+- name: Configure the server to receive remote input
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_inputs:
+- name: remote_udp_input
+type: remote
+udp_ports: [ 601 ]
+- name: remote_tcp_input
+type: remote
+tcp_ports: [ 601 ]
+logging_outputs:
+- name: remote_files_output
+
+----- page 56 -----
+The settings specified in the first play of the example playbook include the following:
+logging_inputs
+Defines a list of logging input dictionaries. The type: remote option covers remote inputs
+from the other logging system over the network. The udp_ports: [ 601 ] option defines a list
+of UDP port numbers to monitor. The tcp_ports: [ 601 ] option defines a list of TCP port
+numbers to monitor. If both udp_ports and tcp_ports are set, udp_ports is used and
+tcp_ports is dropped.
+logging_outputs
+Defines a list of logging output dictionaries. The type: remote_files option makes output
+store logs to the local files per remote host and program name originated the logs.
+logging_flows
+Defines a list of logging flow dictionaries to specify relationships between logging_inputs
+and logging_outputs. The inputs: [remote_udp_input, remote_tcp_input] option
+specifies a list of inputs, from which processing of logs starts. The outputs:
+[remote_files_output] option specifies a list of outputs, to which the logs are sent.
+The settings specified in the second play of the example playbook include the following:
+logging_inputs
+type: remote_files
+logging_flows:
+- name: flow_0
+inputs: [remote_udp_input, remote_tcp_input]
+outputs: [remote_files_output]
+- name: Deploy the logging solution
+hosts: managed-node-02.example.com
+tasks:
+- name: Configure the server to output the logs to local files in directories named by
+remote host names
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_inputs:
+- name: basic_input
+type: basics
+logging_outputs:
+- name: forward_output0
+type: forwards
+severity: info
+target: <host1.example.com>
+udp_port: 601
+- name: forward_output1
+type: forwards
+facility: mail
+target: <host1.example.com>
+tcp_port: 601
+logging_flows:
+- name: flows0
+inputs: [basic_input]
+outputs: [forward_output0, forward_output1]
+
+----- page 57 -----
+Defines a list of logging input dictionaries. The type: basics option covers inputs from
+systemd journal or Unix socket.
+logging_outputs
+Defines a list of logging output dictionaries. The type: forwards option supports sending
+logs to the remote logging server over the network. The severity: info option refers to log
+messages of informative importance. The facility: mail option refers to the type of system
+program that is generating the log message. The target: <host1.example.com> option
+specifies the hostname of the remote logging server. The udp_port: 601/tcp_port: 601
+options define the UDP/TCP ports on which the remote logging server listens.
+logging_flows
+Defines a list of logging flow dictionaries to specify relationships between logging_inputs
+and logging_outputs. The inputs: [basic_input] option specifies a list of inputs, from which
+processing of logs starts. The outputs: [forward_output0, forward_output1] option
+specifies a list of outputs, to which the logs are sent.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+Verification
+1. On both the client and the server system, test the syntax of the /etc/rsyslog.conf file:
+# rsyslogd -N 1
+rsyslogd: version 8.1911.0-6.el8, config validation run (level 1), master config
+/etc/rsyslog.conf
+rsyslogd: End of config validation run. Bye.
+2. Verify that the client system sends messages to the server:
+a. On the client system, send a test message:
+# logger test
+b. On the server system, view the /var/log/<host2.example.com>/messages log, for example:
+# cat /var/log/<host2.example.com>/messages
+Aug 5 13:48:31 <host2.example.com> root[6778]: test
+Where <host2.example.com> is the host name of the client system. Note that the log
+contains the user name of the user that entered the logger command, in this case root.
+
+----- page 58 -----
+6.2.3. Using the logging RHEL system role with TLS
+You can use the logging RHEL system role to configure a secure transfer of log messages, where one
+or more clients take logs from the systemd-journal service and transfer them to a remote server while
+using TLS.
+Typically, TLS for transferring logs in a remote logging solution is used when sending sensitive data over
+less trusted or public networks, such as the Internet. Also, by using certificates in TLS you can ensure
+that the client is forwarding logs to the correct and trusted server. This prevents attacks like "man-inthe-middle".
+6.2.3.1. Configuring client logging with TLS
+You can use the logging RHEL system role to configure logging on RHEL clients and transfer logs to a
+remote logging system using TLS encryption.
+The role creates a private key and a certificate. Next, it configures TLS on all hosts in the clients group in
+the Ansible inventory. The TLS protocol encrypts the message transmission for secure transfer of logs
+over the network.
+NOTE
+You do not have to call the certificate RHEL system role in the playbook to create the
+certificate. The logging RHEL system role calls it automatically when the
+logging_certificates variable is set.
+In order for the CA to be able to sign the created certificate, the managed nodes must be
+enrolled in an IdM domain.
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+The managed nodes are enrolled in an IdM domain.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+---
+- name: Configure remote logging solution using TLS for secure transfer of logs
+hosts: managed-node-01.example.com
+tasks:
+- name: Deploying files input and forwards output with certs
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_certificates:
+- name: logging_cert
+dns: ['www.example.com']
+ca: ipa
+principal: "logging/{{ inventory_hostname }}@IDM.EXAMPLE.COM"
+logging_pki_files:
+
+----- page 59 -----
+The settings specified in the example playbook include the following:
+logging_certificates
+The value of this parameter is passed on to certificate_requests in the certificate
+RHEL system role and used to create a private key and certificate.
+logging_pki_files
+Using this parameter, you can configure the paths and other settings that logging uses to
+find the CA, certificate, and key files used for TLS, specified with one or more of the
+following sub-parameters: ca_cert, ca_cert_src, cert, cert_src, private_key,
+private_key_src, and tls.
+NOTE
+If you are using logging_certificates to create the files on the managed node,
+do not use ca_cert_src, cert_src, and private_key_src, which are used to
+copy files not created by logging_certificates.
+ca_cert
+Represents the path to the CA certificate file on the managed node. The default path is
+/etc/pki/tls/certs/ca.pem and the file name is set by the user.
+cert
+Represents the path to the certificate file on the managed node. The default path is
+/etc/pki/tls/certs/server-cert.pem and the file name is set by the user.
+private_key
+Represents the path to the private key file on the managed node. The default path is
+/etc/pki/tls/private/server-key.pem and the file name is set by the user.
+ca_cert_src
+Represents the path to the CA certificate file on the control node which is copied to the
+target host to the location specified by ca_cert. Do not use this if using
+logging_certificates.
+- ca_cert: /local/path/to/ca_cert.pem
+cert: /local/path/to/logging_cert.pem
+private_key: /local/path/to/logging_cert.pem
+logging_inputs:
+- name: input_name
+type: files
+input_log_path: /var/log/containers/*.log
+logging_outputs:
+- name: output_name
+type: forwards
+target: your_target_host
+tcp_port: 514
+tls: true
+pki_authmode: x509/name
+permitted_server: 'server.example.com'
+logging_flows:
+- name: flow_name
+inputs: [input_name]
+outputs: [output_name]
+
+----- page 60 -----
+cert_src
+Represents the path to a certificate file on the control node which is copied to the target
+host to the location specified by cert. Do not use this if using logging_certificates.
+private_key_src
+Represents the path to a private key file on the control node which is copied to the target
+host to the location specified by private_key. Do not use this if using logging_certificates.
+tls
+Setting this parameter to true ensures secure transfer of logs over the network. If you do not
+want a secure wrapper, you can set tls: false.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+Additional resources
+Requesting certificates using RHEL system roles
+6.2.3.2. Configuring server logging with TLS
+You can use the logging RHEL system role to configure logging on RHEL servers and set them to
+receive logs from a remote logging system using TLS encryption.
+The role creates a private key and a certificate. Next, it configures TLS on all hosts in the server group in
+the Ansible inventory.
+NOTE
+You do not have to call the certificate RHEL system role in the playbook to create the
+certificate. The logging RHEL system role calls it automatically.
+In order for the CA to be able to sign the created certificate, the managed nodes must be
+enrolled in an IdM domain.
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+The managed nodes are enrolled in an IdM domain.
+
+----- page 61 -----
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+The settings specified in the example playbook include the following:
+logging_certificates
+The value of this parameter is passed on to certificate_requests in the certificate
+RHEL system role and used to create a private key and certificate.
+logging_pki_files
+Using this parameter, you can configure the paths and other settings that logging uses to
+find the CA, certificate, and key files used for TLS, specified with one or more of the
+following sub-parameters: ca_cert, ca_cert_src, cert, cert_src, private_key,
+private_key_src, and tls.
+---
+- name: Configure remote logging solution using TLS for secure transfer of logs
+hosts: managed-node-01.example.com
+tasks:
+- name: Deploying remote input and remote_files output with certs
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_certificates:
+- name: logging_cert
+dns: ['www.example.com']
+ca: ipa
+principal: "logging/{{ inventory_hostname }}@IDM.EXAMPLE.COM"
+logging_pki_files:
+- ca_cert: /local/path/to/ca_cert.pem
+cert: /local/path/to/logging_cert.pem
+private_key: /local/path/to/logging_cert.pem
+logging_inputs:
+- name: input_name
+type: remote
+tcp_ports: [514]
+tls: true
+permitted_clients: ['clients.example.com']
+logging_outputs:
+- name: output_name
+type: remote_files
+remote_log_path: /var/log/remote/%FROMHOST%/%PROGRAMNAME:::secpathreplace%.log
+async_writing: true
+client_count: 20
+io_buffer_size: 8192
+logging_flows:
+- name: flow_name
+inputs: [input_name]
+outputs: [output_name]
+
+----- page 62 -----
+NOTE
+If you are using logging_certificates to create the files on the managed node,
+do not use ca_cert_src, cert_src, and private_key_src, which are used to
+copy files not created by logging_certificates.
+ca_cert
+Represents the path to the CA certificate file on the managed node. The default path is
+/etc/pki/tls/certs/ca.pem and the file name is set by the user.
+cert
+Represents the path to the certificate file on the managed node. The default path is
+/etc/pki/tls/certs/server-cert.pem and the file name is set by the user.
+private_key
+Represents the path to the private key file on the managed node. The default path is
+/etc/pki/tls/private/server-key.pem and the file name is set by the user.
+ca_cert_src
+Represents the path to the CA certificate file on the control node which is copied to the
+target host to the location specified by ca_cert. Do not use this if using
+logging_certificates.
+cert_src
+Represents the path to a certificate file on the control node which is copied to the target
+host to the location specified by cert. Do not use this if using logging_certificates.
+private_key_src
+Represents the path to a private key file on the control node which is copied to the target
+host to the location specified by private_key. Do not use this if using logging_certificates.
+tls
+Setting this parameter to true ensures secure transfer of logs over the network. If you do not
+want a secure wrapper, you can set tls: false.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+Additional resources
+Requesting certificates using RHEL system roles
+6.2.4. Using the logging RHEL system roles with RELP
+
+----- page 63 -----
+You can use the logging RHEL system role to configure Reliable Event Logging Protocol (RELP)
+between a RELP client and RELP server.
+RELP is a networking protocol for data and message logging over the TCP network. It ensures reliable
+delivery of event messages and you can use it in environments that do not tolerate any message loss.
+The RELP sender transfers log entries in the form of commands and the receiver acknowledges them
+after they are processed. To ensure consistency, RELP stores the transaction number to each
+transferred command for any kind of message recovery.
+6.2.4.1. Configuring client logging with RELP
+You can use the logging RHEL system role to configure a transfer of log messages stored locally to the
+remote logging system with RELP.
+The RELP configuration uses Transport Layer Security (TLS) to encrypt the message transmission for
+secure transfer of logs over the network.
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+---
+- name: Configure client-side of the remote logging solution using RELP
+hosts: managed-node-01.example.com
+tasks:
+- name: Deploy basic input and RELP output
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_inputs:
+- name: basic_input
+type: basics
+logging_outputs:
+- name: relp_client
+type: relp
+target: logging.server.com
+port: 20514
+tls: true
+ca_cert: /etc/pki/tls/certs/ca.pem
+cert: /etc/pki/tls/certs/client-cert.pem
+private_key: /etc/pki/tls/private/client-key.pem
+pki_authmode: name
+permitted_servers:
+- '*.server.example.com'
+logging_flows:
+- name: example_flow
+inputs: [basic_input]
+outputs: [relp_client]
+
+----- page 64 -----
+The settings specified in the example playbook include the following:
+target
+This is a required parameter that specifies the host name where the remote logging system
+is running.
+port
+Port number the remote logging system is listening.
+tls
+Ensures secure transfer of logs over the network. If you do not want a secure wrapper you
+can set the tls variable to false. By default tls parameter is set to true while working with
+RELP and requires key/certificates and triplets {ca_cert, cert, private_key} or {ca_cert_src,
+cert_src, private_key_src}.
+If the {ca_cert_src, cert_src, private_key_src} triplet is set, the default locations
+/etc/pki/tls/certs and /etc/pki/tls/private are used as the destination on the managed
+node to transfer files from control node. In this case, the file names are identical to the
+original ones in the triplet
+If the {ca_cert, cert, private_key} triplet is set, files are expected to be on the default
+path before the logging configuration.
+If both triplets are set, files are transferred from the local path on the control node to the
+specific path of the managed node.
+ca_cert
+Represents the path to CA certificate. The default path is /etc/pki/tls/certs/ca.pem and the
+file name is set by the user.
+cert
+Represents the path to certificate. The default path is /etc/pki/tls/certs/server-cert.pem
+and the file name is set by the user.
+private_key
+Represents the path to the private key. The default path is /etc/pki/tls/private/serverkey.pem and the file name is set by the user.
+ca_cert_src
+Represents local CA certificate file path which is copied to the managed node. If ca_cert is
+specified, it is copied to the location.
+cert_src
+Represents the local certificate file path which is copied to the managed node. If cert is
+specified, it is copied to the location.
+private_key_src
+Represents the local key file path which is copied to the managed node. If private_key is
+specified, it is copied to the location.
+pki_authmode
+Accepts the authentication mode as name or fingerprint.
+permitted_servers
+List of servers that are allowed by the logging client to connect and send logs over TLS.
+inputs
+
+----- page 65 -----
+List of logging input dictionary.
+outputs
+List of logging output dictionary.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+6.2.4.2. Configuring server logging with RELP
+You can use the logging RHEL system role to configure a server for receiving log messages from the
+remote logging system with RELP.
+The RELP configuration uses TLS to encrypt the message transmission for secure transfer of logs over
+the network.
+Prerequisites
+You have prepared the control node and the managed nodes .
+The account you use to connect to the managed nodes has sudo permissions for these nodes.
+Procedure
+1. Create a playbook file, for example, ~/playbook.yml, with the following content:
+---
+- name: Configure server-side of the remote logging solution using RELP
+hosts: managed-node-01.example.com
+tasks:
+- name: Deploying remote input and remote_files output
+ansible.builtin.include_role:
+name: redhat.rhel_system_roles.logging
+vars:
+logging_inputs:
+- name: relp_server
+type: relp
+port: 20514
+tls: true
+ca_cert: /etc/pki/tls/certs/ca.pem
+cert: /etc/pki/tls/certs/server-cert.pem
+private_key: /etc/pki/tls/private/server-key.pem
+pki_authmode: name
+permitted_clients:
+
+----- page 66 -----
+The settings specified in the example playbook include the following:
+port
+Port number the remote logging system is listening.
+tls
+Ensures secure transfer of logs over the network. If you do not want a secure wrapper you
+can set the tls variable to false. By default tls parameter is set to true while working with
+RELP and requires key/certificates and triplets {ca_cert, cert, private_key} or {ca_cert_src,
+cert_src, private_key_src}.
+If the {ca_cert_src, cert_src, private_key_src} triplet is set, the default locations
+/etc/pki/tls/certs and /etc/pki/tls/private are used as the destination on the managed
+node to transfer files from control node. In this case, the file names are identical to the
+original ones in the triplet
+If the {ca_cert, cert, private_key} triplet is set, files are expected to be on the default
+path before the logging configuration.
+If both triplets are set, files are transferred from the local path on the control node to the
+specific path of the managed node.
+ca_cert
+Represents the path to CA certificate. The default path is /etc/pki/tls/certs/ca.pem and the
+file name is set by the user.
+cert
+Represents the path to the certificate. The default path is /etc/pki/tls/certs/servercert.pem and the file name is set by the user.
+private_key
+Represents the path to the private key. The default path is /etc/pki/tls/private/serverkey.pem and the file name is set by the user.
+ca_cert_src
+Represents local CA certificate file path which is copied to the managed node. If ca_cert is
+specified, it is copied to the location.
+cert_src
+Represents the local certificate file path which is copied to the managed node. If cert is
+specified, it is copied to the location.
+private_key_src
+Represents the local key file path which is copied to the managed node. If private_key is
+specified, it is copied to the location.
+pki_authmode
+- '*client.example.com'
+logging_outputs:
+- name: remote_files_output
+type: remote_files
+logging_flows:
+- name: example_flow
+inputs: [relp_server]
+outputs: [remote_files_output]
+
+----- page 67 -----
+Accepts the authentication mode as name or fingerprint.
+permitted_clients
+List of clients that are allowed by the logging server to connect and send logs over TLS.
+inputs
+List of logging input dictionary.
+outputs
+List of logging output dictionary.
+For details about all variables used in the playbook, see the /usr/share/ansible/roles/rhelsystem-roles.logging/README.md file on the control node.
+2. Validate the playbook syntax:
+$ ansible-playbook --syntax-check ~/playbook.yml
+Note that this command only validates the syntax and does not protect against a wrong but valid
+configuration.
+3. Run the playbook:
+$ ansible-playbook ~/playbook.yml
+6.2.5. Additional resources
+Preparing a control node and managed nodes to use RHEL system roles
+Documentation installed with the rhel-system-roles package in /usr/share/ansible/roles/rhelsystem-roles.logging/README.html.
+RHEL system roles
+ansible-playbook(1) man page on your system
+
+----- page 71 -----
+You have installed the RHEL 8 web console.
+You have enabled the cockpit service.
+Your user account is allowed to log in to the web console.
+For instructions, see Installing and enabling the web console .
+Procedure
+1. Log in to the RHEL 8 web console.
+For details, see Logging in to the web console .
+2. Click Logs.
+3. By default, web console shows the latest log entries. To filter by a specific time range, click the
+Time drop-down menu and choose a preferred option.
+4. By default, the web console displays logs list with Error and above severity. To filter by a
+different priority, click the Error and above drop-down menu and choose your preferred
+priority.
+5. By default, the web console shows logs for all identifiers. To filter logs for a specific identifier,
+click the All drop-down menu and select an identifier.
+6. View details about a log entry by clicking the selected log entry.
+7.4.3. Text search options for filtering logs in the web console
+The text search option functionality provides a wide variety of options for filtering logs. You can use the
+predefined options in three drop-down menus or directly type the search expression.
+Drop-down menus
+You can use three drop-down menus that you can use to specify the main parameters of your search:
+Time: This drop-down menu contains predefined searches for different time ranges of your
+search.
+Priority: This drop-down menu provides options for different priority levels. It corresponds to
+the journalctl --priority option. The default priority value is Error and above. It is set every
+time you do not specify any other priority.
+Identifier: In this drop-down menu, you can select an identifier that you want to filter.
+Corresponds to the journalctl --identifier option.
+Quantifiers
+You can specify six quantifiers in your search. See the Options for filtering logs section for more
+information.
+Log fields
+To search for specific log entries, specify both the field name and the value you want to find.
+Free-form text search in logs messages
+You can filter any text string of your choice in the logs messages. The string can also be in the form of a
+regular expressions.
+
+----- page 72 -----
+Example 7.1. Advanced logs filtering I
+Filter all log messages identified by systemd since October 22, 2020 midnight and journal field
+'JOB_TYPE' is either start or restart.
+1. Type identifier:systemd since:2020-10-22 JOB_TYPE=start,restart to the Text field.
+2. Check the results.
+Example 7.2. Advanced logs filtering II
+Filter log messages from the cockpit.service systemd unit during the previous boot that contains
+error or fail.
+1. Type service:cockpit boot:-1 error|fail to the Text field.
+2. Check the results.
+7.4.4. Using a text search box to filter logs in the web console
+You can filter logs according to different parameters by using the text search box in the web console.
+The search combines usage of the filtering drop-down menus, quantifiers, log fields, and free-form
+string search.
+Prerequisites
+You have installed the RHEL 8 web console.
+You have enabled the cockpit service.
+Your user account is allowed to log in to the web console.
+For instructions, see Installing and enabling the web console .
+Procedure
+1. Log in to the RHEL 8 web console.
+For details, see Logging in to the web console .
+2. Click Logs.
+3. Use the drop-down menus to specify the three main quantifiers - time range, priority, and
+identifier(s) - you want to filter.
+The Priority quantifier always has to have a value. If you do not specify it, it automatically filters
+the Error and above priority. Notice that the options you set reflect in the text search box.
+4. Specify the log field you want to filter.
+
+----- page 73 -----
+You can add several log fields.
+5. You can use a free-form string to search for anything else. The search box also accepts regular
+expressions.
+7.4.5. Options for logs filtering
+You can use the web console log filtering capabilities, which are based on journalctl command-line
+options. Many of these filtering options are available through the drop-down menus in the web console
+interface, providing a graphical alternative to command-line log filtering.
+Option name
+Usage
+Notes
+priority
+Filter output by message
+priorities. Takes a single numeric
+or textual log level. The log levels
+are the usual syslog log levels. If a
+single log level is specified, all
+messages with this log level or a
+lower (therefore more important)
+log level are shown.
+Covered in the Priority dropdown menu.
+identifier
+Show messages for the specified
+syslog identifier
+SYSLOG_IDENTIFIER. Can be
+specified multiple times.
+Covered in the Identifier dropdown menu.
+follow
+Shows only the most recent
+journal entries, and continuously
+prints new entries as they are
+appended to the journal.
+Not covered in a drop-down.
+service
+Show messages for the specified
+systemd unit. Can be specified
+multiple times.
+Is not covered in a drop-down.
+Corresponds to the journalctl --
+unit parameter.
+boot
+Show messages from a specific
+boot.
+A positive integer looks up the
+boots starting from the beginning
+of the journal, and an equal-orless-than zero integer looks up
+boots starting from the end of the
+journal. Therefore, 1 means the
+first boot found in the journal in
+chronological order, 2 the second
+and so on; while -0 is the last
+boot, -1 the boot before last, and
+so on.
+Covered only as Current boot or
+Previous boot in the Time dropdown menu. Other options must
+be written manually.
+
+----- page 82 -----
+7. Select the newly created account.
+8. In the Groups drop-down menu, select the groups that you want to add to the new account.
+Verification
+You can view the new account in the Accounts settings and use its credentials to connect to
+the system.
+8.4.2. Enforcing password expiration in the web console
+By default, user accounts have set passwords to never expire. You can set system passwords to expire
+after a defined number of days. When the password expires, the user must change its password at the
+next login attempt before the user can access the system.
+Prerequisites
+You have installed the RHEL 8 web console.
+You have enabled the cockpit service.
+Your user account is allowed to log in to the web console.
+For instructions, see Installing and enabling the web console .
+Procedure
+1. Log in to the RHEL 8 web console.
+2. Click Accounts.
+3. Select the user account for which you want to enforce password expiration.
+4. Click edit on the Password line.
+5. In the Password expiration dialog box, select Require password change every ...​ days and
+enter a positive whole number representing the number of days after which the password
+expires.
+6. Click Change.
+The web console immediately shows the date of the future password change request on the
+Password line.
+8.5. EDITING USER GROUPS USING THE COMMAND LINE
+A user belongs to a certain set of groups that allow a logical collection of users with a similar access to
+files and folders. You can edit the primary and supplementary user groups from the command line to
+change the user’s permissions.
+8.5.1. Primary and supplementary user groups
+A group is an entity which ties together multiple user accounts for a common purpose, such as granting
+access to particular files.
+
+----- page 83 -----
+On RHEL, user groups can act as primary or supplementary. Primary and supplementary groups have
+the following properties:
+Primary group
+Every user has just one primary group at all times.
+You can change the user’s primary group.
+Supplementary groups
+You can add an existing user to an existing supplementary group to manage users with the
+same security and access privileges within the group.
+Users can be members of zero, one, or multiple supplementary groups.
+8.5.2. Listing the primary and supplementary groups of a user
+You can list the groups of users to see which primary and supplementary groups they belong to.
+Procedure
+Display the names of the primary and any supplementary group of a user:
+$ groups user-name
+If you do not provide a user name, the command displays the group membership for the current
+user. The first group is the primary group followed by the optional supplementary groups.
+Example 8.3. Listing of groups for user sarah:
+$ groups sarah
+The output displays:
+sarah : sarah wheel developer
+User sarah has a primary group sarah and is a member of supplementary groups wheel and
+developer.
+8.5.3. Changing the primary group of a user
+You can change the primary group of an existing user to a new group.
+Prerequisites
+1. root access
+2. The new group must exist
+Procedure
+
+----- page 84 -----
+Change the primary group of a user:
+# usermod -g <group-name> <user-name>
+NOTE
+When you change a user’s primary group, the command also automatically
+changes the group ownership of all files in the user’s home directory to the new
+primary group. You must fix the group ownership of files outside of the user’s
+home directory manually.
+Verify that you changed the primary group of the user:
+$ groups <username>
+8.5.4. Adding a user to a supplementary group from the command line
+You can add a user to a supplementary group to manage permissions or enable access to certain files or
+devices.
+Prerequisites
+You have root access
+Procedure
+To add a group to the supplementary groups of the user, use:
+# usermod --append -G <group_name> <username>
+Verification
+To verify the new groups is added to the supplementary groups of the user sysadmin, use:
+# groups <username>
+8.5.5. Removing a user from a supplementary group
+You can remove an existing user from a supplementary group to limit their permissions or access to files
+and devices.
+Prerequisites
+You have root access
+Procedure
+Remove a user from a supplementary group:
+# gpasswd -d <user-name> <group-name>
+
+----- page 85 -----
+Verification
+Verify that you removed the user sarah from the secondary group developers:
+$ groups <username>
+8.5.6. Changing all of the supplementary groups of a user
+You can overwrite the list of supplementary groups that you want the user to remain a member of.
+Prerequisites
+You have root access.
+The supplementary groups must exist.
+Procedure
+Overwrite a list of user’s supplementary groups:
+# usermod -G <group-names> <username>
+To add the user to several supplementary groups at once, separate the group names using
+commas and no intervening spaces. For example: wheel,developer.
+If the user is currently a member of a group that you do not specify, the
+command removes the user from the group.
+Verification
+Verify that you set the list of the supplementary groups correct:
+# groups <username>
+8.6. CHANGING AND RESETTING THE ROOT PASSWORD
+If the existing root password is no longer satisfactory, you can change it both as the root user and a nonroot user.
+8.6.1. Changing the root password as the root user
+You can use the passwd command to change the root password as the root user.
+Prerequisites
+You have Root access
+Procedure
+To change the root password, use:
+
+----- page 86 -----
+# passwd
+You are prompted to enter your current password before you can change it.
+8.6.2. Changing or resetting the forgotten root password as a non-root user
+You can use the passwd command to change or reset the forgotten root password as a non-root user.
+Prerequisites
+You are able to log in as a non-root user.
+You have permissions to execute commands as root by using sudo.
+Procedure
+To change or reset the root password as a non-root user that belongs to the wheel group, use:
+$ sudo passwd root
+You are prompted to enter your current non-root password before you can change the root
+password.
+8.6.3. Resetting the root password
+If you are unable to log in as root user and have no non-root user with sudo permissions, you can reset
+the root password or do not belong to the administrative wheel group, you can reset the root password
+by booting the system into the special mode. In this mode, the boot process stops before the system
+hands over the control from the initramfs to the actual system.
+Procedure
+1. Reboot the system and, on the GRUB boot screen, press the e key to interrupt the boot
+process.
+The kernel boot parameters appear.
+load_video
+set gfx_payload=keep
+insmod gzio
+linux ($root)/vmlinuz-4.18.0-80.e18.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet
+initrd ($root)/initramfs-4.18.0-80.e18.x86_64.img $tuned_initrd
+2. Set the cursor to the end of the line that starts with linux.
+3. Append rd.break to the end of the line that starts with linux.
+4. Press Ctrl+x to start the system with the changed parameters.
+The switch_root prompt appears.
+5. Remount the file system as writable:
+# mount -o remount,rw /sysroot
+
+----- page 87 -----
+By default, the file system is mounted as read-only in the /sysroot directory. Remounting the
+file system as writable allows you to change the password.
+6. Enter the chroot environment:
+# chroot /sysroot
+7. Reset the root password:
+# passwd
+Follow the instructions displayed by the command line to finalize the change of the root
+password.
+8. Enable the SELinux relabeling process on the next system boot:
+# touch /.autorelabel
+9. Exit the chroot environment:
+# exit
+10. Exit the switch_root prompt, to reboot the system:
+exit
+11. Wait until the SELinux relabeling process is finished. Note that relabeling a large disk can take a
+long time. The system reboots automatically when the process is complete.
+Verification
+1. Log in as the root user by using the new root password.
+2. Optional: Display the user name associated with the current effective user ID:
+# whoami
+
+----- page 92 -----
+[sudo] password for <username>:
+Enter the user’s sudo password.
+3. If the privileges are configured correctly, sudo executes the command as the configured user.
+For example, with the dnf command, it shows the following output:
+...
+usage: dnf [options] COMMAND
+...
+If the system returns the following error message, the user is not allowed to run commands with
+sudo.
+<username> is not in the sudoers file. This incident will be reported.
++ If the system returns the following error message, the configuration was not completed correctly.
+<username> is not allowed to run sudo on <host.example.com>.
++ If the system returns the following error message, the command is not correctly defined in the rule for
+the user.
+`Sorry, user _<username>_ is not allowed to execute '_<path/to/command>_' as root on
+_<host.example.com>_.`
+Additional resources
+visudo(8), and sudoers(5) man pages
+
+----- page 96 -----
+10.1.3. Default file permissions
+The default permissions are set automatically for all newly created files and directories. The value of the
+default permissions is determined by applying the umask to the base permission.
+Example 10.4. Default permissions for a directory created by a standard user
+When a standard user creates a new directory, the umask is set to 002 (rwxrwxr-x), and the base
+permissions for a directory are set to 777 (rwxrwxrwx). This brings the default permissions to 775
+(drwxrwxr-x).
+Symbolic value
+Octal value
+Base permission
+rwxrwxrwx
+Umask
+rwxrwxr-x
+Default permission
+rwxrwxr-x
+This means that the directory owner and the group can list the contents of the directory, create, delete,
+and edit items within the directory, and descend into it. Other users can only list the contents of the
+directory and descend into it.
+Example 10.5. Default permissions for a file created by a standard user
+When a standard user creates a new file, the umask is set to 002 (rwxrwxr-x), and the base
+permissions for a file are set to 666 (rw-rw-rw-). This brings the default permissions to 664 (-rw-rw-r-
+-).
+
+----- page 97 -----
+Symbolic value
+Octal value
+Base permission
+rw-rw-rwUmask
+rwxrwxr-x
+Default permission
+rw-rw-r--
+This means that the file owner and the group can read and edit the file, while other users can only
+read the file.
+Example 10.6. Default permissions for a directory created by the root user
+When a root user creates a new directory, the umask is set to 022 (rwxr-xr-x), and the base
+permissions for a directory are set to 777 (rwxrwxrwx). This brings the default permissions to 755
+(rwxr-xr-x).
+Symbolic value
+Octal value
+Base permission
+rwxrwxrwx
+Umask
+rwxr-xr-x
+Default permission
+rwxr-xr-x
+This means that the directory owner can list the contents of the directory, create, delete, and edit
+items within the directory, and descend into it. The group and others can only list the contents of the
+directory and descend into it.
+Example 10.7. Default permissions for a file created by the root user
+When a root user creates a new file, the umask is set to 022 (rwxr-xr-x), and the base permissions
+for a file are set to 666 (rw-rw-rw-). This brings the default permissions to 644 (-rw-r—​r--).
+Symbolic value
+Octal value
+Base permission
+rw-rw-rwUmask
+rwxr-xr-x
+Default permission
+rw-r—​r--
+This means that the file owner can read and edit the file, while the group and others can only read
+the file.
+
+----- page 98 -----
+NOTE
+For security reasons, regular files cannot have execute permissions by default, even if the
+umask is set to 000 (rwxrwxrwx). However, directories can be created with execute
+permissions.
+10.1.4. Changing file permissions using symbolic values
+You can use the chmod utility with symbolic values (a combination of letters and signs) to change file
+permissions for a file or directory.
+You can assign the following permissions:
+Read (r)
+Write (w)
+Execute (x)
+Permissions can be assigned to the following levels of ownership:
+User owner (u)
+Group owner (g)
+Other (o)
+All (a)
+To add or remove permissions you can use the following signs:
++ to add the permissions on top of the existing permissions
+- to remove the permissions from the existing permission
+= to remove the existing permissions and explicitly define the new ones
+Procedure
+To change the permissions for a file or directory, use:
+$ chmod <level><operation><permission> file-name
+Replace <level> with the level of ownership you want to set the permissions for. Replace
+<operation> with one of the signs. Replace <permission> with the permissions you want to
+assign. Replace file-name with the name of the file or directory. For example, to grant everyone
+the permissions to read, write, and execute (rwx) my-script.sh, use the chmod a=rwx myscript.sh command.
+See Base file permissions for more details.
+Verification
+To see the permissions for a particular file, use:
+
+----- page 99 -----
+$ ls -l file-name
+Replace file-name with the name of the file.
+To see the permissions for a particular directory, use:
+$ ls -dl directory-name
+Replace directory-name with the name of the directory.
+To see the permissions for all the files within a particular directory, use:
+$ ls -l directory-name
+Replace directory-name with the name of the directory.
+Example 10.8. Changing permissions for files and directories
+To change file permissions for my-file.txt from -rw-rw-r-- to -rw------, use:
+1. Display the current permissions for my-file.txt:
+$ ls -l my-file.txt
+-rw-rw-r--. 1 username username 0 Feb 24 17:56 my-file.txt
+2. Remove the permissions to read, write, and execute (rwx) the file from group owner (g)
+and others (o):
+$ chmod go= my-file.txt
+Note that any permission that is not specified after the equals sign (=) is automatically
+prohibited.
+3. Verify that the permissions for my-file.txt were set correctly:
+$ ls -l my-file.txt
+-rw-------. 1 username username 0 Feb 24 17:56 my-file.txt
+To change file permissions for my-directory from drwxrwx--- to drwxrwxr-x, use:
+1. Display the current permissions for my-directory:
+$ ls -dl my-directory
+drwxrwx---. 2 username username 4096 Feb 24 18:12 my-directory
+2. Add the read and execute (r-x) access for all users (a):
+$ chmod o+rx my-directory
+3. Verify that the permissions for my-directory and its content were set correctly:
+$ ls -dl my-directory
+drwxrwxr-x. 2 username username 4096 Feb 24 18:12 my-directory
+
+----- page 100 -----
+10.1.5. Changing file permissions using octal values
+You can use the chmod utility with octal values (numbers) to change file permissions for a file or
+directory.
+Procedure
+To change the file permissions for an existing file or directory, use:
+$ chmod octal_value file-name
+Replace file-name with the name of the file or directory. Replace octal_value with an octal value.
+See Base file permissions for more details.
+10.2. MANAGING THE ACCESS CONTROL LIST
+Each file and directory can only have one user owner and one group owner at a time. If you want to grant
+a user permissions to access specific files or directories that belong to a different user or group while
+keeping other files and directories private, you can utilize Linux Access Control Lists (ACLs).
+10.2.1. Setting the Access Control List
+You can use the setfacl utility to set the ACL for a file or directory.
+Prerequisites
+You have the root access.
+Procedure
+To display the current ACL for a particular file or directory, run:
+$ getfacl file-name
+Replace file-name with the name of the file or directory.
+To set the ACL for a file or directory, use:
+# setfacl -m u:username:symbolic_value file-name
+Replace username with the name of the user, symbolic_value with a symbolic value, and file-name with
+the name of the file or directory. For more information see the setfacl man page on your system.
+Example 10.9. Modifying permissions for a group project
+The following example describes how to modify permissions for the group-project file owned by the
+root user that belongs to the root group so that this file is:
+Not executable by anyone.
+The user andrew has the rw- permissions.
+
+----- page 101 -----
+The user susan has the --- permissions.
+Other users have the r-- permissions.
+Procedure
+# setfacl -m u:andrew:rw- group-project
+# setfacl -m u:susan:--- group-project
+Verification
+To verify that the user andrew has the rw- permission, the user susan has the ---
+permission, and other users have the r-- permission, use:
+$ getfacl group-project
+The output returns:
+# file: group-project
+# owner: root
+# group: root
+user:andrew:rwuser:susan:---
+group::r--
+mask::rwother::r--
+10.2.2. Interaction between ACLs and standard file permissions
+When you configure an Access Control List (ACL) on a file, the behavior of standard file permission
+tools, such as ls and chmod, changes to accommodate the ACL entries. Understanding this mapping is
+critical to avoid misinterpreting file permissions or unintentionally restricting access.
+10.2.2.1. The ACL mask and the ls command
+When a file has an ACL defined, the ls -l command changes its output in two specific ways:
+1. The plus sign (): A `` character appears at the end of the permission string (for example, -rwrwxr--+). This indicates that the file has extended security information (an ACL) associated with
+it.
+2. The group permissions mapping: The meaning of the middle triplet of permission bits
+(traditionally the "group" permissions) depends on whether an ACL mask entry exists.
+a. If an ACL mask entry exists, the group bits correspond to the mask permissions.
+b. If no mask entry exists, the group bits correspond to the permissions of the owning group.
+The ACL mask defines the maximum effective permissions for:
+The owning group.
+All named user entries.
+
+----- page 102 -----
+All named group entries.
+This means that when you view a file with ls -l, the "group" column shows the upper limit of permissions
+granted to any user or group other than the file owner and "other".
+10.2.2.2. The behavior of chmod on ACL-enabled files
+The behavior of the chmod command mirrors the mapping used by ls -l:
+If no ACL mask exists: chmod modifies the permissions of the owning group, as it does on
+standard files.
+If an ACL mask exists: chmod modifies the mask permissions, not the owning group
+permissions.
+This has a cascading effect:
+If you lower the permissions of the mask using chmod, you restrict the effective permissions of
+all named users and groups that rely on that mask.
+Even if a specific user is granted rwx in the ACL, if the mask is set to r-- via chmod, that user
+effectively only has read access.
+Do not assume that chmod g-w only affects the owning group of the file. On a file with
+an ACL, this command tightens the mask, potentially blocking write access for specific
+users you previously authorized with setfacl.
+The effect of the ACL mask on permissions
+The following example demonstrates how adding an ACL changes the ls -l output and how chmod
+affects the mask.
+1. Initial state: A file named file1 exists with standard permissions.
+$ ls -l file1
+-rw-rw-r--. 1 root root 0 Jul 3 10:00 file1
+2. Adding a user: You grant user john full access (rwx) to the file.
+$ setfacl -m u:john:rwx file1
+NOTE
+By default, setfacl automatically creates or updates the mask entry to be the
+union of all permissions affected by the mask. In this case, the mask is set to rwx
+to accommodate the new permissions granted to john. You can prevent this
+automatic recalculation by using the -n (no mask) option.
+3 Ob
+th
+h
+Th
+t
+t
+h
+d th
+
+----- page 103 -----
+3. Observing the change: The ls -l output now shows a + sign, and the group permission column
+shows rwx. This rwx reflects the new mask (created automatically to accommodate john), not
+the owning group’s permissions.
+$ ls -l file1
+-rw-rwxr--+ 1 root root 0 Jul 3 10:05 file1
+4. Verifying with getfacl: The getfacl command confirms that john has rwx, the owning group still
+has rw-, and the mask is rwx.
+$ getfacl --omit-header file1
+user::rwuser:john:rwx
+group::rwmask::rwx
+other::r--
+5. Modifying permissions with chmod: You decide to remove write access for the group using
+standard chmod.
+$ chmod g-w file1
+6. The Result: This action updates the mask. Consequently, john’s effective permissions are
+reduced, even though his specific ACL entry remains `rwx.
+$ ls -l file1
+-rw-r-xr--+ 1 root root 0 Jul 3 10:10 file1
+$ *getfacl --omit-header file1*
+user::rwuser:john:rwx #effective:r-x
+group::rw- #effective:r–
+mask::r-x
+other::r--
+Note that the #effective comments indicate the actual permissions enforced by the system.
+Additional resources
+man acl(5)
+man setfacl(1)
+10.3. MANAGING THE UMASK
+You can use the umask utility to display, set, or change the user file-creation mode mask (umask) for
+the current shell session. The default umask value for the bash shell is 022
+
+----- page 104 -----
+10.3.1. Displaying the current value of the umask
+You can use the umask utility to display the current value of the umask in symbolic or octal mode.
+Procedure
+To display the current value of the umask in symbolic mode, use:
+$ umask -S
+To display the current value of the umask in the octal mode, use:
+$ umask
+NOTE
+When displaying the umask in octal mode, you may notice it displayed as a four
+digit number (0002 or 0022). The first digit of the umask represents a special bit
+(sticky bit, SGID bit, or SUID bit). If the first digit is set to 0, the special bit is not
+set.
+10.3.2. Setting the umask using symbolic values
+You can use the umask utility with symbolic values (a combination letters and signs) to set the umask
+for the current shell session
+You can assign the following permissions:
+Read (r)
+Write (w)
+Execute (x)
+Permissions can be assigned to the following levels of ownership:
+User owner (u)
+Group owner (g)
+Other (o)
+All (a)
+To add or remove permissions you can use the following signs:
++ to add the permissions on top of the existing permissions
+- to remove the permissions from the existing permission
+= to remove the existing permissions and explicitly define the new ones
+
+----- page 105 -----
+NOTE
+Any permission that is not specified after the equals sign (=) is automatically
+prohibited.
+Procedure
+To set the umask for the current shell session, use:
+$ umask -S <level><operation><permission>
+Replace <level> with the level of ownership you want to set the umask for. Replace
+<operation> with one of the signs. Replace <permission> with the permissions you want to
+assign. For example, to set the umask to u=rwx,g=rwx,o=rwx, use umask -S a=rwx.
+See User file-creation mode for more details.
+NOTE
+The umask is only valid for the current shell session.
+10.3.3. Setting the umask using octal values
+You can use the umask utility with octal values (numbers) to set the umask for the current shell session.
+Procedure
+To set the umask for the current shell session, use:
+$ umask octal_value
+Replace octal_value with an octal value. See User file-creation mode mask for more details.
+NOTE
+The umask is only valid for the current shell session.
+10.3.4. Changing the default umask for the non-login shell
+You can change the default bash umask for standard users by modifying the /etc/bashrc file.
+Prerequisites
+You have the root access.
+Procedure
+1. Open the /etc/bashrc file in the editor.
+2. Modify the following sections to set a new default bash umask:
+if [ $UID -gt 199 ] && [ “id -gn" = “id -un” ]; then
+umask 002
+
+----- page 106 -----
+else
+umask 022
+fi
+Changing the UID -gt 199, will apply the new umask for all IDs >= 199 and impact services and
+security.
+Replace the default octal value of the umask (002) with another octal value. See User file-creation
+mode mask for more details.
+1. Save the changes and exit the editor.
+10.3.5. Changing the default umask for the login shell
+You can change the default bash umask for the root user by modifying the /etc/profile file.
+Prerequisites
+root access
+Procedure
+1. As root, open the /etc/profile file in the editor.
+2. Modify the following sections to set a new default bash umask:
+if [ $UID -gt 199 ] && [ “/usr/bin/id -gn” = “/usr/bin/id -un” ]; then
+umask 002
+else
+umask 022
+fi
+Replace the default octal value of the umask (022) with another octal value. See User filecreation mode mask for more details.
+3. Save the changes and exit the editor.
+10.3.6. Changing the default umask for a specific user
+You can change the default umask for a specific user by modifying the .bashrc for that user.
+Procedure
+Append the line that specifies the octal value of the umask into the .bashrc file for the
+particular user.
+$ echo 'umask octal_value' >> /home/username/.bashrc
+Replace octal_value with an octal value and replace username with the name of the user. See
+User file-creation mode mask for more details.
+10.3.7. Setting default permissions for newly created home directories
+
+----- page 108 -----
+To manage critical aspects of your system, use systemd. Systemd is a system and service manager for
+Red Hat Enterprise Linux. It provides tools and services for controlling, reporting, and system
+initialization.
+The basic object that systemd manages is a systemd unit, a representation of system resources and
+services. A systemd unit consists of a name, type and a configuration file that defines and manages a
+particular task. You can use unit files to configure system behavior. You can find unit files in several
+directories. The systemd.unit(5) man page on your system lists these directories and their load order.
+Key features of systemd are:
+Parallel start of system services during boot
+On-demand activation of daemons
+Dependency-based service control logic
+The systemd manager supports several unit types, including the following types:
+Service
+Controls and manages individual system services.
+Target
+Represents a group of units that define system states.
+Device
+Manages hardware devices and their availability.
+Mount
+Handles file system mounting.
+Timer
+Schedules tasks to run at specific intervals.
+11.1. MANAGING SYSTEM SERVICES WITH SYSTEMCTL
+As a system administrator, you can manage system services by using the systemctl utility. You can
+perform various tasks, such as starting, stopping, restarting running services, enabling and disabling
+services to start at boot, listing available services, and displaying system services statuses.
+11.1.1. Listing system services
+You can list all currently loaded service units and display the status of all available service units.
+Procedure
+Use the systemctl command to perform any of the following tasks:
+List all currently loaded service units:
+$ systemctl list-units --type service
+UNIT LOAD ACTIVE SUB DESCRIPTION
+abrt-ccpp.service loaded active exited Install ABRT coredump hook
+abrt-oops.service loaded active running ABRT kernel log watcher
+abrtd.service loaded active running ABRT Automated Bug Reporting Tool
+
+----- page 126 -----
+# chronyc
+chronyc must run as root if some of the restricted commands are to be used.
+The chronyc command prompt will be displayed as follows:
+chronyc>
+2. To list all of the commands, type help.
+3. Alternatively, the utility can also be invoked in non-interactive command mode if called together
+with a command as follows:
+chronyc command
+NOTE
+Changes made using chronyc are not permanent, they will be lost after a chronyd
+restart. For permanent changes, modify /etc/chrony.conf.
+12.3. MIGRATING TO CHRONY
+In Red Hat Enterprise Linux 7, users could choose between ntp and chrony to ensure accurate
+timekeeping. For differences between ntp and chrony, ntpd and chronyd, see Differences between
+ntpd and chronyd.
+Starting with Red Hat Enterprise Linux 8, ntp is no longer supported. chrony is enabled by default. For
+this reason, you might need to migrate from ntp to chrony.
+Migrating from ntp to chrony is straightforward in most cases. The corresponding names of the
+programs, configuration files and services are:
+Table 12.1. Corresponding names of the programs, configuration files and services when migrating
+from ntp to chrony
+ntp name
+chrony name
+/etc/ntp.conf
+/etc/chrony.conf
+/etc/ntp/keys
+/etc/chrony.keys
+ntpd
+chronyd
+ntpq
+chronyc
+ntpd.service
+chronyd.service
+ntp-wait.service
+chrony-wait.service
+The ntpdate and sntp utilities, which are included in the ntp distribution, can be replaced with chronyd
+
+----- page 127 -----
+using the -q option or the -t option. The configuration can be specified on the command line to avoid
+reading /etc/chrony.conf. For example, instead of running ntpdate ntp.example.com, chronyd could
+be started as:
+# chronyd -q 'server ntp.example.com iburst'
+2018-05-18T12:37:43Z chronyd version 3.3 starting (+CMDMON +NTP +REFCLOCK +RTC
++PRIVDROP +SCFILTER +SIGND +ASYNCDNS +SECHASH +IPV6 +DEBUG)
+2018-05-18T12:37:43Z Initial frequency -2.630 ppm
+2018-05-18T12:37:48Z System clock wrong by 0.003159 seconds (step)
+2018-05-18T12:37:48Z chronyd exiting
+The ntpstat utility, which was previously included in the ntp package and supported only ntpd, now
+supports both ntpd and chronyd. It is available in the ntpstat package.
+12.3.1. Migration script
+A Python script called ntp2chrony.py is included in the documentation of the chrony package
+(/usr/share/doc/chrony). The script automatically converts an existing ntp configuration to chrony. It
+supports the most common directives and options in the ntp.conf file. Any lines that are ignored in the
+conversion are included as comments in the generated chrony.conf file for review. Keys that are
+specified in the ntp key file, but are not marked as trusted keys in ntp.conf are included in the generated
+chrony.keys file as comments.
+By default, the script does not overwrite any files. If /etc/chrony.conf or /etc/chrony.keys already exist,
+the -b option can be used to rename the file as a backup. The script supports other options. The --help
+option prints all supported options.
+An example of an invocation of the script with the default ntp.conf provided in the ntp package is:
+# python3 /usr/share/doc/chrony/ntp2chrony.py -b -v
+Reading /etc/ntp.conf
+Reading /etc/ntp/crypto/pw
+Reading /etc/ntp/keys
+Writing /etc/chrony.conf
+Writing /etc/chrony.keys
+The only directive ignored in this case is disable monitor, which has a chrony equivalent in the
+noclientlog directive, but it was included in the default ntp.conf only to mitigate an amplification attack.
+The generated chrony.conf file typically includes a number of allow directives corresponding to the
+restrict lines in ntp.conf. If you do not want to run chronyd as an NTP server, remove all allow directives
+from chrony.conf.
+12.4. USING CHRONY
+The following sections describe how to start, and stop chronyd, and how to check if chrony is
+synchronized. Sections also describe how to manually adjust System Clock.
+12.4.1. Managing chrony
+You can start, stop, and check the status of chronyd.
+
+----- page 128 -----
+1. The chrony suite is installed by default on Red Hat Enterprise Linux. To ensure that it is, run the
+following command as root:
+# yum install chrony
+The default location for the chrony daemon is /usr/sbin/chronyd. The command line utility will
+be installed to /usr/bin/chronyc.
+2. To check the status of chronyd, issue the following command:
+$ systemctl status chronyd
+chronyd.service - NTP client/server
+Loaded: loaded (/usr/lib/systemd/system/chronyd.service; enabled)
+Active: active (running) since Wed 2013-06-12 22:23:16 CEST; 11h ago
+3. To start chronyd, issue the following command as root:
+# systemctl start chronyd
+To ensure chronyd starts automatically at system start, issue the following command as root:
+# systemctl enable chronyd
+4. To stop chronyd, issue the following command as root:
+# systemctl stop chronyd
+To prevent chronyd from starting automatically at system start, issue the following command
+as root:
+# systemctl disable chronyd
+12.4.2. Checking if chrony is synchronized
+You can check if chrony is synchronized with the use of the tracking, sources, and sourcestats
+commands.
+Procedure
+1. To check chrony tracking, enter:
+$ chronyc tracking
+Reference ID : CB00710F (ntp-server.example.net)
+Stratum : 3
+Ref time (UTC) : Fri Jan 27 09:49:17 2017
+System time : 0.000006523 seconds slow of NTP time
+Last offset : -0.000006747 seconds
+RMS offset : 0.000035822 seconds
+Frequency : 3.225 ppm slow
+Residual freq : 0.000 ppm
+Skew : 0.129 ppm
+Root delay : 0.013639022 seconds
+Root dispersion : 0.001100737 seconds
+
+----- page 129 -----
+Update interval : 64.2 seconds
+Leap status : Normal
+2. The chronyc sources command displays information about the current time sources that
+chronyd is accessing.
+$ chronyc sources
+210 Number of sources = 3
+MS Name/IP address Stratum Poll Reach LastRx Last sample
+=========================================================================
+====
+#* GPS0 0 4 377 11 -479ns[ -621ns] /- 134ns
+^? a.b.c 2 6 377 23 -923us[ -924us] +/- 43ms
+^ d.e.f 1 6 377 21 -2629us[-2619us] +/- 86ms
+You can specify the optional -v argument to print more verbose information. In this case, extra
+caption lines are shown as a reminder of the meanings of the columns.
+3. The sourcestats command displays information about the drift rate and offset estimation
+process for each of the sources currently being examined by chronyd. To check chrony source
+statistics, issue the following command:
+$ chronyc sourcestats
+210 Number of sources = 1
+Name/IP Address NP NR Span Frequency Freq Skew Offset Std Dev
+=========================================================================
+====
+abc.def.ghi 11 5 46m -0.001 0.045 1us 25us
+The optional argument -v can be specified, meaning verbose. In this case, extra caption lines are
+shown as a reminder of the meanings of the columns.
+Additional resources
+chronyc(1) man page on your system
+12.4.3. Manually adjusting the System Clock
+You can manually adjust the System Clock.
+Procedure
+To step the system clock immediately, bypassing any adjustments in progress by slewing, enter:
+# chronyc makestep
+If the rtcfile directive is used, the real-time clock should not be manually adjusted.
+Random adjustments would interfere with chrony's need to measure the rate at which the
+real-time clock drifts.
+12.4.4. Disabling a chrony dispatcher script
+
+----- page 130 -----
+The chrony dispatcher script manages the online and offline state of the NTP servers. As a system
+administrator, you can disable the dispatcher script to keep chronyd polling the servers constantly.
+The NetworkManager executes the chrony dispatcher script during interface reconfiguration, stop or
+start operations. However, if you configure certain interfaces or routes outside of NetworkManager, you
+can encounter the following situation:
+1. The dispatcher script might run when no route to the NTP servers exists, causing the NTP
+servers to switch to the offline state.
+2. If you establish the route later, the script does not run again by default, and the NTP servers
+remain in the offline state.
+To ensure that chronyd can synchronize with your NTP servers, which have separately managed
+interfaces, disable the dispatcher script.
+Procedure
+To disable the chrony dispatcher script, edit the /etc/NetworkManager/dispatcher.d/20chrony-onoffline file as follows:
+#!/bin/sh
+exit 0
+NOTE
+When you upgrade or reinstall the chrony package, the packaged version of the
+dispatcher script replaces your modified dispatcher script.
+12.4.5. Setting up chrony in an isolated network
+For a network that is never connected to the Internet, one computer is selected to be the primary
+timeserver. The other computers are either direct clients of the server, or clients of clients. On the
+server, the drift file must be manually set with the average rate of drift of the system clock. If the server
+is rebooted, it will obtain the time from surrounding systems and calculate an average to set its system
+clock. Thereafter it resumes applying adjustments based on the drift file. The drift file will be updated
+automatically when the settime command is used.
+To set up chrony for a system in an isolated network, follow the steps mentioned below:
+Procedure
+1. On the system selected to be the server, edit /etc/chrony.conf as follows:
+driftfile /var/lib/chrony/drift
+commandkey 1
+keyfile /etc/chrony.keys
+initstepslew 10 client1 client3 client6
+local stratum 8
+manual
+allow <subnet>
+Where <subnet> is the network from which the clients are allowed to connect. Use Classless
+Inter-Domain Routing (CIDR) notation to specify the subnet.
+
+----- page 131 -----
+2. On the systems selected to be direct clients of the server, edit the /etc/chrony.conf as follows:
+server <server_fqdn>
+driftfile /var/lib/chrony/drift
+logdir /var/log/chrony
+log measurements statistics tracking
+keyfile /etc/chrony.keys
+commandkey 24
+local stratum 10
+initstepslew 20 ntp1.example.net
+allow <server_ip_address>
+Where <server_fqdn> is the host name of the server, and <server_ip_address> is the address
+of the server . Clients with this configuration will resynchronize with the server if it restarts.
+On the client systems which are not to be direct clients of the server, the /etc/chrony.conf file should be
+the same except that the local and allow directives should be omitted.
+In an isolated network, you can also use the local directive that enables a local reference mode, which
+allows chronyd operating as an NTP server to appear synchronized to real time, even when it was never
+synchronized or the last update of the clock happened a long time ago.
+To allow multiple servers in the network to use the same local configuration and to be synchronized to
+one another, without confusing clients that poll more than one server, use the orphan option of the
+local directive which enables the orphan mode. Each server needs to be configured to poll all other
+servers with local. This ensures that only the server with the smallest reference ID has the local
+reference active and other servers are synchronized to it. When the server fails, another one will take
+over.
+12.4.6. Configuring remote monitoring access
+The chronyc utility can access chronyd by using the following methods:
+IPv4 or IPv6.
+A domain socket, which is accessible locally by the root and chrony user.
+By default, chronyc connects to the Unix domain socket. The default path is
+/var/run/chrony/chronyd.sock. If this connection fails, chronyc tries to connect to 127.0.0.1 and then ::1.
+Only the following monitoring commands, which do not affect the behavior of chronyd, are allowed from
+the network:
+activity
+manual list
+rtcdata
+smoothing
+sources
+sourcestats
+tracking
+
+----- page 132 -----
+waitsync
+The set of hosts from which chronyd accepts these commands can be configured by using the following
+methods:
+You can use the cmdallow directive in the configuration file of chronyd.
+Run the cmdallow command in chronyc.
+By default, the commands are accepted only from localhost (127.0.0.1 or ::1).
+All other commands are allowed only through the Unix domain socket. When sent over the network,
+chronyd responds with a Not authorised error, even if it is from localhost.
+The following procedure describes how to access chronyd remotely with chronyc.
+Procedure
+1. Configure chrony to listen on local interface by adding the following to the /etc/chrony.conf
+file:
+bindcmdaddress 0.0.0.0
+and
+bindcmdaddress ::
+2. Allow commands from remote IP addresses, networks, and subnet:
+Add the following content to the /etc/chrony.conf file:
+cmdallow 192.168.1.0/24
+cmdallow 2001:db8::/64
+3. Open port 323 in the firewall to allow connections from remote systems:
+# firewall-cmd --permanent --add-port=323/udp
+4. Reload the firewall configuration:
+# firewall-cmd --reload
+Additional resources
+chrony.conf(5) man page on your system
+12.4.7. Monitoring NTP clients
+Display the list of clients that accessed the chronyd Network Time Protocol (NTP) server. This
+information is useful for verifying which clients are actively synchronizing and checking their connection
+history.
+
+----- page 133 -----
+Prerequisites
+The chronyd service is running.
+chronyd is configured to allow NTP clients. For example, add the allow directive to
+/etc/chrony.conf.
+Procedure
+1. Display a list of clients by using the chronyc clients command:
+# chronyc clients
+2. Review the command output:
+Hostname NTP Drop Int IntL Last Cmd Drop Int Last
+=========================================================================
+=========
+client1.example.net 10 0 6 - 10s 0 0 6 12s
+client2.example.net 8 0 6 - 25s 0 0 6 28s
+desktop-192-0-2-100.example.net 3 6 - 9s 0 0 6 11s
+The output fields include:
+Hostname: The hostname or IP address of the client.
+NTP: The number of NTP packets received from the client.
+Drop: The number of packets dropped by chronyd, typically due to rate-limiting.
+Int: The client’s polling interval in seconds (as a log base 2 value, e.g., 6 = $2^6$ = 64s).
+IntL: The average inter-poll interval (in seconds) for the client when rate limiting is active.
+This field shows '-' if rate limiting is not currently active for the client.
+Last: The elapsed time since the last NTP packet was received from this client. Use this
+value to determine which clients are synchronized or recently synchronized.
+Cmd: The number of chronyc (monitoring) command packets received from the client.
+NOTE
+If you have a number of clients and the command is slow to return, it might be
+due to performing DNS lookups. Use the -n option to disable hostname
+resolution and display IP addresses instead:
++
+# chronyc -n clients
+
+----- page 134 -----
+By default, chronyd monitors up to 4,096 clients. If you have more clients
+than this, you can increase the memory limit with clientloglimit in
+/etc/chrony.conf file. For example: clientloglimit 10000000
+12.4.8. Managing time synchronization using RHEL system roles
+You can manage time synchronization on multiple target machines using the timesync role. The
+timesync role installs and configures an NTP or PTP implementation to operate as an NTP or PTP client
+to synchronize the system clock.
+Note that using the timesync role also facilitates migration to chrony, because you can use the same
+playbook on all versions of Red Hat Enterprise Linux starting with RHEL 6 regardless of whether the
+system uses ntp or chrony to implement the NTP protocol.
+WARNING
+The timesync role replaces the configuration of the given or detected provider
+service on the managed host. Previous settings are lost, even if they are not
+specified in the role variables. The only preserved setting is the choice of provider if
+the timesync_ntp_provider variable is not defined.
+The following example shows how to apply the timesync role in a situation with just one pool of servers.
+Example 12.1. An example playbook applying the timesync role for a single pool of servers
+---
+- hosts: timesync-test
+vars:
+timesync_ntp_servers:
+- hostname: 2.rhel.pool.ntp.org
+pool: yes
+iburst: yes
+roles:
+- rhel-system-roles.timesync
+For a detailed reference on timesync role variables, install the rhel-system-roles package, and see the
+README.md or README.html files in the /usr/share/doc/rhel-system-roles/timesync directory.
+Additional resources
+Preparing a control node and managed nodes to use RHEL system roles
+12.4.9. Additional resources
+chronyc(1) and chronyd(8) man pages on your system
+
+
+----- page 135 -----
+Frequently Asked Questions
+12.5. CHRONY WITH HW TIMESTAMPING
+Hardware timestamping (HW) in some Network Interface Controller (NICs) provides accurate
+timestamping of incoming and outgoing packets. NTP timestamps are usually created by the kernel and
+chronyd with the use of the system clock. However, when HW timestamping is enabled, the NIC uses its
+own clock to generate the timestamps when packets are entering or leaving the link layer or the physical
+layer. When used with NTP, hardware timestamping can significantly improve the accuracy of
+synchronization. For best accuracy, both NTP servers and NTP clients need to use hardware
+timestamping. Under ideal conditions, a sub-microsecond accuracy may be possible.
+Another protocol for time synchronization that uses hardware timestamping is PTP.
+Unlike NTP, PTP relies on assistance in network switches and routers. If you want to achieve the best
+accuracy of synchronization, use PTP on networks that have switches and routers with PTP support, and
+prefer NTP on networks that do not have such switches and routers.
+12.5.1. Verifying support for hardware timestamping
+To verify that hardware timestamping with NTP is supported by an interface, use the ethtool -T
+command. An interface can be used for hardware timestamping with NTP if ethtool lists the
+SOF_TIMESTAMPING_TX_HARDWARE and SOF_TIMESTAMPING_TX_SOFTWARE capabilities
+and also the HWTSTAMP_FILTER_ALL filter mode.
+Procedure
+Display a device’s time stamping capabilities and associated PTP hardware clock:
+# ethtool -T enp1s0
+12.5.2. Enabling hardware timestamping
+You can enable hardware timestamping on one or multiple interfaces by using the hwtimestamp
+directive in the /etc/chrony.conf file. The directive can either specify a single interface, or a wildcard
+character can be used to enable hardware timestamping on all interfaces that support it.
+Procedure
+1. Edit the /etc/chrony.conf file and make the following changes:
+a. Add the hwtimestamp setting for interfaces which support hardware timestamping. For
+example:
+hwtimestamp enp1s0
+hwtimestamp eno*
+You can use the * wildcard if no other application, such as ptp4l uses hardware
+timestamping.
+b. Configure a short client polling interval by appending the minpoll and maxpoll options to
+the server setting, for example:
+
+----- page 136 -----
+server ntp.example.comlocal minpoll 0 maxpoll 0
+For hardware timestamping, you must configure a shorter polling interval than the default
+range (64-1024 seconds) to minimize the offset of the system clock.
+c. Enable the NTP interleaved mode by appending the xleave option to the server setting:
+server ntp.example.comlocal minpoll 0 maxpoll 0 xleave
+With this setting, chrony gets the hardware transmit timestamp only after sending a packet.
+This behavior prevents the server from saving the timestamp in packets to which it
+responds. With the xleave option, chrony can receive transmit timestamps that were
+generated after the transmission.
+d. Optional: Increase the maximum size of memory allocated for logging of client’s access on
+the server, for example:
+clientloglimit 100000000
+The default server configuration allows a few thousands of clients to use the interleaved
+mode concurrently. By increasing the value of the clientloglimit setting, you can configure
+the server for a large number of clients.
+2. Restart the chronyd service:
+# systemctrl restart chronyd
+Verification
+1. Optional: Verify in the /var/log/messages log file that hardware timestamping is enabled:
+chronyd[4081]: Enabled HW timestamping on enp1s0
+chronyd[4081]: Enabled HW timestamping on eno1
+2. If chronyd is configured as an NTP client or peer, display the transmit and receive timestamping
+modes and the interleaved mode:
+# chronyc ntpdata
+Output:
+[literal,subs="+quotes,verbatim,normal"]
+Remote address : 203.0.113.15 (CB00710F)
+Remote port : 123
+Local address : 203.0.113.74 (CB00714A)
+Leap status : Normal
+Version : 4
+Mode : Server
+Stratum : 1
+Poll interval : 0 (1 seconds)
+Precision : -24 (0.000000060 seconds)
+Root delay : 0.000015 seconds
+
+----- page 137 -----
+Root dispersion : 0.000015 seconds
+Reference ID : 47505300 (GPS)
+Reference time : Wed May 03 13:47:45 2017
+Offset : -0.000000134 seconds
+Peer delay : 0.000005396 seconds
+Peer dispersion : 0.000002329 seconds
+Response time : 0.000152073 seconds
+Jitter asymmetry: +0.00
+NTP tests : 111 111 1111
+Interleaved : Yes
+Authenticated : No
+TX timestamping : Hardware
+RX timestamping : Hardware
+Total TX : 27
+Total RX : 27
+Total valid RX : 27
+3. Report the stability of NTP measurements:
+# chronyc sourcestats
+Output:
+[literal,subs="+quotes,verbatim,normal"]
+210 Number of sources = 1
+Name/IP Address NP NR Span Frequency Freq Skew Offset Std Dev
+ntp.local 12 7 11 +0.000 0.019 +0ns 49ns
+This stability is reported in the Std Dev column. With hardware timestamping enabled, stability of NTP
+measurements should be in tens or hundreds of nanoseconds, under normal load.
+12.5.3. Configuring PTP-NTP bridge
+If a highly accurate Precision Time Protocol (PTP) primary timeserver is available in a network that does
+not have switches or routers with PTP support, a computer may be dedicated to operate as a PTP client
+and a stratum-1 NTP server. Such a computer needs to have two or more network interfaces, and be
+close to the primary timeserver or have a direct connection to it. This will ensure highly accurate
+synchronization in the network.
+Procedure
+1. Configure the ptp4l and phc2sys programs from the linuxptp packages to use one interface to
+synchronize the system clock using PTP.
+1. Configure chronyd to provide the system time using the other interface:
+bindaddress 203.0.113.74
+hwtimestamp enp1s0
+local stratum 1
+2. Restart the chronyd service:
+
+----- page 138 -----
+# systemctrl restart chronyd
+12.6. ACHIEVING SOME SETTINGS PREVIOUSLY SUPPORTED BY NTP
+IN CHRONY
+Some settings that were in previous major version of Red Hat Enterprise Linux supported by ntp, are not
+supported by chrony. The following sections list such settings, and describe ways to achieve them on a
+system with chrony.
+12.6.1. Monitoring by ntpq and ntpdc
+chronyd cannot be monitored by the ntpq and ntpdc utilities from the ntp distribution, because
+chrony does not support the NTP modes 6 and 7. It supports a different protocol and chronyc is the
+client implementation. For more information, see the chronyc(1) man page on your system.
+To monitor the status of the system clock synchronized by chronyd, you can:
+Use the tracking command
+Use the ntpstat utility, which supports chrony and provides a similar output as it used to with
+ntpd
+Example 12.2. Using the tracking command
+$ chronyc -n tracking
+Reference ID : 0A051B0A (10.5.27.10)
+Stratum : 2
+Ref time (UTC) : Thu Mar 08 15:46:20 2018
+System time : 0.000000338 seconds slow of NTP time
+Last offset : +0.000339408 seconds
+RMS offset : 0.000339408 seconds
+Frequency : 2.968 ppm slow
+Residual freq : +0.001 ppm
+Skew : 3.336 ppm
+Root delay : 0.157559142 seconds
+Root dispersion : 0.001339232 seconds
+Update interval : 64.5 seconds
+Leap status : Normal
+Example 12.3. Using the ntpstat utility
+$ ntpstat
+synchronised to NTP server (10.5.27.10) at stratum 2
+time correct to within 80 ms
+polling server every 64 s
+12.6.2. Using authentication mechanism based on public key cryptography
+In Red Hat Enterprise Linux 7, ntp supported Autokey, which is an authentication mechanism based on
+public key cryptography.
+
+----- page 139 -----
+In Red Hat Enterprise Linux 8, chronyd supports Network Time Security (NTS), a modern secure
+authentication mechanism, instead of Autokey. For more information, see Overview of Network Time
+Security (NTS) in chrony.
+12.6.3. Using ephemeral symmetric associations
+In Red Hat Enterprise Linux 7, ntpd supported ephemeral symmetric associations, which can be
+mobilized by packets from peers which are not specified in the ntp.conf configuration file. In Red Hat
+Enterprise Linux 8, chronyd needs all peers to be specified in chrony.conf. Ephemeral symmetric
+associations are not supported.
+Note that using the client/server mode enabled by the server or pool directive is more secure
+compared to the symmetric mode enabled by the peer directive.
+12.6.4. multicast/broadcast client
+Red Hat Enterprise Linux 7 supported the broadcast/multicast NTP mode, which simplifies
+configuration of clients. With this mode, clients can be configured to just listen for packets sent to a
+multicast/broadcast address instead of listening for specific names or addresses of individual servers,
+which may change over time.
+In Red Hat Enterprise Linux 8, chronyd does not support the broadcast/multicast mode. The main
+reason is that it is less accurate and less secure than the ordinary client/server and symmetric modes.
+There are several options of migration from an NTP broadcast/multicast setup:
+Configure DNS to translate a single name, such as ntp.example.com, to multiple addresses of
+different servers
+Clients can have a static configuration using only a single pool directive to synchronize with
+multiple servers. If a server from the pool becomes unreachable, or otherwise unsuitable for
+synchronization, the clients automatically replace it with another server from the pool.
+Distribute the list of NTP servers over DHCP
+When NetworkManager gets a list of NTP servers from the DHCP server, chronyd is
+automatically configured to use them. This feature can be disabled by adding PEERNTP=no to
+the /etc/sysconfig/network file.
+Use the Precision Time Protocol (PTP)
+This option is suitable mainly for environments where servers change frequently, or if a larger
+group of clients needs to be able to synchronize to each other without having a designated
+server.
+PTP was designed for multicast messaging and works similarly to the NTP broadcast mode. A
+PTP implementation is available in the linuxptp package.
+PTP normally requires hardware timestamping and support in network switches to perform well.
+However, PTP is expected to work better than NTP in the broadcast mode even with software
+timestamping and no support in network switches.
+In networks with very large number of PTP clients in one communication path, it is
+recommended to configure the PTP clients with the hybrid_e2e option to reduce the amount
+of network traffic generated by the clients. You can configure a computer running chronyd as
+an NTP client, and possibly NTP server, to operate also as a primary PTP timeserver to
+distribute synchronized time to a large number of computers using multicast messaging.
+
+----- page 140 -----
+12.7. OVERVIEW OF NETWORK TIME SECURITY (NTS) IN CHRONY
+Network Time Security (NTS) is an authentication mechanism for Network Time Protocol (NTP),
+designed to scale substantial clients. It verifies that the packets received from the server machines are
+unaltered while moving to the client machine. Network Time Security (NTS) includes a Key
+Establishment (NTS-KE) protocol that automatically creates the encryption keys used between the
+server and its clients.
+WARNING
+NTS is not compatible with the FIPS and OSPP profile. When you enable the FIPS
+and OSPP profile, chronyd that is configured with NTS can abort with a fatal
+message. You can disable the OSPP profile and FIPS mode for chronyd service by
+adding the GNUTLS_FORCE_FIPS_MODE=0 setting to the
+/etc/sysconfig/chronyd file.
+12.7.1. Enabling Network Time Security (NTS) on a client
+By default, Network Time Security (NTS) is not enabled. You can enable NTS in the /etc/chrony.conf.
+For that, perform the following steps:
+Prerequisites
+The time server supports NTS.
+Procedure
+Edit the /etc/crony.conf file, and make the following changes:
+1. Specify the server with the nts option in addition to the recommended iburst option.
+For example:
+server time.example.com iburst nts
+server nts.netnod.se iburst nts
+server ptbtime1.ptb.de iburst nts
+2. Add the following setting to avoid repeating the Network Time Security-Key Establishment
+(NTS-KE) session during system boot:
+ntsdumpdir /var/lib/chrony
+3. Add the following line to /etc/sysconfig/network to disable synchronization with Network Time
+Protocol (NTP) servers provided by DHCP:
+PEERNTP=no
+4. Restart the chronyd service:
+systemctl restart chronyd
+
+
+----- page 141 -----
+Verification
+Verify if the NTS keys were successfully established:
+# chronyc -N authdata
+Name/IP address Mode KeyID Type KLen Last Atmp NAK Cook CLen
+================================================================
+time.example.com NTS 1 15 256 33m 0 0 8 100
+nts.netnod.se NTS 1 15 256 33m 0 0 8 100
+ptbtime1.ptb.de NTS 1 15 256 33m 0 0 8 100
+The KeyID, Type, and KLen should have non-zero values. If the value is zero, check the system
+log for error messages from chronyd.
+Verify the client is making NTP measurements:
+# chronyc -N sources
+MS Name/IP address Stratum Poll Reach LastRx Last sample
+=========================================================
+time.example.com 3 6 377 45 +355us[ +375us] +/- 11ms
+nts.netnod.se 1 6 377 44 +237us[ +237us] +/- 23ms
+ptbtime1.ptb.de 1 6 377 44 -170us[ -170us] +/- 22ms
+The Reach column should have a non-zero value; ideally 377. If the value rarely gets 377 or
+never gets to 377, it indicates that NTP requests or responses are getting lost in the network.
+Additional resources
+chrony.conf(5) man page on your system
+12.7.2. Enabling Network Time Security (NTS) on a time server
+If you run your own Network Time Protocol (NTP) server, you can enable the server Network Time
+Security (NTS) support to facilitate its clients to synchronize securely.
+If the NTP server is a client of other servers, that is, it is not a Stratum 1 server, it should use NTS or
+symmetric key for its synchronization.
+Prerequisites
+Server private key in PEM format
+Server certificate with required intermediate certificates in PEM format
+Procedure
+1. Edit the /etc/chrony.conf file, and make the following changes:
+ntsserverkey /etc/pki/tls/private/<ntp-server.example.net>.key
+ntsservercert /etc/pki/tls/certs/<ntp-server.example.net>.crt
+
+----- page 142 -----
+2. Set permissions on both the private key and the certificate file that allow the chrony user to
+read the files, for example
+# chown root:chrony /etc/pki/tls/private/<ntp-server.example.net>.key
+/etc/pki/tls/certs/<ntp-server.example.net>.crt
+# chmod 644 /etc/pki/tls/private/<ntp-server.example.net>.key /etc/pki/tls/certs/<ntpserver.example.net>.crt
+3. Ensure that the ntsdumpdir /var/lib/chrony setting is present.
+4. Open the required ports in firewalld:
+# firewall-cmd --permanent --add-port={323/udp,4460/tcp}
+# firewall-cmd --reload
+5. Restart the chronyd service:
+# systemctl restart chronyd
+Verification
+1. Perform a test from a client machine:
+$ chronyd -Q -t 3 'server
+ntp-server.example.net iburst nts maxsamples 1'
+2021-09-15T13:45:26Z chronyd version 4.1 starting (+CMDMON +NTP +REFCLOCK +RTC
++PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 +DEBUG)
+2021-09-15T13:45:26Z Disabled control of system clock
+2021-09-15T13:45:28Z System clock wrong by 0.002205 seconds (ignored)
+2021-09-15T13:45:28Z chronyd exiting
+The System clock wrong message indicates the NTP server is accepting NTS-KE connections
+and responding with NTS-protected NTP messages.
+2. Verify the NTS-KE connections and authenticated NTP packets observed on the server:
+# chronyc serverstats
+NTP packets received : 7
+NTP packets dropped : 0
+Command packets received : 22
+Command packets dropped : 0
+Client log records dropped : 0
+NTS-KE connections accepted: 1
+NTS-KE connections dropped : 0
+Authenticated NTP packets: 7
+If the value of the NTS-KE connections accepted and Authenticated NTP packets field is a
+non-zero value, it means that at least one client was able to connect to the NTS-KE port and
+send an authenticated NTP request.
+
+----- page 143 -----
+Langpacks are meta-packages which install extra add-on packages containing translations, dictionaries
+and locales for every package installed on the system.
+On a Red Hat Enterprise Linux 8 system, langpacks installation is based on the langpacks-<langcode>
+language meta-packages and RPM weak dependencies (Supplements tag).
+There are two prerequisites to be able to use langpacks for a selected language. If these prerequisites
+are fulfilled, the language meta-packages pull their langpack for the selected language automatically in
+the transaction set.
+Prerequisites
+The langpacks-<langcode> language meta-package for the selected language has been
+installed on the system.
+On Red Hat Enterprise Linux 8, the langpacks meta packages are installed automatically with
+the initial installation of the operating system using the Anaconda installer, because these
+packages are available in the in Application Stream repository.
+For more information, see Checking languages that provide langpacks .
+The base package, for which you want to search the locale packages, has already been installed
+on the system.
+13.1. CHECKING LANGUAGES THAT PROVIDE LANGPACKS
+Follow this procedure to check which languages provide langpacks.
+Procedure
+Execute the following command:
+# yum list langpacks-*
+13.2. WORKING WITH RPM WEAK DEPENDENCY-BASED LANGPACKS
+This section describes multiple actions that you may want to perform when querying RPM weak
+dependency-based langpacks, installing or removing language support.
+13.2.1. Listing already installed language support
+To list the already installed language support, use this procedure.
+Procedure
+Execute the following command:
+# yum list installed langpacks*
+13.2.2. Checking the availability of language support
+
+----- page 144 -----
+To check if language support is available for any language, use the following procedure.
+Procedure
+Execute the following command:
+# yum list available langpacks*
+13.2.3. Listing packages installed for a language
+To list what packages get installed for any language, use the following procedure:
+Procedure
+Execute the following command:
+# yum repoquery --whatsupplements langpacks-<locale_code>
+13.2.4. Installing language support
+To add new a language support, use the following procedure.
+Procedure
+Execute the following command:
+# yum install langpacks-<locale_code>
+13.2.5. Removing language support
+To remove any installed language support, use the following procedure.
+Procedure
+Execute the following command:
+# yum remove langpacks-<locale_code>
+13.3. SAVING DISK SPACE BY USING GLIBC-LANGPACK-
+<LOCALE_CODE>
+Currently, all locales are stored in the /usr/lib/locale/locale-archive file, which requires a lot of disk
+space.
+On systems where disk space is a critical issue, such as containers and cloud images, or only a few locales
+are needed, you can use the glibc locale langpack packages (glibc-langpack-<locale_code>).
+To install locales individually, and thus gain a smaller package installation footprint, use the following
+procedure.
+Procedure
+
+----- page 145 -----
+Execute the following command:
+# yum install glibc-langpack-<locale_code>
+When installing the operating system with Anaconda, glibc-langpack-<locale_code> is installed for the
+language you used during the installation and also for the languages you selected as additional
+languages. Note that glibc-all-langpacks, which contains all locales, is installed by default, so some
+locales are duplicated. If you installed glibc-langpack-<locale_code> for one or more selected
+languages, you can delete glibc-all-langpacks after the installation to save the disk space.
+Note that installing only selected glibc-langpack-<locale_code> packages instead of glibc-alllangpacks has impact on run time performance.
+NOTE
+If disk space is not an issue, keep all locales installed by using the glibc-all-langpacks
+package.
+
+----- page 146 -----
+CHAPTER 14. DUMPING A CRASHED KERNEL FOR LATER
+ANALYSIS
+To analyze why a system crashed, use the kdump service to save the contents of the system’s memory
+for later analysis. Configure kdump using the RHEL web console or the corresponding RHEL system
+role.
+14.1. WHAT IS KDUMP
+kdump provides a crash dumping mechanism that generates a vmcore file containing system memory
+contents for analysis. It uses kexec to boot into a reserved second kernel without a reboot. The crashed
+kernel’s memory is captured accurately, as a result.
+A kernel crash dump can be the only information available if a system failure occur.
+Therefore, operational kdump is important in mission-critical environments. Red Hat
+advises to regularly update and test kexec-tools in your normal kernel update cycle. This
+is important when you install new kernel features.
+If you have multiple kernels on a machine, you can enable kdump for all installed kernels or for specified
+kernels only. When you install kdump, the system creates a default /etc/kdump.conf file.
+/etc/kdump.conf includes the default minimum kdump configuration, which you can edit to customize
+the kdump configuration.
+14.2. CONFIGURING KDUMP MEMORY USAGE AND TARGET
+LOCATION IN WEB CONSOLE
+You can configure the memory reserve for the kdump kernel and also specify the target location to
+capture the vmcore dump file with the RHEL web console interface.
+Prerequisites
+The web console must be installed and accessible. For details, see Installing the web console.
+Procedure
+1. In the web console, open the Kernel dump tab and start the kdump service by setting the
+Kernel crash dump switch to on.
+2. Configure the kdump memory usage in the terminal, for example:
+$ sudo grubby --update-kernel ALL --args crashkernel=512M
+Restart the system to apply the changes.
+3. In the Kernel dump tab, click Edit at the end of the Crash dump location field.
+4. Specify the target directory for saving the vmcore dump file:
+For a local filesystem, select Local Filesystem from the drop-down menu.
+
+----- page 147 -----
+For a remote system by using the SSH protocol, select Remote over SSH from the dropdown menu and specify the following fields:
+In the Server field, enter the remote server address.
+In the SSH key field, enter the SSH key location.
+In the Directory field, enter the target directory.
+For a remote system by using the NFS protocol, select Remote over NFS from the dropdown menu and specify the following fields:
+In the Server field, enter the remote server address.
+In the Export field, enter the location of the shared folder of an NFS server.
+In the Directory field, enter the target directory.
+NOTE
+You can reduce the size of the vmcore file by selecting the
+Compression checkbox.
+5. Optional: Display the automation script by clicking View automation script.
+A window with the generated script opens. You can browse a shell script and an Ansible
+Playbook generation options tab.
+6. Optional: Copy the script by clicking Copy to clipboard.
+You can use this script to apply the same configuration on multiple machines.
+Verification
+1. Click Test configuration.
+2. Click Crash system under Test kdump settings.
+WARNING
+When you start the system crash, the kernel operation stops and results in a
+system crash with data loss.
+Additional resources
+Supported kdump targets
+14.3. KDUMP USING RHEL SYSTEM ROLES
+RHEL system roles is a collection of Ansible roles and modules that provide a consistent configuration
+interface to remotely manage multiple RHEL systems. With the kdump role, you can set the basic kernel
+dump parameters on multiple systems.
+
+CHAPTER 14. DUMPING A CRASHED KERNEL FOR LATER ANALYSIS
+
+----- page 148 -----
+WARNING
+The kdump role replaces the kdump configuration of the managed hosts entirely
+by replacing the /etc/kdump.conf file. Additionally, if the kdump role is applied, all
+previous kdump settings are also replaced, even if they are not specified by the role
+variables, by replacing the /etc/sysconfig/kdump file.
+The following example playbook shows how to apply the kdump system role to set the location of the
+crash dump files:
+---
+- hosts: kdump-test
+vars:
+kdump_path: /var/crash
+roles:
+- rhel-system-roles.kdump
+For a detailed reference on kdump role variables, install the rhel-system-roles package, and see the
+README.md or README.html files in the /usr/share/doc/rhel-system-roles/kdump directory.
+Additional resources
+Introduction to RHEL system roles
+14.4. ADDITIONAL RESOURCES
+Installing kdump
+Configuring kdump on the command line
+Configuring kdump in the web console
+
+
+----- page 149 -----
+To back up and restore your system, Red Hat Enterprise Linux provides the Relax-and-Recover (ReaR)
+utility.
+You can use ReaR as a disaster recovery solution and also for system migration.
+By using ReaR, you can perform the following tasks:
+Produce a system backup and a bootable image, and use the image to restore the system from
+an existing backup.
+Replicate the original storage layout.
+Restore user and system files.
+Restore the system to different hardware.
+Additionally, for disaster recovery, you can also integrate certain backup software with ReaR.
+15.1. SETTING UP REAR AND MANUALLY CREATING A BACKUP
+To create a rescue system, first install the packages for the Relax-and-Recover (ReaR) utility, adjust
+ReaR settings, and manually generate a system backup. This prepares your system for potential disaster
+recovery operations.
+Prerequisites
+The necessary configurations based on your backup restore plan are ready.
+NOTE
+The following steps use the NETFS backup method in example configurations.
+This method is fully-integrated and built-in with ReaR, and produces a backup in a
+location specified by the BACKUP_URL configuration setting. By default it uses
+the system tar utility to create a backup archive named backup.tar.gz.
+You are using the Intel 64 or AMD64 (x86-64) hardware architecture, or the IBM POWER littleendian (ppc64le) architecture.
+If you are using the IBM Z architecture, see Using a ReaR rescue image on the 64-bit IBM Z
+architecture.
+ReaR currently does not support the 64-bit ARM architecture.
+Procedure
+1. Install the ReaR utility:
+# yum install rear
+2. Modify the ReaR configuration file in an editor of your choice, for example:
+# vi /etc/rear/local.conf
+
+----- page 151 -----
+4. Optional: Schedule regular automatic ReaR backup. You can use a variety of backup methods,
+based on your use case. For example:
+Adjust the /etc/cron.d/rear crontab file to regularly perform the rear mkbackup command:
+30 1 * * * /usr/sbin/rear mkbackup
+NOTE
+By default setting in the /etc/cron.d/rear file runs the rear mkrescue
+command automatically at 1:30 AM every day to create a rescue system.
+However, the default setting does not create a backup of the data.
+If you use an external backup method, schedule an external backup. The details depend on
+the backup method that you are using in ReaR.
+Verification
+1. Burn the ISO image of the rescue system to a DVD, and attempt to use the DVD to boot.
+If this displays a Relax-and-Recover interface after booting, the rescue DVD works correctly.
+2. Use the ReaR interface to restore the system, and test that the restored system works.
+Next steps
+Recovering your system by using ReaR
+Modifying the content of the ReaR backup
+15.2. USING A REAR RESCUE IMAGE ON THE 64-BIT IBM Z
+ARCHITECTURE
+To quickly recover and restore systems running on the IBM Z architecture, you can use the Relax-andRecover (ReaR) rescue image.
+ReaR provides basic functionality on the 64-bit IBM Z architecture and is fully supported in RHEL 8.8
+and later. You can create a ReaR rescue image on IBM Z only in the z/VM environment. Backing up and
+recovering logical partitions (LPARs) is not supported.
+ReaR on the 64-bit IBM Z architecture is supported only with the rear package version
+2.6-9.el8 or later. Earlier versions are available as a Technology Preview feature only. For
+more information about the support scope of Red Hat Technology Preview features, see
+https://access.redhat.com/support/offerings/techpreview.
+The only output method currently available is Initial Program Load (IPL). IPL produces a kernel and an
+initial RAM disk (initrd) that can be used with the zIPL boot loader.
+Procedure
+1. Install ReaR:
+
+----- page 156 -----
+CHAPTER 16. INSTALLING AND USING DYNAMIC
+PROGRAMMING LANGUAGES
+For developing and running applications, Red Hat provides runtime languages such as Python, PHP, and
+Tcl/Tk.
+16.1. INTRODUCTION TO PYTHON
+Python is a high-level programming language that supports multiple programming paradigms, such as
+object-oriented, imperative, functional, and procedural paradigms. Python has dynamic semantics and
+can be used for general-purpose programming.
+With Red Hat Enterprise Linux, many packages that are installed on the system, such as packages
+providing system tools, tools for data analysis, or web applications, are written in Python. To use these
+packages, you must have the python* packages installed.
+16.1.1. Python versions
+Two incompatible versions of Python are widely used, Python 2.x and Python 3.x. RHEL 8 provides the
+following versions of Python.
+Table 16.1. Python versions in RHEL 8
+Version
+Package to
+install
+Command examples
+Available since
+Life cycle
+Python 3.11
+python3.11
+python3.11, pip3.11
+RHEL 8.8
+shorter
+Python 3.12
+python3.12
+python3.12, pip3.12
+RHEL 8.10
+shorter
+For details about the length of support, see Red Hat Enterprise Linux Life Cycle and Red Hat Enterprise
+Linux Application Streams Life Cycle.
+Python 3.11 and Python 3.12 are distributed as suites of non-modular RPM packages, including the
+python3.11 and python3.12 packages.
+You can install multiple Python versions in parallel on the same RHEL 8 system.
+Always specify the version of Python when installing it, invoking it, or otherwise
+interacting with it. For example, use python3 instead of python in package and
+command names. All Python-related commands must also include the version, for
+example, pip3, pip2, pip3.11, or pip3.12.
+The unversioned python command (/usr/bin/python) is not available by default in RHEL
+8. You can configure it using the alternatives command; for instructions, see Configuring
+the unversioned Python
+Any manual changes to /usr/bin/python, except changes made using the alternatives
+command, might be overwritten upon an update.
+
+----- page 157 -----
+As a system administrator, use Python 3 for the following reasons:
+Python 3 represents the main development direction of the Python project.
+Support for Python 2 in the upstream community ended in 2020.
+Popular Python libraries are discontinuing Python 2 support in upstream.
+Python 2 in Red Hat Enterprise Linux 8 will have a shorter life cycle and aims to facilitate a
+smoother transition to Python 3 for customers.
+For developers, Python 3 has the following advantages over Python 2:
+Python 3 enables you to write expressive, maintainable, and correct code more easily.
+Code written in Python 3 will have greater longevity.
+Python 3 has new features, including asyncio, f-strings, advanced unpacking, keyword-only
+arguments, and chained exceptions.
+However, legacy software might require /usr/bin/python to be configured to Python 2. For this reason,
+no default python package is distributed with Red Hat Enterprise Linux 8, and you can choose between
+using Python 2 and 3 as /usr/bin/python, as described in Configuring the unversioned Python.
+System tools in Red Hat Enterprise Linux 8 use Python version 3.6 provided by the
+internal platform-python package, which is not intended to be used directly by
+customers. Use the python3.11 command from the python3.11 package.
+Do not remove the platform-python package from RHEL 8 because other packages
+require it.
+16.1.2. Notable differences between Python versions
+Python 3.6, 3.11, and 3.12 in RHEL 8 differ in system bindings and in how virtual environments are
+created. Use the python36 module when you need full compatibility with system tools; use venv rather
+than virtualenv for Python 3.11 and 3.12.
+Python bindings
+The python3.11 and python3.12 package suites do not include the same bindings to system tools
+(RPM, DNF, SELinux, and others) that are provided for the python36 module. Therefore, use
+python36 in instances where the highest compatibility with the base operating system or binary
+compatibility is necessary. In unique instances where system bindings are necessary together with
+later versions of various Python modules, use the python36 module in combination with third-party
+upstream Python modules installed through pip into Python’s venv or virtualenv environments.
+Python 3.11 and Python 3.12 virtual environments must be created using venv instead of virtualenv
+The virtualenv utility in RHEL 8, provided by the python3-virtualenv package, is not compatible
+with Python 3.11 and Python 3.12. An attempt to create a virtual environment by using virtualenv will
+fail with an error message, for example:
+$ virtualenv -p python3.11 venv3.11
+Running virtualenv with interpreter /usr/bin/python3.11
+ERROR: Virtual environments created by virtualenv < 20 are not compatible with Python 3.11.
+
+----- page 158 -----
+ERROR: Use python3.11 -m venv instead.
+To create Python 3.11 or Python 3.12 virtual environments, use the python3.11 -m venv or python3.12 -
+m venv commands instead, which use the venv module from the standard library.
+16.2. INSTALLING AND USING PYTHON
+In Red Hat Enterprise Linux 8, Python 3 is distributed in python3.11 and python3.12 package suites in
+the AppStream repository.
+WARNING
+Using the unversioned python command to install or run Python does not work by
+default due to ambiguity. Always specify the version of Python, or configure the
+system default version by using the alternatives command.
+16.2.1. Installing Python 3
+You can install the python3.11 and python3.12 package suites in parallel.
+You can install Python 3.11 and Python 3.12, including packages built for each version, in parallel on the
+same system, with the exception of the mod_wsgi module. Due to a limitation of the Apache HTTP
+Server, only one of the python3.11-mod_wsgi or python3.12-mod_wsgi packages can be installed on
+a system.
+Procedure
+To install Python 3.11 from the python3.11 RPM package, use:
+# yum install python3.11
+To install Python 3.12 from the python3.12 RPM package, use:
+# yum install python3.12
+Verification
+To verify the Python version installed on your system, use the --version option with the python
+command specific for your required version of Python.
+For Python 3.11:
+$ python3.11 --version
+For Python 3.12:
+$ python3.12 --version
+
+
+----- page 159 -----
+Additional resources
+Installing, managing, and removing user-space components
+16.2.2. Installing additional Python 3 packages
+Packages with add-on modules for Python 3.11 include the python3.11- prefix, and packages for Python
+3.12 include the python3.12- prefix. Always include the prefix when installing additional Python
+packages, as shown in the examples below.
+Procedure
+To install the pip package installer from Python 3.11, use:
+# yum install python3.11-pip
+To install the pip package installer from Python 3.12, use:
+# yum install python3.12-pip
+Additional resources
+Upstream documentation about Python add-on modules
+16.2.3. Installing additional Python 3 tools for developers
+Additional Python tools for developers are distributed mostly through the CodeReady Linux Builder
+(CRB) repository in the python3.11-* or python3.12-* packages.
+The CRB repository provides:
+The python3.11-* packages, which include:
+python3.11-pytest and its dependencies
+python3.11-idle
+python3.11-debug
+python3.11-Cython
+The python3.12-* packages, which include a similar set of packages as python3.11-*.
+The content in the CodeReady Linux Builder repository is unsupported by Red Hat.
+NOTE
+Not all upstream Python-related packages are available in RHEL.
+To install the python3*-pytest package, use the following procedure.
+
+----- page 160 -----
+Procedure
+1. Enable the CodeReady Linux Builder repository:
+# subscription-manager repos --enable codeready-builder-for-rhel-8-x86_64-rpms
+2. Install the python3*-pytest package:
+For Python 3.11:
+# yum install python3.11-pytest
+For Python 3.12:
+# yum install python3.12-pytest
+Additional resources
+How to enable and make use of content within CodeReady Linux Builder
+Package manifest
+16.2.4. Migrating from Python 2 to Python 3
+As a developer, you may want to migrate your former code that is written in Python 2 to Python 3.
+For more information about how to migrate large code bases to Python 3, see The Conservative Python
+3 Porting Guide.
+Note that after this migration, the original Python 2 code becomes interpretable by the Python 3
+interpreter and stays interpretable for the Python 2 interpreter as well.
+16.2.5. Using Python
+When running the Python interpreter or Python-related commands, always specify the version.
+Prerequisites
+Ensure that the required version of Python is installed.
+If you want to download and install third-party applications for Python 3.11 or Python 3.12, install
+the python3.11-pip or python3.12-pip package.
+
+----- page 161 -----
+WARNING
+Installing Python packages with pip as the root user places files in system
+locations. This can override RHEL libraries and might cause system
+instability or conflicts with supported packages. Red Hat does not support
+software installed by using pip at the system level. To avoid these issues,
+use pip within a virtual environment or install packages as a non-root user
+with the --user option.
+Procedure
+To run the Python 3.11 interpreter or related commands, use, for example:
+$ python3.11
+$ python3.11 -m venv --help
+$ python3.11 -m pip install package
+$ pip3.11 install package
+To run the Python 3.12 interpreter or related commands, use, for example:
+$ python3.12
+$ python3.12 -m venv --help
+$ python3.12 -m pip install package
+$ pip3.12 install package
+16.3. CONFIGURING THE UNVERSIONED PYTHON
+System administrators can configure the unversioned python command, located at /usr/bin/python, by
+using the alternatives command. Note that the required package, python3, python38, python39,
+python3.11, python3.12, must be installed before configuring the unversioned command to the
+respective version.
+The /usr/bin/python executable is controlled by the alternatives system. Any manual
+changes may be overwritten upon an update.
+Additional Python-related commands, such as pip3, do not have configurable
+unversioned variants.
+16.3.1. Configuring the unversioned python command directly
+You can configure the unversioned python command directly to a selected version of Python.
+Prerequisites
+Ensure that the required version of Python is installed.
+
+
+----- page 162 -----
+Procedure
+To configure the unversioned python command to Python 3.11, use:
+# alternatives --set python /usr/bin/python3.11
+To configure the unversioned python command to Python 3.12, use:
+# alternatives --set python /usr/bin/python3.12
+16.3.2. Configuring the unversioned python command to the required Python
+version interactively
+You can configure the unversioned python command to the required Python version interactively.
+Prerequisites
+Ensure that the required version of Python is installed.
+Procedure
+1. To configure the unversioned python command interactively, use:
+# alternatives --config python
+2. Select the required version from the provided list.
+3. To reset this configuration and remove the unversioned python command, use:
+# alternatives --auto python
+16.3.3. Additional resources
+alternatives(8) and unversioned-python(1) man pages on your system
+16.4. PACKAGING PYTHON 3 RPMS
+Most Python projects use Setuptools for packaging, and define package information in the setup.py
+file. For more information about Setuptools packaging, see the Setuptools documentation.
+You can also package your Python project into an RPM package, which provides the following
+advantages compared to Setuptools packaging:
+Specification of dependencies of a package on other RPMs (even non-Python)
+Cryptographic signing
+With cryptographic signing, content of RPM packages can be verified, integrated, and tested
+with the rest of the operating system.
+16.4.1. The spec file description for a Python package
+
+----- page 163 -----
+A spec file contains instructions that the rpmbuild utility uses to build an RPM. The instructions are
+included in a series of sections. A spec file has two main parts in which the sections are defined:
+Preamble (contains a series of metadata items that are used in the Body)
+Body (contains the main part of the instructions)
+An RPM SPEC file for Python projects has some specifics compared to non-Python RPM SPEC files.
+Most notably, a name of any RPM package of a Python library must always include the prefix
+determining the version, for example, python3.11 for Python 3.11, or python3.12 for Python 3.12.
+Other specifics are shown in the following spec file example for the python3-detox package. For
+description of such specifics, see the notes below the example.
+%global modname detox 1
+Name: python3-detox 2
+Version: 0.12
+Release: 4%{?dist}
+Summary: Distributing activities of the tox tool
+License: MIT
+URL: https://pypi.io/project/detox
+Source0: https://pypi.io/packages/source/d/%{modname}/%{modname}-%{version}.tar.gz
+BuildArch: noarch
+BuildRequires: python36-devel 3
+BuildRequires: python3-setuptools
+BuildRequires: python36-rpm-macros
+BuildRequires: python3-six
+BuildRequires: python3-tox
+BuildRequires: python3-py
+BuildRequires: python3-eventlet
+%?python_enable_dependency_generator 4
+%description
+Detox is the distributed version of the tox python testing tool. It makes efficient use of multiple CPUs
+by running all possible activities in parallel.
+Detox has the same options and configuration that tox has, so after installation you can run it in the
+same way and with the same options that you use for tox.
+$ detox
+%prep
+%autosetup -n %{modname}-%{version}
+%build
+%py3_build 5
+%install
+%py3_install
+%check
+
+----- page 164 -----
+The modname macro contains the name of the Python project. In this example it is detox.
+When packaging a Python project into RPM, the python3 prefix always needs to be added to the
+original name of the project. The original name here is detox and the name of the RPM is
+python3-detox.
+BuildRequires specifies what packages are required to build and test this package. In
+BuildRequires, always include items providing tools necessary for building Python packages:
+python36-devel and python3-setuptools. The python36-rpm-macros package is required so
+that files with /usr/bin/python3 interpreter directives are automatically changed to
+/usr/bin/python3.6.
+Every Python package requires some other packages to work correctly. Such packages need to be
+specified in the spec file as well. To specify the dependencies, you can use the
+%python_enable_dependency_generator macro to automatically use dependencies defined in
+the setup.py file. If a package has dependencies that are not specified using Setuptools, specify
+them within additional Requires directives.
+The %py3_build and %py3_install macros run the setup.py build and setup.py install commands,
+respectively, with additional arguments to specify installation locations, the interpreter to use, and
+other details.
+The check section provides a macro that runs the correct version of Python. The %{__python3}
+macro contains a path for the Python 3 interpreter, for example /usr/bin/python3. We recommend
+to always use the macro rather than a literal path.
+16.4.2. Common macros for Python 3 RPMs
+In a spec file, always use the macros that are described in the following Macros for Python 3 RPMs table
+rather than hardcoding their values.
+In macro names, always use python3 instead of unversioned python. Configure the particular Python 3
+version in the BuildRequires section of the SPEC file to python36-rpm-macros, python38-rpmmacros, python39-rpm-macros, python3.11-rpm-macros, or python3.12-rpm-macros.
+Table 16.2. Macros for Python 3 RPMs
+Macro
+Normal Definition
+Description
+%{__python3}
+/usr/bin/python3
+Python 3 interpreter
+%{__python3} setup.py test 6
+%files -n python3-%{modname}
+%doc CHANGELOG
+%license LICENSE
+%{_bindir}/detox
+%{python3_sitelib}/%{modname}/
+%{python3_sitelib}/%{modname}-%{version}*
+%changelog
+...
+
+----- page 165 -----
+%{python3_version}
+3.6
+The full version of the Python 3
+interpreter.
+%{python3_sitelib}
+/usr/lib/python3.6/site-packages
+Where pure-Python modules are
+installed.
+%{python3_sitearch}
+/usr/lib64/python3.6/sitepackages
+Where modules containing
+architecture-specific extensions
+are installed.
+%py3_build
+Runs the setup.py build
+command with arguments suitable
+for a system package.
+%py3_install
+Runs the setup.py install
+command with arguments suitable
+for a system package.
+Macro
+Normal Definition
+Description
+16.4.3. Automatic provides for Python RPMs
+When packaging a Python project, make sure that the following directories are included in the resulting
+RPM if these directories are present:
+.dist-info
+.egg-info
+.egg-link
+From these directories, the RPM build process automatically generates virtual pythonX.Ydist provides,
+for example, python3.6dist(detox). These virtual provides are used by packages that are specified by
+the %python_enable_dependency_generator macro.
+16.5. HANDLING INTERPRETER DIRECTIVES IN PYTHON SCRIPTS
+In Red Hat Enterprise Linux 8, executable Python scripts are expected to use interpreter directives (also
+known as hashbangs or shebangs) that explicitly specify at a minimum the major Python version. For
+example:
+#!/usr/bin/python3
+#!/usr/bin/python3.6
+#!/usr/bin/python3.8
+#!/usr/bin/python3.9
+#!/usr/bin/python3.11
+#!/usr/bin/python3.12
+The /usr/lib/rpm/redhat/brp-mangle-shebangs buildroot policy (BRP) script is run automatically when
+building any RPM package, and attempts to correct interpreter directives in all executable files.
+
+----- page 166 -----
+The BRP script generates errors when encountering a Python script with an ambiguous interpreter
+directive, such as:
+#!/usr/bin/python
+or
+#!/usr/bin/env python
+16.5.1. Modifying interpreter directives in Python scripts
+Modify interpreter directives in the Python scripts that cause the build errors at RPM build time.
+Prerequisites
+Some of the interpreter directives in your Python scripts cause a build error.
+Procedure
+To modify interpreter directives, complete one of the following tasks:
+Apply the pathfix.py script from the platform-python-devel package:
+# pathfix.py -pn -i %{__python3} PATH ...​
+Note that multiple PATHs can be specified. If a PATH is a directory, pathfix.py recursively
+scans for any Python scripts matching the pattern ^[a-zA-Z0-9_]+\.py$, not only those with an
+ambiguous interpreter directive. Add this command to the %prep section or at the end of the
+%install section.
+Modify the packaged Python scripts so that they conform to the expected format. For this
+purpose, pathfix.py can be used outside the RPM build process, too. When running pathfix.py
+outside an RPM build, replace %{__python3} from the example above with a path for the
+interpreter directive, such as /usr/bin/python3.
+If the packaged Python scripts require a version other than Python 3.11, adjust the preceding commands
+to include the required version.
+16.5.2. Changing /usr/bin/python3 interpreter directives in your custom packages
+By default, interpreter directives in the form of /usr/bin/python3 are replaced with interpreter directives
+pointing to Python from the platform-python package, which is used for system tools with Red Hat
+Enterprise Linux. You can change the /usr/bin/python3 interpreter directives in your custom packages
+to point to a specific version of Python that you have installed from the AppStream repository.
+Procedure
+To build your package for a specific version of Python, add the python*-rpm-macros
+subpackage of the respective python package to the BuildRequires section of the spec file.
+For example, for Python 3.11, include the following line:
+BuildRequires: python311-rpm-macros
+
+----- page 167 -----
+As a result, the /usr/bin/python3 interpreter directives in your custom package are
+automatically converted to /usr/bin/python3.11.
+NOTE
+To prevent the BRP script from checking and modifying interpreter directives, use the
+following RPM directive:
+%undefine __brp_mangle_shebangs
+16.6. USING THE PHP SCRIPTING LANGUAGE
+Hypertext Preprocessor (PHP) is a general-purpose scripting language mainly used for server-side
+scripting, which enables you to run the PHP code using a web server.
+In RHEL 8, the PHP scripting language is provided by the php module, which is available in multiple
+streams (versions).
+Depending on your use case, you can install a specific profile of the selected module stream:
+common - The default profile for server-side scripting using a web server. It includes several
+widely used extensions.
+minimal - This profile installs only the command line for scripting with PHP without using a web
+server.
+devel - This profile includes packages from the common profile and additional packages for
+development purposes.
+16.6.1. Installing the PHP scripting language
+You can install a selected version of the php module.
+Procedure
+To install a php module stream with the default profile, use:
+# yum module install php:stream
+Replace stream with the version of PHP you wish to install.
+For example, to install PHP 8.0:
+# yum module install php:8.0
+The default common profile installs also the php-fpm package, and preconfigures PHP for use
+with the Apache HTTP Server or nginx.
+To install a specific profile of a php module stream, use:
+# yum module install php:stream/profile
+
+----- page 168 -----
+Replace stream with the desired version and profile with the name of the profile you wish to
+install.
+For example, to install PHP 8.0 for use without a web server:
+# yum module install php:8.0/minimal
+Additional resources
+If you want to upgrade from an earlier version of PHP available in RHEL 8, see Switching to a
+later stream.
+For more information about managing RHEL 8 modules and streams, see Installing, managing,
+and removing user-space components.
+16.6.2. Using the PHP scripting language with a web server
+16.6.2.1. Using PHP with the Apache HTTP Server
+In Red Hat Enterprise Linux 8, the Apache HTTP Server runs PHP by using FastCGI Process Manager
+(FPM) by default. Install and configure Apache with PHP.
+Prerequisites
+The PHP scripting language is installed on your system.
+See Installing the PHP scripting language.
+Procedure
+1. Install the httpd module:
+# yum module install httpd:2.4
+2. Start the Apache HTTP Server:
+# systemctl start httpd
+Or, if the Apache HTTP Server is already running on your system, restart the httpd service
+after installing PHP:
+# systemctl restart httpd
+1. Start the php-fpm service:
+# systemctl start php-fpm
+2. Optional: Enable both services to start at boot time:
+# systemctl enable php-fpm httpd
+3. To obtain information about your PHP settings, create the index.php file with the following
+content in the /var/www/html/ directory:
+
+----- page 169 -----
+# echo '<?php phpinfo(); ?>' > /var/www/html/index.php
+4. To run the index.php file, point the browser to:
+http://<hostname>/
+5. Optional: Adjust configuration if you have specific requirements:
+/etc/httpd/conf/httpd.conf - generic httpd configuration
+/etc/httpd/conf.d/php.conf - PHP-specific configuration for httpd
+/usr/lib/systemd/system/httpd.service.d/php-fpm.conf - by default, the php-fpm service
+is started with httpd
+/etc/php-fpm.conf - FPM main configuration
+/etc/php-fpm.d/www.conf - default www pool configuration
+Example 16.1. Running a "Hello, World!" PHP script using the Apache HTTP Server
+1. Create a hello directory for your project in the /var/www/html/ directory:
+# mkdir hello
+2. Create a hello.php file in the /var/www/html/hello/ directory with the following content:
+# <!DOCTYPE html>
+<html>
+<head>
+<title>Hello, World! Page</title>
+</head>
+<body>
+<?php
+echo 'Hello, World!';
+?>
+</body>
+</html>
+3. Start the Apache HTTP Server:
+# systemctl start httpd
+4. To run the hello.php file, point the browser to:
+http://<hostname>/hello/hello.php
+As a result, a web page with the “Hello, World!" text is displayed.
+Additional resources
+Setting up the Apache HTTP web server
+
+----- page 170 -----
+16.6.2.2. Using PHP with the nginx web server
+You can run PHP code through the nginx web server. The steps below show how to install and
+configure nginx with PHP.
+Prerequisites
+The PHP scripting language is installed on your system.
+See Installing the PHP scripting language.
+Procedure
+1. Install an nginx module stream. Replace stream with the version of nginx you wish to install (for
+example, 1.18):
+# yum module install nginx:stream
+# yum module install nginx:1.18
+2. Start the nginx server, or if it is already running, restart the nginx service after installing PHP:
+# systemctl start nginx
+# systemctl restart nginx
+3. Start the php-fpm service:
+# systemctl start php-fpm
+4. Optional: Enable both services to start at boot time:
+# systemctl enable php-fpm nginx
+5. To obtain information about your PHP settings, create the index.php file with the following
+content in the /usr/share/nginx/html/ directory:
+# echo '<?php phpinfo(); ?>' > /usr/share/nginx/html/index.php
+6. To run the index.php file, point the browser to:
+http://<hostname>/
+7. Optional: Adjust configuration if you have specific requirements:
+/etc/nginx/nginx.conf - nginx main configuration
+/etc/nginx/conf.d/php-fpm.conf - FPM configuration for nginx
+/etc/php-fpm.conf - FPM main configuration
+/etc/php-fpm.d/www.conf - default www pool configuration
+
+----- page 171 -----
+8. Example — Running a "Hello, World!" PHP script: Create a hello directory for your project in the
+/usr/share/nginx/html/ directory:
+# mkdir hello
+9. Create a hello.php file in the /usr/share/nginx/html/hello/ directory with the following content:
+# <!DOCTYPE html>
+<html>
+<head>
+<title>Hello, World! Page</title>
+</head>
+<body>
+<?php
+echo 'Hello, World!';
+?>
+</body>
+</html>
+10. Start the nginx server:
+# systemctl start nginx
+11. To run the hello.php file, point the browser to:
+http://<hostname>/hello/hello.php
+As a result, a web page with the “Hello, World!" text is displayed.
+Additional resources
+Setting up and configuring NGINX
+16.6.3. Running a PHP script using the command line
+Run a PHP script from the command line to automate tasks or test code without using a web server.
+If you want to run php scripts using only command-line, install the minimal profile of a php module
+stream.
+See Installing the PHP scripting language.
+Prerequisites
+The PHP scripting language is installed on your system.
+See Installing the PHP scripting language.
+Procedure
+1. In a text editor, create a filename.php file
+Replace filename with the name of your file.
+2. Execute the created filename.php file from the command line:
+
+----- page 172 -----
+# php filename.php
+3. Example — Running a "Hello, World!" PHP script: Create a hello.php file with the following
+content using a text editor:
+<?php
+echo 'Hello, World!';
+?>
+4. Execute the hello.php file from the command line. "Hello, World!" is printed:
+# php hello.php
+16.6.4. Additional resources
+httpd(8) - The manual page for the httpd service containing the complete list of its commandline options.
+httpd.conf(5) - The manual page for httpd configuration, describing the structure and location
+of the httpd configuration files.
+nginx(8) - The manual page for the nginx web server containing the complete list of its
+command-line options and list of signals.
+php-fpm(8) - The manual page for PHP FPM describing the complete list of its command-line
+options and configuration files.
+16.7. GETTING STARTED WITH TCL/TK
+16.7.1. Introduction to Tcl/Tk
+Tool command language (Tcl) is a dynamic programming language. The interpreter for this language,
+together with the C library, is provided by the tcl package.
+Using Tcl paired with Tk (Tcl/Tk) enables creating cross-platform GUI applications. Tk is provided by
+the tk package.
+Note that Tk can refer to any of the following:
+A programming toolkit for multiple languages
+A Tk C library bindings available for multiple languages, such as C, Ruby, Perl and Python
+A wish interpreter that instantiates a Tk console
+A Tk extension that adds a number of new commands to a particular Tcl interpreter
+For more information about Tcl/Tk, see the Tcl/Tk manual or Tcl/Tk documentation web page.
+16.7.2. Notable changes in Tcl/Tk 8.6
+Red Hat Enterprise Linux 7 used Tcl/Tk 8.5. With Red Hat Enterprise Linux 8, Tcl/Tk version 8.6 is
+provided in the Base OS repository.
+
+----- page 173 -----
+Major changes in Tcl/Tk 8.6 compared to Tcl/Tk 8.5 are:
+Object-oriented programming support
+Stackless evaluation implementation
+Enhanced exceptions handling
+Collection of third-party packages built and installed with Tcl
+Multi-thread operations enabled
+SQL database-powered scripts support
+IPv6 networking support
+Built-in Zlib compression
+List processing
+Two new commands, lmap and dict map are available, which allow the expression of
+transformations over Tcl containers.
+Stacked channels by script
+Two new commands, chan push and chan pop are available, which allow to add or remove
+transformations to or from I/O channels.
+Major changes in Tk include:
+Built-in PNG image support
+Busy windows
+A new command, tk busy is available, which disables user interaction for a window or a widget
+and shows the busy cursor.
+New font selection dialog interface
+Angled text support
+Moving things on a canvas support
+For the detailed list of changes between Tcl 8.5 and Tcl 8.6, see Changes in Tcl/Tk 8.6.
+16.7.3. Migrating to Tcl/Tk 8.6
+Red Hat Enterprise Linux 7 used Tcl/Tk 8.5. With Red Hat Enterprise Linux 8, Tcl/Tk version 8.6 is
+provided in the Base OS repository.
+This section describes migration path to Tcl/Tk 8.6 for:
+Developers writing Tcl extensions or embedding Tcl interpreter into their applications
+Users scripting tasks with Tcl/Tk
+16.7.3.1. Migration path for developers of Tcl extensions
+To make your code compatible with Tcl 8.6, use the following procedure.
+
+----- page 174 -----
+Procedure
+1. Rewrite the code to use the interp structure. For example, if your code reads
+interp→errorLine, rewrite it to use the following function:
+Tcl_GetErrorLine(interp)
+This is necessary because Tcl 8.6 limits direct access to members of the interp structure.
+2. To make your code compatible with both Tcl 8.5 and Tcl 8.6, use the following code snippet in
+a header file of your C or C++ application or extension that includes the Tcl library:
+# include <tcl.h>
+# if !defined(Tcl_GetErrorLine)
+# define Tcl_GetErrorLine(interp) (interp→errorLine)
+# endif
+16.7.3.2. Migration path for users scripting their tasks with Tcl/Tk
+In Tcl 8.6, most scripts work the same way as with the previous version of Tcl.
+To migrate you code into Tcl 8.6, use this procedure.
+Procedure
+When writing a portable code, make sure to not use the commands that are no longer supported
+in Tk 8.6:
+tkIconList_Arrange
+tkIconList_AutoScan
+tkIconList_Btn1
+tkIconList_Config
+tkIconList_Create
+tkIconList_CtrlBtn1
+tkIconList_Curselection
+tkIconList_DeleteAll
+tkIconList_Double1
+tkIconList_DrawSelection
+tkIconList_FocusIn
+tkIconList_FocusOut
+tkIconList_Get
+tkIconList_Goto
+tkIconList_Index
+tkIconList_Invoke
+tkIconList_KeyPress
+tkIconList_Leave1
+tkIconList_LeftRight
+tkIconList_Motion1
+tkIconList_Reset
+tkIconList_ReturnKey
+tkIconList_See
+tkIconList_Select
+tkIconList_Selection
+tkIconList_ShiftBtn1
+tkIconList_UpDown
