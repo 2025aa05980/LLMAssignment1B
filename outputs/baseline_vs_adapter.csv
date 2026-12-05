@@ -32,12 +32,12 @@ sudo systemctl status my_service
 sudo systemctl start my_service
 ```
 
-- If you want",256,43.9,"You can enable a service to start automatically at boot by using the systemctl enable command. You can also check whether a service is running by using the systemctl status command.
+- If you want",256,44.4,"You can enable a service so that it starts automatically at boot. You can also check whether a service is running.
 Procedure:
-1. Enable the service to start automatically at boot:
+1. Enable the service:
 # systemctl enable <service-name>
 2. Check whether the service is running:
-# systemctl status <service-name>",70,2,2
+# systemctl status <service-name>",55,2,2
 2,A user reports that a web application on a RHEL 9 server is unreachable. How do I permanently open port 443/tcp in firewalld and verify the change?,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server, you can use the following steps:
 
 ### Step 1: Open the firewall
@@ -72,7 +72,7 @@ sudo journalctl -u firewalld
 
 This will show you the logs for the `firewalld` service, which can help you troubleshoot any issues.
 
-### Step 5: (Optional) Restart the firewall",256,43.2,"To permanently open port 443/tcp in firewalld, use the following command:
+### Step 5: (Optional) Restart the firewall",256,43.1,"To permanently open port 443/tcp in firewalld, use the following command:
 # firewall-cmd --permanent --add-port=443/tcp
 To verify that the port is open, use the following command:
 # firewall-cmd --list-all
@@ -102,11 +102,5 @@ The output should include the following line:
 - Removing any malicious software or data that may have been compromised
 - Restoring any affected systems and networks to a known good state
 
-4. Eradication: This phase involves removing the root cause of the incident and restoring the organization's systems and networks to",256,44.3,"The incident response life cycle is a process that organizations use to respond to security incidents. The phases of the incident response life cycle are:
-Preparation: The preparation phase is the first step in the incident response life cycle. During this phase, organizations prepare for potential security incidents. The preparation phase includes the following activities:
-Identifying potential security incidents and vulnerabilities Assessing the potential impact of a security incident Developing a response plan for a security incident
-Incident detection: The incident detection phase is the second step in the incident response life cycle. During this phase, organizations detect potential security incidents. The incident detection phase includes the following activities:
-Monitoring for potential security incidents and vulnerabilities Identifying potential security incidents and vulnerabilities
-Incident response: The incident response phase is the third step in the incident response life cycle. During this phase, organizations respond to potential security incidents. The incident response phase includes the following activities:
-Identifying the cause of the security incident and the affected systems and data Controlling the security incident and mitigating the impact of the security incident Containing the security incident and preventing further damage to the organization
-Incident investigation: The incident investigation phase is the fourth step in the incident response life cycle. During this phase, organizations investigate the cause of the security incident and the affected systems",256,5,2
+4. Eradication: This phase involves removing the root cause of the incident and restoring the organization's systems and networks to",256,44.4,"The incident response life cycle is a process that organizations use to respond to security incidents. The phases of the incident response life cycle are:
+Preparation: The preparation phase is the first step in the incident response life cycle. It involves planning and preparing for the incident response process. The goal of this phase is to ensure that the organization is prepared to respond to security incidents. Detection: The detection phase is the second step in the incident response life cycle. It involves identifying and analyzing security incidents. The goal of this phase is to identify and analyze security incidents that have occurred. Containment: The containment phase is the third step in the incident response life cycle. It involves isolating the affected systems and networks to prevent the incident from spreading. The goal of this phase is to contain the incident and prevent it from spreading to other systems and networks. Eradication: The eradication phase is the fourth step in the incident response life cycle. It involves removing the cause of the incident and restoring the systems and networks to their normal state. The goal of this phase is to remove the cause of the incident and restore the systems and networks to their normal state. Recovery: The recovery phase is the fifth step in the incident response life cycle. It involves restoring the systems and networks to their normal",256,5,5

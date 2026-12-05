@@ -32,7 +32,7 @@ sudo systemctl status my_service
 sudo systemctl start my_service
 ```
 
-- If you want",256,43.9
+- If you want",256,44.4
 2,A user reports that a web application on a RHEL 9 server is unreachable. How do I permanently open port 443/tcp in firewalld and verify the change?,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server, you can use the following steps:
 
 ### Step 1: Open the firewall
@@ -67,7 +67,7 @@ sudo journalctl -u firewalld
 
 This will show you the logs for the `firewalld` service, which can help you troubleshoot any issues.
 
-### Step 5: (Optional) Restart the firewall",256,43.2
+### Step 5: (Optional) Restart the firewall",256,43.1
 3,"What are the phases of the incident response life cycle, and what activities happen in each phase?","The phases of the incident response life cycle are:
 
 1. Preparation: This phase involves gathering and analyzing information about the organization, identifying potential threats, and developing a plan for responding to incidents. Activities in this phase include:
@@ -92,4 +92,4 @@ This will show you the logs for the `firewalld` service, which can help you trou
 - Removing any malicious software or data that may have been compromised
 - Restoring any affected systems and networks to a known good state
 
-4. Eradication: This phase involves removing the root cause of the incident and restoring the organization's systems and networks to",256,44.3
+4. Eradication: This phase involves removing the root cause of the incident and restoring the organization's systems and networks to",256,44.4

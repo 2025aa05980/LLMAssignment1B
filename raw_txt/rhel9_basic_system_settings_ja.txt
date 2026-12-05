@@ -1,0 +1,4317 @@
+
+----- page 1 -----
+Red Hat Enterprise Linux 9
+基本的なシステム設定
+システムに必要な機能の設定とシステム環境のカスタマイズ
+Last Updated: 2026-11-17
+
+----- page 2 -----
+
+----- page 3 -----
+Red Hat Enterprise Linux 9 基本的なシステム設定
+システムに必要な機能の設定とシステム環境のカスタマイズ
+Enter your first name here. Enter your surname here.
+Enter your organisation's name here. Enter your organisational division here.
+Enter your email address here.
+
+----- page 4 -----
+Legal Notice
+Copyright © 2026 | You need to change the HOLDER entity in the en-
+US/Configuring_basic_system_settings.ent file |.
+The text of and illustrations in this document are licensed by Red Hat under a Creative Commons
+Attribution–Share Alike 3.0 Unported license ("CC-BY-SA"). An explanation of CC-BY-SA is
+available at
+http://creativecommons.org/licenses/by-sa/3.0/
+. In accordance with CC-BY-SA, if you distribute this document or an adaptation of it, you must
+provide the URL for the original version.
+Red Hat, as the licensor of this document, waives the right to enforce, and agrees not to assert,
+Section 4d of CC-BY-SA to the fullest extent permitted by applicable law.
+Red Hat, Red Hat Enterprise Linux, the Shadowman logo, the Red Hat logo, JBoss, OpenShift,
+Fedora, the Infinity logo, and RHCE are trademarks of Red Hat, Inc., registered in the United States
+and other countries.
+Linux ® is the registered trademark of Linus Torvalds in the United States and other countries.
+Java ® is a registered trademark of Oracle and/or its affiliates.
+XFS ® is a trademark of Silicon Graphics International Corp. or its subsidiaries in the United States
+and/or other countries.
+MySQL ® is a registered trademark of MySQL AB in the United States, the European Union and
+other countries.
+Node.js ® is an official trademark of Joyent. Red Hat is not formally related to or endorsed by the
+official Joyent Node.js open source or commercial project.
+The OpenStack ® Word Mark and OpenStack logo are either registered trademarks/service marks
+or trademarks/service marks of the OpenStack Foundation, in the United States and other
+countries and are used with the OpenStack Foundation's permission. We are not affiliated with,
+endorsed or sponsored by the OpenStack Foundation, or the OpenStack community.
+All other trademarks are the property of their respective owners.
+Abstract
+基本的なシステム管理タスク、環境設定、システムの登録、ネットワークアクセスとシステムセ
+キュリティーの設定を行います。ユーザー、グループ、ファイルのパーミッションを管理します。
+複数の RHEL システム上のシステム設定インターフェイスを管理するには、システムロールを使用
+します。効率的なサービス管理には systemd を使用します。chrony を使用して Network Time
+Protocol (NTP) を設定します。ReaR を使用してシステムをバックアップおよび復元します。
+
+----- page 5 -----
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+Table of Contents
+RED HAT ドキュメントへのフィードバック (英語のみ)
+第1章 基本的なネットワークアクセスの設定と管理
+1.1. グラフィカルインストールモードでのネットワークおよびホスト名の設定
+1.2. NMCLI を使用したイーサネット接続の設定
+1.3. NMTUI を使用したイーサネット接続の設定
+1.4. NETWORK RHEL システムロールとインターフェイス名を使用した動的 IP アドレスでのイーサネット接続の
+設定
+1.5. 関連情報
+第2章 システム登録およびサブスクリプション管理
+2.1. コマンドラインを使用したシステムの登録
+2.2. WEB コンソールを使用したシステムの登録
+2.3. GNOME デスクトップ環境でのシステムの登録
+第3章 RED HAT サポートへのアクセス
+3.1. SOSREPORT ユーティリティーを使用したシステムに関する診断情報を収集し、サポートチケットに添付
+第4章 基本的な環境設定の変更
+4.1. 日付および時刻の設定
+4.1.1. 日付、時刻、およびタイムゾーン設定の手動設定
+4.2. WEB コンソールを使用した時間の設定
+4.3. システムロケールの設定
+4.4. キーボードレイアウトの設定
+4.5. テキストコンソールモードでフォントサイズの変更
+第5章 2 つのシステム間での OPENSSH を使用したセキュアな通信の使用
+5.1. SSH 鍵ペアの生成
+5.2. OPENSSH サーバーで鍵ベースの認証を唯一の方法として設定する
+5.3. SSH-AGENT を使用した SSH 認証情報のキャッシュ
+5.4. スマートカードに保存した SSH 鍵による認証
+5.5. 関連情報
+第6章 ログファイルを使用した問題のトラブルシューティング
+6.1. SYSLOG メッセージを処理するサービス
+6.2. SYSLOG メッセージを保存するログファイル
+6.3. コマンドラインでのログの表示
+6.4. WEB コンソールでのログの確認
+6.4.1. Web コンソールでのログの確認
+6.4.2. Web コンソールでのログのフィルタリング
+6.4.3. Web コンソールでログをフィルターするためのテキスト検索オプション
+6.4.4. テキストボックスのボックスを使用した Web コンソールでのログのフィルター
+6.4.5. ログフィルタリングのオプション
+6.5. 関連情報
+第7章 ユーザーおよびグループの管理
+7.1. ユーザーアカウントおよびグループアカウントの管理の概要
+7.1.1. ユーザーとグループの概要
+7.1.2. 予約ユーザーおよびグループ ID の設定
+7.1.3. ユーザープライベートグループ
+7.2. ユーザーアカウントの管理
+7.2.1. コマンドラインツールを使用したアカウントとグループの管理
+5
+6
+6
+7
+10
+14
+16
+17
+17
+18
+19
+21
+21
+23
+23
+23
+24
+25
+25
+26
+28
+28
+29
+30
+31
+32
+33
+33
+33
+33
+35
+35
+35
+36
+38
+38
+40
+41
+41
+41
+41
+42
+42
+43
+Table of Contents
+1
+
+----- page 6 -----
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+7.3. コマンドラインからのユーザーの管理
+7.3.1. コマンドラインでの新規ユーザーの追加
+7.3.2. コマンドラインでの新規グループの追加
+7.3.3. コマンドラインから補助グループにユーザーを追加
+7.3.4. グループディレクトリーの作成
+7.3.5. コマンドラインでのユーザーの削除
+7.4. WEB コンソールでユーザーアカウントの管理
+7.4.1. Web コンソールを使用した新規アカウントの追加
+7.4.2. Web コンソールでパスワード有効期限の強制
+7.5. コマンドラインを使用したユーザーグループの編集
+7.5.1. プライマリーユーザーグループおよび補助ユーザーグループ
+7.5.2. ユーザーのプライマリーグループおよび補助グループのリスト表示
+7.5.3. ユーザーのプライマリーグループの変更
+7.5.4. コマンドラインから補助グループにユーザーを追加
+7.5.5. 補助グループからユーザーの削除
+7.5.6. ユーザーの補助グループのすべての変更
+7.6. ROOT パスワードの変更およびリセット
+7.6.1. root ユーザーとしての root パスワードの変更
+7.6.2. root 以外のユーザーが root パスワードを変更またはリセット
+7.6.3. root パスワードのリセット
+第8章 SUDO アクセスの管理
+8.1. SUDOERS のユーザー認可
+8.2. グループのメンバーが ROOT としてコマンドを実行できるようにするための SUDO ルールを追加する
+8.3. 非特権ユーザーが特定のコマンドを実行できるようにする
+8.4. RHEL システムロールを使用したカスタム SUDOERS 設定の適用
+第9章 ファイルシステムの権限の管理
+9.1. ファイル権限の管理
+9.1.1. ベースファイルのパーミッション
+9.1.2. ユーザーファイル作成モードマスク
+9.1.3. デフォルトのファイル権限
+9.1.4. シンボリック値を使用したファイル権限の変更
+9.1.5. 8 進数値を使用したファイル権限の変更
+9.2. アクセス制御リストの管理
+9.2.1. アクセス制御リストの設定
+9.2.2. ACL と標準ファイル権限の相互関係
+9.2.2.1. ACL マスクと ls コマンド
+9.2.2.2. ACL が有効なファイルに対する chmod の動作
+9.3. UMASK の管理
+9.3.1. umask の現在の値の表示
+9.3.2. シンボリック値を使用した umask の設定
+9.3.3. 8 進数値を使用した umask の設定
+9.3.4. nologin シェルのデフォルト umask の変更
+9.3.5. ログインシェルのデフォルト umask の変更
+9.3.6. 特定ユーザーのデフォルトの umask の変更
+9.3.7. 新しく作成されたホームディレクトリーのデフォルト権限設定
+第10章 SYSTEMD の管理
+10.1. SYSTEMCTL によるシステムサービス管理
+10.1.1. システムサービスのリスト表示
+10.1.2. システムサービスステータスの表示
+10.1.3. systemd ユニットの起動と停止
+10.1.4. システムサービスの停止
+43
+43
+44
+45
+45
+46
+47
+47
+48
+49
+49
+50
+50
+51
+51
+51
+52
+52
+52
+53
+55
+55
+56
+57
+59
+62
+62
+62
+64
+65
+66
+68
+68
+68
+70
+70
+70
+72
+72
+73
+73
+74
+74
+75
+75
+77
+77
+77
+79
+80
+81
+Red Hat Enterprise Linux 9 基本的なシステム設定
+2
+
+----- page 7 -----
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+10.1.5. システムサービスの再起動と再ロード
+10.1.6. ブート時のシステムサービス起動の有効化
+10.1.7. ブート時のシステムサービス起動の無効化
+10.2. ターゲットシステム状態でのブート
+10.2.1. ターゲットユニットファイル
+10.2.2. ブート先のデフォルトターゲットの変更
+10.2.3. 現在のターゲットの変更
+10.2.4. 実行中のシステムでレスキューモードへの切り替え
+10.2.5. ブートプロセスのトラブルシューティング
+10.3. システムのシャットダウン、サスペンド、およびハイバネート
+10.3.1. システムのシャットダウン
+10.3.2. システムのシャットダウンのスケジュール設定
+10.3.3. systemctl コマンドを使用したシステムのシャットダウン
+10.3.4. システムの再起動
+10.3.5. システムのサスペンドおよびハイバネートによる電力消費の最適化
+10.3.6. 電源ボタンの動作の変更
+10.3.6.1. GNOME が起動していないときに電源ボタンを押したときの動作の変更
+10.3.6.2. GNOME が起動しているときに電源ボタンを押したときの動作の変更
+10.4. SYSTEMD のユニットファイルの場所
+第11章 時刻同期の設定
+11.1. CHRONY スイートの概要
+11.2. CHRONYC を使用した CHRONYD の制御
+11.3. CHRONY の使用
+11.3.1. chrony の管理
+11.3.2. chrony の同期確認
+11.3.3. システムクロックの手動調整
+11.3.4. chrony ディスパッチャースクリプトの無効化
+11.3.5. 分離されたネットワークでの chrony の設定
+11.3.6. リモート監視アクセスの設定
+11.3.7. NTP クライアントの監視
+11.3.8. RHEL システムロールを使用した時刻同期の管理
+11.3.9. 関連情報
+11.4. ハードウェアのタイムスタンプを使用した CHRONY
+11.4.1. ハードウェアタイムスタンプのサポートの確認
+11.4.2. ハードウェアのタイムスタンプの有効化
+11.4.3. PTP-NTP ブリッジの設定
+11.5. CHRONY における NETWORK TIME SECURITY (NTS) の概要
+11.5.1. クライアントでの Network Time Security (NTS) の有効化
+11.5.2. タイムサーバーでの Network Time Security (NTS) の有効化
+第12章 システムの復旧および復元
+12.1. REAR の設定とバックアップの手動作成
+12.2. 64 ビット IBM Z アーキテクチャーでの REAR レスキューイメージの使用
+12.3. REAR を使用したシステムの復旧
+12.4. REAR バックアップの内容の変更
+82
+83
+83
+84
+84
+85
+86
+86
+87
+88
+88
+88
+89
+89
+89
+91
+91
+91
+92
+94
+94
+94
+95
+95
+96
+97
+97
+98
+99
+100
+101
+102
+102
+103
+103
+105
+105
+106
+107
+109
+109
+111
+113
+113
+Table of Contents
+3
+
+----- page 8 -----
+Red Hat Enterprise Linux 9 基本的なシステム設定
+4
+
+----- page 9 -----
+RED HAT ドキュメントへのフィードバック (英語のみ)
+Red Hat は質の高いドキュメントを提供することに尽力しており、皆様からのフィードバックを大切に
+しています。改善にご協力いただくため、Red Hat Jira トラッキングシステムを通じてご提案やエラー
+報告をお寄せください。
+手順
+1. Jira の Web サイトにログインします。
+アカウントがない場合、アカウント作成オプションを選択します。
+2. 上部のナビゲーションバーで Create をクリックします。
+3. Summary フィールドにわかりやすいタイトルを入力します。
+4. Description フィールドに、ドキュメントの改善に関するご意見を記入してください。ドキュ
+メントの該当部分へのリンクも追加してください。
+5. ダイアログの下部にある Create をクリックします。
+RED HAT ドキュメントへのフィードバック (英語のみ)
+5
+
+----- page 10 -----
+第1章 基本的なネットワークアクセスの設定と管理
+NetworkManager は、ホストにインストールされている各イーサネットアダプターの接続プロファイル
+を作成します。デフォルトでは、このプロファイルは IPv4 接続と IPv6 接続の両方に DHCP を使用し
+ます。次の場合は、この自動作成されたプロファイルを変更するか、新しいプロファイルを追加してく
+ださい。
+ネットワークに、静的 IP アドレス設定などのカスタム設定が必要な場合
+ホストが異なるネットワーク間をローミングするため、複数のプロファイルが必要な場合
+Red Hat Enterprise Linux では、管理者はさまざまな方法でイーサネット接続を設定できます。以下に
+例を示します。
+nmcli を使用して、コマンドラインで接続を設定する。
+nmtui を使用して、テキストベースのユーザーインターフェイスで接続を設定する。
+GNOME 設定メニューまたは nm-connection-editor アプリケーションを使用して、グラフィカ
+ルインターフェイスで接続を設定する。
+nmstatectl を使用して、Nmstate API を介して接続を設定する。
+RHEL システムロールを使用して、1 つまたは複数のホストで接続の設定を自動化する。
+1.1. グラフィカルインストールモードでのネットワークおよびホスト名の設
+定
+以下の手順に従って、ネットワークとホスト名を設定します。
+手順
+1. Installation Summary ウィンドウで、Network and Host Name をクリックします。
+2. 左側のペインのリストから、インターフェイスを選択します。詳細が右側のペインに表示され
+ます。
+3. ON/OFF スイッチを切り替えて、選択したインターフェイスを有効または無効にします。
+インターフェイスを手動で追加または削除することはできません。
+4. + をクリックして、仮想ネットワークインターフェイスを追加します。仮想ネットワークイン
+ターフェイスは、チーム (非推奨)、ボンド、ブリッジ、または VLAN のいずれかです。
+5. - を選択して、仮想インターフェイスを削除します。
+6. Configure をクリックして、既存のインターフェイス (仮想と物理の両方) の IP アドレス、
+DNS サーバー、ルーティング設定などの設定を変更します。
+7. ホスト名 フィールドに、システムのホスト名を入力します。
+ホスト名は、hostname.domainname 形式の完全修飾ドメイン名 (FQDN)、またはドメインな
+しの短縮ホスト名のいずれかにします。多くのネットワークには、自動的に接続したシステム
+にドメイン名を提供する DHCP (Dynamic Host Configuration Protocol) サービスがあります。
+DHCP サービスがこのシステムにドメイン名を割り当てるようにするには、短縮ホスト名のみ
+を指定します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+6
+
+----- page 11 -----
+ホスト名に使用できるのは、英数字と - または . のみです。ホスト名は 64 文字以下である必要
+があります。ホスト名は、- および . で開始したり終了したりできません。DNS に準拠するに
+は、FQDN の各部分は 63 文字以下で、ドットを含む FQDN の合計の長さは 255 文字を超える
+ことができません。
+localhost の値は、ターゲットシステムの静的ホスト名が指定されておらず、(たとえば、
+DHCP または DNS を使用する NetworkManager による) ネットワーク設定時に、インストール
+されるシステムの実際のホスト名が設定されることを示しています。
+静的 IP およびホスト名の設定を使用する場合、短縮名または FQDN を使用するかどうかは、
+計画したシステムのユースケースによって異なります。Red Hat Identity Management はプロ
+ビジョニング時に FQDN を設定しますが、サードパーティーのソフトウェア製品によっては短
+縮名が必要になる場合があります。いずれの場合も、すべての状況で両方のフォームの可用性
+を確保するには、IP FQDN short-alias の形式で /etc/hosts にホストのエントリーを追加しま
+す。
+8. Apply をクリックして、ホスト名をインストーラー環境に適用します。
+9. また、ネットワークおよびホスト名 画面では、ワイヤレスオプションを選択できます。右側の
+ペインで ネットワークの選択 をクリックして Wifi 接続を選択します。必要に応じてパスワー
+ドを入力し、完了 をクリックします。
+関連情報
+RHEL の自動インストール
+ネットワークデバイスの命名標準の詳細は、ネットワークの設定および管理 を参照してくださ
+い。
+1.2. NMCLI を使用したイーサネット接続の設定
+イーサネット経由でホストをネットワークに接続する場合は、nmcli ユーティリティーを使用してコマ
+ンドラインで接続の設定を管理できます。
+前提条件
+サーバーの構成に物理または仮想イーサネットネットワークインターフェイスコントローラー
+(NIC) が存在する。
+手順
+1. NetworkManager 接続プロファイルをリストします。
+# nmcli connection show
+NAME                UUID                                  TYPE      DEVICE
+Wired connection 1  a5eb6490-cc20-3668-81f8-0314a27f3f75  ethernet  enp1s0
+デフォルトでは、NetworkManager はホスト内の各 NIC のプロファイルを作成します。この
+NIC を特定のネットワークにのみ接続する予定がある場合は、自動作成されたプロファイルを
+調整してください。この NIC をさまざまな設定のネットワークに接続する予定がある場合は、
+ネットワークごとに個別のプロファイルを作成してください。
+2. 追加の接続プロファイルを作成する場合は、次のように実行します。
+第1章 基本的なネットワークアクセスの設定と管理
+7
+
+----- page 12 -----
+# nmcli connection add con-name <connection-name> ifname <device-name> type 
+ethernet
+既存のプロファイルを変更するには、この手順をスキップしてください。
+3. オプション: 接続プロファイルの名前を変更します。
+# nmcli connection modify "Wired connection 1" connection.id "Internal-LAN"
+ホストに複数のプロファイルがある場合は、わかりやすい名前を付けると、プロファイルの目
+的を識別しやすくなります。
+4. 接続プロファイルの現在の設定を表示します。
+# nmcli connection show Internal-LAN
+...
+connection.interface-name:     enp1s0
+connection.autoconnect:        yes
+ipv4.method:                   auto
+ipv6.method:                   auto
+...
+5. IPv4 を設定します。
+DHCP を使用するには、次のように実行します。
+# nmcli connection modify Internal-LAN ipv4.method auto
+ipv4.method がすでに auto (デフォルト) に設定されている場合は、この手順をスキップし
+てください。
+静的 IPv4 アドレス、ネットワークマスク、デフォルトゲートウェイ、DNS サーバー、お
+よび検索ドメインを設定するには、次のように実行します。
+# nmcli connection modify Internal-LAN ipv4.method manual ipv4.addresses 
+192.0.2.1/24 ipv4.gateway 192.0.2.254 ipv4.dns 192.0.2.200 ipv4.dns-search 
+example.com
+6. IPv6 設定を行います。
+ステートレスアドレス自動設定 (SLAAC) を使用するには、次のように実行します。
+# nmcli connection modify Internal-LAN ipv6.method auto
+ipv6.method がすでに auto (デフォルト) に設定されている場合は、この手順をスキップし
+てください。
+静的 IPv6 アドレス、ネットワークマスク、デフォルトゲートウェイ、DNS サーバー、お
+よび検索ドメインを設定するには、次のように実行します。
+# nmcli connection modify Internal-LAN ipv6.method manual ipv6.addresses 
+2001:db8:1::1/64 ipv6.gateway 2001:db8:1::fffe ipv6.dns 2001:db8:1::ffbb ipv6.dns-
+search example.com
+Red Hat Enterprise Linux 9 基本的なシステム設定
+8
+
+----- page 13 -----
+7. プロファイルの他の設定をカスタマイズするには、次のコマンドを使用します。
+# nmcli connection modify <connection-name> <setting> <value>
+値はスペースまたはセミコロンで引用符で囲みます。
+8. プロファイルをアクティブ化します。
+# nmcli connection up Internal-LAN
+検証
+1. NIC の IP 設定を表示します。
+# ip address show enp1s0
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP 
+group default qlen 1000
+    link/ether 52:54:00:17:b8:b6 brd ff:ff:ff:ff:ff:ff
+    inet 192.0.2.1/24 brd 192.0.2.255 scope global noprefixroute enp1s0
+       valid_lft forever preferred_lft forever
+    inet6 2001:db8:1::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+2. IPv4 デフォルトゲートウェイを表示します。
+# ip route show default
+default via 192.0.2.254 dev enp1s0 proto static metric 102
+3. IPv6 デフォルトゲートウェイを表示します。
+# ip -6 route show default
+default via 2001:db8:1::fffe dev enp1s0 proto static metric 102 pref medium
+4. DNS 設定を表示します。
+# cat /etc/resolv.conf
+search example.com
+nameserver 192.0.2.200
+nameserver 2001:db8:1::ffbb
+複数の接続プロファイルが同時にアクティブな場合、nameserver エントリーの順序は、これ
+らのプロファイルの DNS 優先度の値と接続タイプによって異なります。
+5. ping ユーティリティーを使用して、このホストがパケットを他のホストに送信できることを確
+認します。
+# ping <host-name-or-IP-address>
+トラブルシューティング
+ネットワークケーブルがホストとスイッチに差し込まれていることを確認します。
+リ
+ク障害が
+ホ
+トだけに存在するか
+同じ
+イ
+チに接続された他
+ホ
+トにも存在す
+第1章 基本的なネットワークアクセスの設定と管理
+9
+
+----- page 14 -----
+リンク障害がこのホストだけに存在するか、同じスイッチに接続された他のホストにも存在す
+るかを確認します。
+ネットワークケーブルとネットワークインターフェイスが予想どおりに機能していることを確
+認します。ハードウェア診断手順を実行し、不具合のあるケーブルとネットワークインター
+フェイスカードを交換します。
+ディスクの設定がデバイスの設定と一致しない場合は、NetworkManager を起動するか再起動
+して、インメモリー接続を作成することで、デバイスの設定を反映します。この問題の詳細と
+回避方法は、Red Hat ナレッジベースソリューション NetworkManager duplicates a
+connection after restart of NetworkManager service を参照してください。
+1.3. NMTUI を使用したイーサネット接続の設定
+ホストをイーサネットネットワークに接続すると、テキストベースのユーザーインターフェイスで接続
+の設定を管理できます。グラフィカルインターフェイスのないホスト上で新しいプロファイルを作成
+し、既存のプロファイルを更新するには、nmtui アプリケーションを使用します。
+注記
+nmtui の操作方法は次のとおりです。
+カーソルキーを使用してナビゲートします。
+ボタンを選択して Enter を押します。
+Space を使用してチェックボックスをオンまたはオフにします。
+前の画面に戻るには、ESC を使用します。
+前提条件
+サーバーの構成に物理または仮想イーサネットネットワークインターフェイスコントローラー
+(NIC) が存在する。
+手順
+1. 接続に使用するネットワークデバイス名がわからない場合は、使用可能なデバイスを表示しま
+す。
+# nmcli device status
+DEVICE     TYPE      STATE                   CONNECTION
+enp1s0     ethernet  unavailable             --
+...
+2. nmtui を開始します。
+# nmtui
+3. Edit a connection を選択し、Enter を押します。
+4. 新しい接続プロファイルを追加するか、既存の接続プロファイルを変更するかを選択します。
+新しいプロファイルを作成するには、以下を実行します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+10
+
+----- page 15 -----
+i. Add を押します。
+ii. ネットワークタイプのリストから Ethernet を選択し、Enter を押します。
+既存のプロファイルを変更するには、リストからプロファイルを選択し、Enter を押しま
+す。
+5. オプション: 接続プロファイルの名前を更新します。
+ホストに複数のプロファイルがある場合は、わかりやすい名前を付けると、プロファイルの目
+的を識別しやすくなります。
+6. 新しい接続プロファイルを作成する場合は、Device フィールドにネットワークデバイス名を入
+力します。
+7. 環境に応じて、IPv4 configuration および IPv6 configuration 領域に IP アドレス設定を設定
+します。これを行うには、これらの領域の横にあるボタンを押して、次を選択します。
+この接続に IP アドレスが必要ない場合は、Disabled にします。
+DHCP サーバーが IP アドレスをこの NIC に動的に割り当てる場合は、Automatic にしま
+す。
+ネットワークで静的 IP アドレス設定が必要な場合は、Manual にします。この場合、さら
+にフィールドに入力する必要があります。
+i. 設定するプロトコルの横にある Show を押して、追加のフィールドを表示します。
+ii. Addresses の横にある Add を押して、IP アドレスとサブネットマスクを Classless
+Inter-Domain Routing (CIDR) 形式で入力します。
+サブネットマスクを指定しない場合、NetworkManager は IPv4 アドレスに /32 サブ
+ネットマスクを設定し、IPv6 アドレスに /64 サブネットマスクを設定します。
+iii. デフォルトゲートウェイのアドレスを入力します。
+iv. DNS servers の横にある Add を押して、DNS サーバーのアドレスを入力します。
+v. Search domains の横にある Add を押して、DNS 検索ドメインを入力します。
+第1章 基本的なネットワークアクセスの設定と管理
+11
+
+----- page 16 -----
+図1.1 静的 IP アドレス設定によるイーサネット接続の例
+8. OK を押すと、新しい接続が作成され、自動的にアクティブ化されます。
+9. Back を押してメインメニューに戻ります。
+10. Quit を選択し、Enter キーを押して nmtui アプリケーションを閉じます。
+検証
+1. NIC の IP 設定を表示します。
+# ip address show enp1s0
+2: enp1s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP 
+group default qlen 1000
+    link/ether 52:54:00:17:b8:b6 brd ff:ff:ff:ff:ff:ff
+Red Hat Enterprise Linux 9 基本的なシステム設定
+12
+
+----- page 17 -----
+    inet 192.0.2.1/24 brd 192.0.2.255 scope global noprefixroute enp1s0
+       valid_lft forever preferred_lft forever
+    inet6 2001:db8:1::1/64 scope global noprefixroute
+       valid_lft forever preferred_lft forever
+2. IPv4 デフォルトゲートウェイを表示します。
+# ip route show default
+default via 192.0.2.254 dev enp1s0 proto static metric 102
+3. IPv6 デフォルトゲートウェイを表示します。
+# ip -6 route show default
+default via 2001:db8:1::fffe dev enp1s0 proto static metric 102 pref medium
+4. DNS 設定を表示します。
+# cat /etc/resolv.conf
+search example.com
+nameserver 192.0.2.200
+nameserver 2001:db8:1::ffbb
+複数の接続プロファイルが同時にアクティブな場合、nameserver エントリーの順序は、これ
+らのプロファイルの DNS 優先度の値と接続タイプによって異なります。
+5. ping ユーティリティーを使用して、このホストがパケットを他のホストに送信できることを確
+認します。
+# ping <host-name-or-IP-address>
+トラブルシューティング
+ネットワークケーブルがホストとスイッチに差し込まれていることを確認します。
+リンク障害がこのホストだけに存在するか、同じスイッチに接続された他のホストにも存在す
+るかを確認します。
+ネットワークケーブルとネットワークインターフェイスが予想どおりに機能していることを確
+認します。ハードウェア診断手順を実行し、不具合のあるケーブルとネットワークインター
+フェイスカードを交換します。
+ディスクの設定がデバイスの設定と一致しない場合は、NetworkManager を起動するか再起動
+して、インメモリー接続を作成することで、デバイスの設定を反映します。この問題の詳細と
+回避方法は、Red Hat ナレッジベースソリューション NetworkManager duplicates a
+connection after restart of NetworkManager service を参照してください。
+関連情報
+特定のプロファイルでのデフォルトゲートウェイの指定を防ぐための NetworkManager の設定
+DNS サーバーの順序の設定
+第1章 基本的なネットワークアクセスの設定と管理
+13
+
+----- page 18 -----
+1.4. NETWORK RHEL システムロールとインターフェイス名を使用した動的 IP
+アドレスでのイーサネット接続の設定
+network RHEL システムロールを使用すると、DHCP サーバーおよび IPv6 ステートレスアドレス自動
+設定 (SLAAC) から IP アドレス、ゲートウェイ、および DNS 設定を取得するイーサネット接続を設定
+できます。このロールを使用すると、指定のインターフェイス名に接続プロファイルを割り当てること
+ができます。
+Red Hat Enterprise Linux ホストをイーサネットネットワークに接続するには、ネットワークデバイス
+の NetworkManager 接続プロファイルを作成します。Ansible と network RHEL システムロールを使用
+すると、このプロセスを自動化し、Playbook で定義したホスト上の接続プロファイルをリモートで設
+定できます。
+前提条件
+コントロールノードと管理対象ノードの準備が完了している。
+管理対象ノードへの接続に使用するアカウントに、そのノードに対する sudo 権限がある。
+サーバーの構成に物理または仮想イーサネットデバイスが存在する。
+ネットワーク内で DHCP サーバーと SLAAC が利用できる。
+管理対象ノードが NetworkManager サービスを使用してネットワークを設定している。
+手順
+1. 次の内容を含む Playbook ファイル (例: ~/playbook.yml) を作成します。
+サンプル Playbook で指定されている設定は次のとおりです。
+dhcp4: yes
+DHCP、PPP、または同様のサービスからの自動 IPv4 アドレス割り当てを有効にします。
+auto6: yes
+自動設定を有効にします
+デ
+ルト
+は
+k
+はル
+タ
+広告を使用
+---
+- name: Configure the network
+  hosts: managed-node-01.example.com
+  tasks:
+    - name: Ethernet connection profile with dynamic IP address settings
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.network
+      vars:
+        network_connections:
+          - name: enp1s0
+            interface_name: enp1s0
+            type: ethernet
+            autoconnect: yes
+            ip:
+              dhcp4: yes
+              auto6: yes
+            state: up
+Red Hat Enterprise Linux 9 基本的なシステム設定
+14
+
+----- page 19 -----
+IPv6 自動設定を有効にします。デフォルトでは、NetworkManager はルーター広告を使用
+します。ルーターが managed フラグを通知すると、NetworkManager は DHCPv6 サー
+バーに IPv6 アドレスと接頭辞を要求します。
+Playbook で使用されるすべての変数の詳細は、コントロールノードの 
+/usr/share/ansible/roles/rhel-system-roles.network/README.md ファイルを参照してくださ
+い。
+2. Playbook の構文を検証します。
+$ ansible-playbook --syntax-check ~/playbook.yml
+このコマンドは構文を検証するだけであり、有効だが不適切な設定から保護するものではない
+ことに注意してください。
+3. Playbook を実行します。
+$ ansible-playbook ~/playbook.yml
+検証
+管理対象ノードの Ansible fact をクエリーし、インターフェイスが IP アドレスと DNS 設定を
+受信したことを確認します。
+# ansible managed-node-01.example.com -m ansible.builtin.setup
+...
+        "ansible_default_ipv4": {
+            "address": "192.0.2.1",
+            "alias": "enp1s0",
+            "broadcast": "192.0.2.255",
+            "gateway": "192.0.2.254",
+            "interface": "enp1s0",
+            "macaddress": "52:54:00:17:b8:b6",
+            "mtu": 1500,
+            "netmask": "255.255.255.0",
+            "network": "192.0.2.0",
+            "prefix": "24",
+            "type": "ether"
+        },
+        "ansible_default_ipv6": {
+            "address": "2001:db8:1::1",
+            "gateway": "2001:db8:1::fffe",
+            "interface": "enp1s0",
+            "macaddress": "52:54:00:17:b8:b6",
+            "mtu": 1500,
+            "prefix": "64",
+            "scope": "global",
+            "type": "ether"
+        },
+        ...
+        "ansible_dns": {
+            "nameservers": [
+                "192.0.2.1",
+                "2001:db8:1::ffbb"
+            ],
+第1章 基本的なネットワークアクセスの設定と管理
+15
+
+----- page 20 -----
+            "search": [
+                "example.com"
+            ]
+        },
+...
+1.5. 関連情報
+ネットワークの設定および管理
+Red Hat Enterprise Linux 9 基本的なシステム設定
+16
+
+----- page 21 -----
+第2章 システム登録およびサブスクリプション管理
+Red Hat Enterprise Linux オペレーティングシステムと、そこにインストールされている製品は、サブ
+スクリプションの対象となります。システムを登録していない場合、RHEL リポジトリーにアクセスす
+ることはできません。セキュリティー、バグ修正などのソフトウェア更新をインストールすることはで
+きません。Self-Support サブスクリプションをお持ちの場合でも、ナレッジベースにアクセスできま
+す。一方、サブスクリプションがない場合は、多くのリソースを利用できません。サブスクリプション
+を購入し、Red Hat コンテンツ配信ネットワーク (CDN) を使用すると、次のものを追跡できます。
+登録したシステム
+登録したシステムにインストールされた製品
+インストール済みの製品に割り当てられているサブスクリプション
+2.1. コマンドラインを使用したシステムの登録
+Red Hat Enterprise Linux オペレーティングシステムと、そこにインストールされている製品は、サブ
+スクリプションの対象となります。システムを登録していない場合、RHEL リポジトリーにアクセスす
+ることはできません。セキュリティー、バグ修正などのソフトウェア更新をインストールすることはで
+きません。Self-Support サブスクリプションをお持ちの場合でも、ナレッジベースにアクセスできま
+す。一方、サブスクリプションがない場合は、多くのリソースを利用できません。Red Hat アカウント
+の Red Hat Enterprise Linux サブスクリプションを有効化および管理するには、システムを登録する必
+要があります。
+注記
+システムを Red Hat Lightspeed に登録するには、rhc connect ユーティリティーを使用
+できます。詳細は、リモートホスト設定のセットアップ を参照してください。
+前提条件
+Red Hat Enterprise Linux システムの有効なサブスクリプションを持っている。
+手順
+システムを登録してサブスクライブします。
+# subscription-manager register
+Registering to:                      subscription.rhsm.redhat.com:443/subscription
+Username: <example_username>
+Password: <example_password>
+The system has been registered with ID: 37to907c-ece6-49ea-9174-20b87ajk9ee7
+The registered system name is:          client1.example.com
+このコマンドを実行すると、Red Hat カスタマーポータルアカウントのユーザー名とパスワー
+ドの入力を求められます。
+登録プロセスが失敗した場合は、特定のプールにシステムを登録できます。詳細を確認するに
+は、次の手順に進んでください。
+サブスクリプションのプール ID を確認します。
+# subscription-manager list --available --all
+第2章 システム登録およびサブスクリプション管理
+17
+
+----- page 22 -----
+このコマンドは、使用している Red Hat アカウントで利用可能なサブスクリプションをす
+べて表示します。サブスクリプションごとに、プール ID を含むさまざまな情報が表示され
+ます。
+<example_pool_id> を前のステップで確認したプール ID に置き換えて、適切なサブスクリ
+プションをシステムに割り当てします。
+# subscription-manager attach --pool=<example_pool_id>
+検証
+Hybrid Cloud Console の Inventory → Systems でシステムを確認します。
+関連情報
+RHEL システム登録のスタートガイド
+Hybrid Cloud Console でのサブスクリプションインベントリーの表示と管理
+2.2. WEB コンソールを使用したシステムの登録
+Red Hat Enterprise Linux オペレーティングシステムと、そこにインストールされている製品は、サブ
+スクリプションの対象となります。システムを登録していない場合、RHEL リポジトリーにアクセスす
+ることはできません。セキュリティー、バグ修正などのソフトウェア更新をインストールすることはで
+きません。Self-Support サブスクリプションをお持ちの場合でも、Red Hat Knowledgebase ポータル
+へのアクセス権は付与されます。サブスクリプションをお持ちでない場合は、追加のリソースを利用で
+きません。Red Hat Enterprise Linux の Web コンソールで、アカウント認証情報を使用して、新しくイ
+ンストールした Red Hat Enterprise Linux を登録できます。
+前提条件
+RHEL システムの有効なサブスクリプションを持っている。
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. Overview ページの Health フィールドで、Not registered の警告をクリックするか、メインメ
+ニューの Subscriptions をクリックして、サブスクリプション情報を含むページに移動しま
+す。
+3. Overview フィールドで、Register をクリックします。
+4. Register system ダイアログで、登録方法を選択します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+18
+
+----- page 23 -----
+オプション: 組織の名前または ID を入力します。アカウントが Red Hat カスタマーポータルで
+複数の組織に所属している場合には、組織名または ID を追加する必要があります。組織 ID を
+取得する場合は、Red Hat のテクニカルアカウントマネージャーに確認してください。
+5. システムを Lightspeed に接続しない場合は、Insights チェックボックスをオフにします。
+6. Register をクリックします。
+検証
+Hybrid Cloud Console でサブスクリプションの詳細を確認してください。
+2.3. GNOME デスクトップ環境でのシステムの登録
+Red Hat Enterprise Linux オペレーティングシステムと、そこにインストールされている製品は、サブ
+スクリプションの対象となります。システムを登録していない場合、RHEL リポジトリーにアクセスす
+ることはできません。セキュリティー、バグ修正などのソフトウェア更新をインストールすることはで
+きません。Self-Support サブスクリプションをお持ちの場合でも、ナレッジベースにアクセスできま
+す。一方、サブスクリプションがない場合は、多くのリソースを利用できません。以下の手順に従っ
+て、システムを Red Hat アカウントに登録します。
+前提条件
+Red Hat アカウント が作成されている。
+root ユーザーであり、GNOME デスクトップ環境にログインしている。詳細は、RHEL システ
+ムを Red Hat Subscription Manager に登録してサブスクライブする方法 を参照してください。
+手順
+1. 画面の右上隅からアクセスできる システムメニュー を開き、Settings をクリックします。
+2. About → Subscription に移動します。
+第2章 システム登録およびサブスクリプション管理
+19
+
+----- page 24 -----
+3. Red Hat Satellite を通じてシステムを登録する場合は、以下を実行します。
+a. Registration Server セクションで、Custom Address を選択します。
+b. URL フィールドにサーバーアドレスを入力します。
+4. Registration Type セクションで、希望する登録方法を選択します。
+5. Registration Details セクションに入力します。
+6. Register をクリックします。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+20
+
+----- page 25 -----
+第3章 RED HAT サポートへのアクセス
+問題のトラブルシューティングについてサポートが必要な場合は、Red Hat サポートにお問い合わせく
+ださい。
+手順
+Red Hat サポートの Web サイトにログインし、次のいずれかの方法を選択します。
+サポートケースを作成する
+Red Hat 専門スタッフとのライブチャットを開始する
+電話または電子メールで Red Hat 専門スタッフに問い合わせる
+3.1. SOSREPORT ユーティリティーを使用したシステムに関する診断情報
+を収集し、サポートチケットに添付
+sosreport コマンドは設定の詳細、システム情報、および診断情報を Red Hat Enterprise Linux システ
+ムから収集します。
+次のセクションでは、sosreport コマンドを使用して、サポートケースのレポートを作成する方法を説
+明します。
+前提条件
+Red Hat カスタマーポータルに有効なユーザーアカウントがある。Red Hat ログインの作成 を
+参照してください。
+RHEL システムに使用するアクティブなサブスクリプションがある。
+サポートケース番号。
+手順
+1. sos パッケージをインストールするには、以下のコマンドを実行します。
+# dnf install sos
+2. レポートを生成します。
+# sosreport
+必要に応じて、コマンドに --upload オプションを渡すと、レポートが自動的にアップロードさ
+れ、サポートケースに添付されます。これにはインターネットアクセスとカスタマーポータル
+認証情報が必要です。
+3. オプション: レポートをサポートケースに手動で添付します。
+詳細は、Red Hat ナレッジベースソリューション How can I attach a file to a Red Hat support
+case? を参照してください。
+関連情報
+第3章 RED HAT サポートへのアクセス
+21
+
+----- page 26 -----
+What is an sosreport and how to create one in Red Hat Enterprise Linux? (Red Hat ナレッジベー
+ス)
+Red Hat Enterprise Linux 9 基本的なシステム設定
+22
+
+----- page 27 -----
+第4章 基本的な環境設定の変更
+基本的な環境設定はインストールプロセス中に行われます。以下のセクションでは、後で設定を変更す
+る際の手順を説明します。環境の基本設定には、以下が含まれます。
+日付と時刻
+システムロケール
+キーボードのレイアウト
+言語
+4.1. 日付および時刻の設定
+正確な時間管理は、いくつかの理由で重要です。Red Hat Enterprise Linux では、NTP プロトコルによ
+り、時刻が管理されます。これは、デーモンにより、ユーザー領域に実装されています。ユーザー領域
+のデーモンは、カーネルで実行しているシステムクロックを更新します。システムクロックは、さまざ
+まなクロックソースを使用して時間を維持します。
+Red Hat Enterprise Linux 9 以降のバージョンでは、chronyd デーモンを使用して NTP を実装しま
+す。chronyd は chrony パッケージから利用できます。詳細は、chrony スイートを使用した NTP の設
+定 を参照してください。
+4.1.1. 日付、時刻、およびタイムゾーン設定の手動設定
+現在の日時を表示するには、以下のいずれかの手順を行います。
+手順
+1. オプション: タイムゾーンをリスト表示します。
+# timedatectl list-timezones
+  Europe/Berlin
+2. タイムゾーンを設定します。
+# timedatectl set-timezone <time_zone>
+3. 日付と時刻を設定します。
+# timedatectl set-time <YYYY-mm-dd HH:MM:SS>
+検証
+1. 日付、時刻、タイムゾーンを表示します。
+# date
+Mon Mar 30 16:02:59 CEST 2020
+2. 詳細を表示するには、timedatectl コマンドを使用します。
+第4章 基本的な環境設定の変更
+23
+
+----- page 28 -----
+# timedatectl
+Local time: Mon 2020-03-30 16:04:42 CEST
+Universal time: Mon 2020-03-30 14:04:42 UTC
+RTC time: Mon 2020-03-30 14:04:41
+Time zone: Europe/Prague (CEST, +0200)
+System clock synchronized: yes
+NTP service: active
+RTC in local TZ: no
+関連情報
+date(1) および timedatectl(1) man ページ
+4.2. WEB コンソールを使用した時間の設定
+RHEL Web コンソールでタイムゾーンを設定し、システム時間を Network Time Protocol (NTP) サー
+バーと同期できます。
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. 概要 で現在のシステム時間をクリックします。
+3. System time をクリックします。
+4. 必要に応じて、システム時間の変更 ダイアログボックスで、タイムゾーンを変更します。
+5. Set Time ドロップダウンメニューで、以下のいずれかを選択します。
+手動
+NTP サーバーなしで手動で時間を設定する必要がある場合は、このオプションを使用しま
+す。
+NTP サーバーの自動使用
+これはデフォルトのオプションで、既存の NTP サーバーと時間を自動同期します。
+特定の NTP サーバーの自動使用
+このオプションは、システムを特定の NTP サーバーと同期する必要がある場合に限り使用
+してください。サーバーの DNS 名または IP アドレスを指定します。
+6. Change をクリックします。
+検証
+Red Hat Enterprise Linux 9 基本的なシステム設定
+24
+
+----- page 29 -----
+システム タブに表示されるシステム時間を確認します。
+関連情報
+Chrony スイートを使用した NTP の設定
+4.3. システムロケールの設定
+システム全体にわたるロケール設定は /etc/locale.conf ファイルに保存され、システム起動の初期段階
+で systemd デーモンにより読み込まれます。/etc/locale.conf に設定したロケール設定は、個別のプロ
+グラムやユーザーが上書きしない限り、すべてのサービスやユーザーに継承されます。
+手順
+1. オプション: 現在のシステムロケール設定を表示します。
+# localectl status
+System Locale: LANG=en_US.UTF-8
+ VC Keymap: de-nodeadkeys
+   X11 Layout: de
+  X11 Variant: nodeadkeys
+2. 利用可能なシステムロケール設定をリスト表示します。
+$ localectl list-locales
+C.UTF-8
+...
+en_US.UTF-8
+en_ZA.UTF-8
+en_ZW.UTF-8
+...
+3. システムロケール設定を更新します。
+以下に例を示します。
++
+# localectl set-locale LANG=en_US.UTF-8
+注記
+GNOME ターミナルは、UTF8 以外のシステムロケールをサポートしていません。詳細
+は、Red Hat ナレッジベースソリューション The gnome-terminal application fails to
+start when the system locale is set to non-UTF8 を参照してください。
+関連情報
+man localectl(1)、man locale(7)、および man locale.conf(5)
+4.4. キーボードレイアウトの設定
+第4章 基本的な環境設定の変更
+25
+
+----- page 30 -----
+キーボードレイアウト設定では、テキストコンソールとグラフィカルユーザーインターフェイスで使用
+するレイアウトを管理します。
+手順
+1. 利用可能なキーマップをリスト表示するには、以下を実行します。
+$ localectl list-keymaps
+ANSI-dvorak
+al
+al-plisi
+amiga-de
+amiga-us
+...
+2. キーマップ設定の現在のステータスを表示するには、次のコマンドを実行します。
+$ localectl status
+...
+VC Keymap: us
+...
+3. デフォルトのシステムキーマップを設定または変更します。以下に例を示します。
+# localectl set-keymap us
+関連情報
+man localectl(1)、man locale(7)、および man locale.conf(5) man ページ
+4.5. テキストコンソールモードでフォントサイズの変更
+仮想コンソールでフォントサイズを変更できます。
+手順
+1. 現在使用されているフォントファイルを表示します。
+# cat /etc/vconsole.conf
+FONT="eurlatgr"
+2. 利用可能なフォントファイルをリスト表示します。
+# ls -1 /usr/lib/kbd/consolefonts/*.psfu.gz
+/usr/lib/kbd/consolefonts/eurlatgr.psfu.gz
+/usr/lib/kbd/consolefonts/LatArCyrHeb-08.psfu.gz
+/usr/lib/kbd/consolefonts/LatArCyrHeb-14.psfu.gz
+/usr/lib/kbd/consolefonts/LatArCyrHeb-16.psfu.gz
+/usr/lib/kbd/consolefonts/LatArCyrHeb-16+.psfu.gz
+/usr/lib/kbd/consolefonts/LatArCyrHeb-19.psfu.gz
+Red Hat Enterprise Linux 9 基本的なシステム設定
+26
+
+----- page 31 -----
+お使いの文字セットとコードページをサポートするフォントファイルを選択します。
+3. オプション: フォントファイルをテストするには、一時的に読み込みます。
+# setfont LatArCyrHeb-16.psfu.gz
+setfont ユーティリティーによってフォントファイルが直ちに適用されます。再起動するか別の
+フォントファイルを適用するまで、ターミナルで新しいフォントサイズが使用されます。
+4. /etc/vconsole.conf で定義されたフォントファイルに戻すには、パラメーターなしで setfont
+と入力します。
+5. /etc/vconsole.conf ファイルを編集し、FONT 変数を、RHEL が起動時にロードするフォント
+ファイルに設定します。次に例を示します。
+FONT=LatArCyrHeb-16
+6. ホストを再起動します。
+# reboot
+第4章 基本的な環境設定の変更
+27
+
+----- page 32 -----
+第5章 2 つのシステム間での OPENSSH を使用したセキュアな通
+信の使用
+SSH (Secure Shell) は、クライアント/サーバーアーキテクチャーを使用する 2 つのシステム間で安全
+な通信を提供し、ユーザーがリモートでサーバーホストシステムにログインできるようにするプロトコ
+ルです。FTP や Telnet などの他のリモート通信プロトコルとは異なり、SSH はログインセッションを
+暗号化します。これにより、侵入者が接続から暗号化されていないパスワードを収集するのを防ぎま
+す。
+5.1. SSH 鍵ペアの生成
+ローカルシステムで SSH 鍵ペアを生成し、生成された公開鍵を OpenSSH サーバーにコピーすること
+で、パスワードを入力せずに OpenSSH サーバーにログインできます。鍵を作成する各ユーザーは、こ
+の手順を実行する必要があります。
+システムを再インストールした後も以前に生成した鍵ペアを保持するには、新しい鍵を作成する前に 
+~/.ssh/ ディレクトリーをバックアップします。再インストール後に、このディレクトリーをホーム
+ディレクトリーにコピーします。これは、(root を含む) システムの全ユーザーで実行できます。
+前提条件
+OpenSSH サーバーに鍵を使用して接続するユーザーとしてログインしている。
+OpenSSH サーバーが鍵ベースの認証を許可するように設定されている。
+手順
+1. ECDSA 鍵ペアを生成します。
+$ ssh-keygen -t ecdsa
+Generating public/private ecdsa key pair.
+Enter file in which to save the key (/home/<username>/.ssh/id_ecdsa):
+Enter passphrase (empty for no passphrase): <password>
+Enter same passphrase again: <password>
+Your identification has been saved in /home/<username>/.ssh/id_ecdsa.
+Your public key has been saved in /home/<username>/.ssh/id_ecdsa.pub.
+The key fingerprint is:
+SHA256:Q/x+qms4j7PCQ0qFd09iZEFHA+SqwBKRNaU72oZfaCI 
+<username>@<localhost.example.com>
+The key's randomart image is:
++---[ECDSA 256]---+
+|.oo..o=++        |
+|.. o .oo .       |
+|. .. o. o        |
+|....o.+...       |
+|o.oo.o +S .      |
+|.=.+.   .o       |
+|E.*+.  .  . .    |
+|.=..+ +..  o     |
+|  .  oo*+o.      |
++----[SHA256]-----+
+パラメーターなしで ssh-keygen コマンドを使用して RSA 鍵ペアを生成することも、ssh-
+keygen -t ed25519 コマンドを入力して Ed25519 鍵ペアを生成することもできます。Ed25519
+Red Hat Enterprise Linux 9 基本的なシステム設定
+28
+
+----- page 33 -----
+アルゴリズムは FIPS-140 に準拠しておらず、FIPS モードでは OpenSSH は Ed25519 鍵で機能
+しないことに注意してください。
+2. 公開鍵をリモートマシンにコピーします。
+$ ssh-copy-id <username>@<ssh-server-example.com>
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are 
+already installed
+<username>@<ssh-server-example.com>'s password:
+…
+Number of key(s) added: 1
+Now try logging into the machine, with: "ssh '<username>@<ssh-server-example.com>'" 
+and check to make sure that only the key(s) you wanted were added.
+<username>@<ssh-server-example.com> は、認証情報に置き換えます。
+セッションで ssh-agent プログラムを使用しない場合は、上記のコマンドで、最後に変更した 
+~/.ssh/id*.pub 公開鍵をコピーします (インストールされていない場合)。別の公開キーファイ
+ルを指定したり、ssh-agent により、メモリーにキャッシュされた鍵よりもファイル内の鍵の
+方が優先順位を高くするには、-i オプションを指定して ssh-copy-id コマンドを使用します。
+検証
+鍵ファイルを使用して OpenSSH サーバーにログインします。
+$ ssh -o PreferredAuthentications=publickey <username>@<ssh-server-example.com>
+関連情報
+システム上の ssh-keygen(1) および ssh-copy-id(1) man ページ
+5.2. OPENSSH サーバーで鍵ベースの認証を唯一の方法として設定する
+システムのセキュリティーを強化するには、OpenSSH サーバーでパスワード認証を無効にして鍵ベー
+スの認証を有効にします。
+前提条件
+openssh-server パッケージがインストールされている。
+サーバーで sshd デーモンが実行されている。
+鍵を使用して OpenSSH サーバーに接続できる。
+詳細は、SSH 鍵ペアの生成 セクションを参照してください。
+手順
+1. テキストエディターで /etc/ssh/sshd_config 設定を開きます。以下に例を示します。
+# vi /etc/ssh/sshd_config
+2. PasswordAuthentication オプションを no に変更します。
+第5章 2 つのシステム間での OPENSSH を使用したセキュアな通信の使用
+29
+
+----- page 34 -----
+PasswordAuthentication no
+3. 新しいデフォルトインストール以外のシステムでは、PubkeyAuthentication パラメーターが
+設定されていないか、yes に設定されていることを確認します。
+4. KbdInteractiveAuthentication ディレクティブを no に設定します。
+設定ファイル内では対応するエントリーがコメントアウトされていること、およびデフォルト
+値が yes であることに注意してください。
+5. NFS がマウントされたホームディレクトリーで鍵ベースの認証を使用するには、SELinux ブー
+ル値 use_nfs_home_dirs を有効にします。
+# setsebool -P use_nfs_home_dirs 1
+6. リモートで接続している場合は、コンソールもしくは帯域外アクセスを使用せず、パスワード
+認証を無効にする前に、鍵ベースのログインプロセスをテストします。
+7. sshd デーモンを再読み込みし、変更を適用します。
+# systemctl reload sshd
+関連情報
+システム上の sshd_config(5) および setsebool(8) man ページ
+5.3. SSH-AGENT を使用した SSH 認証情報のキャッシュ
+SSH 接続を開始するたびにパスフレーズを入力しなくても済むように、ssh-agent ユーティリティーを
+使用して、ログインセッションの SSH 秘密鍵をキャッシュできます。エージェントが実行中で、鍵の
+ロックが解除されている場合、鍵のパスワードを再入力することなく、この鍵を使用して SSH サー
+バーにログインできます。秘密鍵とパスフレーズのセキュリティーが確保されます。
+前提条件
+SSH デーモンが実行されており、ネットワーク経由でアクセスできるリモートホストがある。
+リモートホストにログインするための IP アドレスまたはホスト名および認証情報を把握してい
+る。
+パスフレーズで SSH キーペアを生成し、公開鍵をリモートマシンに転送している。
+詳細は、SSH 鍵ペアの生成 セクションを参照してください。
+手順
+1. セッションで ssh-agent を自動的に起動するためのコマンドを ~/.bashrc ファイルに追加しま
+す。
+a. 任意のテキストエディターで ~/.bashrc を開きます。次に例を示します。
+$ vi ~/.bashrc
+b. 以下の行をファイルに追加します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+30
+
+----- page 35 -----
+eval $(ssh-agent)
+c. 変更を保存し、エディターを終了します。
+2. ~/.ssh/config ファイルに次の行を追加します。
+AddKeysToAgent yes
+セッションでこのオプションを使用して ssh-agent が起動されると、エージェントはホストに
+初めて接続するときにのみパスワードを要求します。
+検証
+エージェントにキャッシュされた秘密鍵に対応する公開鍵を使用するホストにログインしま
+す。次に例を示します。
+$ ssh <example.user>@<ssh-server@example.com>
+パスフレーズを入力する必要がないことに注意してください。
+5.4. スマートカードに保存した SSH 鍵による認証
+スマートカードに ECDSA 鍵と RSA 鍵を作成して保存し、そのスマートカードを使用して OpenSSH ク
+ライアントで認証することができます。スマートカード認証は、デフォルトのパスワード認証に代わる
+ものです。
+前提条件
+クライアントで、opensc パッケージをインストールして、pcscd サービスを実行している。
+手順
+1. PKCS #11 の URI を含む OpenSC PKCS #11 モジュールが提供する鍵のリストを表示し、その出
+力を keys.pub ファイルに保存します。
+$ ssh-keygen -D pkcs11: > keys.pub
+2. 公開鍵をリモートサーバーに転送します。ssh-copy-id コマンドを使用し、前の手順で作成し
+た keys.pub ファイルを指定します。
+$ ssh-copy-id -f -i keys.pub <username@ssh-server-example.com>
+3. ECDSA 鍵を使用して <ssh-server-example.com> に接続します。鍵を一意に参照する URI の
+サブセットのみを使用することもできます。次に例を示します。
+$ ssh -i "pkcs11:id=%01?module-path=/usr/lib64/pkcs11/opensc-pkcs11.so" <ssh-server-
+example.com>
+Enter PIN for 'SSH key':
+[ssh-server-example.com] $
+OpenSSH は p11-kit-proxy ラッパーを使用し、OpenSC PKCS #11 モジュールが p11-kit ツー
+ルに登録されているため、前のコマンドを簡略化できます。
+第5章 2 つのシステム間での OPENSSH を使用したセキュアな通信の使用
+31
+
+----- page 36 -----
+$ ssh -i "pkcs11:id=%01" <ssh-server-example.com>
+Enter PIN for 'SSH key':
+[ssh-server-example.com] $
+PKCS #11 の URI の id= の部分を飛ばすと、OpenSSH が、プロキシーモジュールで利用可能な
+鍵をすべて読み込みます。これにより、必要な入力の量を減らすことができます。
+$ ssh -i pkcs11: <ssh-server-example.com>
+Enter PIN for 'SSH key':
+[ssh-server-example.com] $
+4. オプション: ~/.ssh/config ファイルで同じ URI 文字列を使用して、設定を永続的にすることが
+できます。
+$ cat ~/.ssh/config
+IdentityFile "pkcs11:id=%01?module-path=/usr/lib64/pkcs11/opensc-pkcs11.so"
+$ ssh <ssh-server-example.com>
+Enter PIN for 'SSH key':
+[ssh-server-example.com] $
+ssh クライアントユーティリティーが、この URI とスマートカードの鍵を自動的に使用するよ
+うになります。
+関連情報
+システム上の p11-kit(8)、opensc.conf(5)、pcscd(8)、ssh(1)、および ssh-keygen(1) man
+ページ
+5.5. 関連情報
+システム上の sshd(8)、ssh(1)、scp(1)、sftp(1)、ssh-keygen(1)、ssh-copy-
+id(1)、ssh_config(5)、sshd_config(5)、update-crypto-policies(8)、および crypto-
+policies(7) man ページ
+非標準設定でのアプリケーションとサービスの SELinux 設定
+Controlling network traffic using firewalld
+Red Hat Enterprise Linux 9 基本的なシステム設定
+32
+
+----- page 37 -----
+第6章 ログファイルを使用した問題のトラブルシューティング
+ログファイルは、システム (カーネル、サービス、および実行中のアプリケーションなど) に関するメッ
+セージが含まれるファイルです。ログファイルには、問題のトラブルシューティングやシステム機能の
+監視に役立つ情報が含まれています。Red Hat Enterprise Linux におけるロギングシステムは、組み込
+みの syslog プロトコルに基づいています。特定のプログラムがこのシステムを使用してイベントを記
+録し、ログファイルに分類します。これは、オペレーティングシステムの監査およびさまざまな問題の
+トラブルシューティングに役立ちます。
+6.1. SYSLOG メッセージを処理するサービス
+以下の 2 つのサービスは、syslog メッセージを処理します。
+systemd-journald デーモン
+systemd-journald デーモンは、さまざまなソースからメッセージを収集し、収集したメッセージを処
+理するために Rsyslog に転送します。systemd-journald デーモンは、以下のソースからメッセージを
+収集します。
+カーネル
+ブートプロセスの初期段階
+起動時および実行時のデーモンの標準出力とエラー
+Syslog
+Rsyslog サービス
+Rsyslog サービスは、タイプおよび優先順で syslog のメッセージを分類し、/var/log ディレクトリー
+内のファイルに書き込みます。/var/log ディレクトリーは、ログメッセージを永続的に保存します。
+6.2. SYSLOG メッセージを保存するログファイル
+/var/log ディレクトリーの次のログファイルには、syslog メッセージが保存されます。
+/var/log/messages - 以下を除くすべての syslog メッセージ
+/var/log/secure - セキュリティーおよび認証に関連するメッセージおよびエラー
+/var/log/maillog - メールサーバーに関連するメッセージおよびエラー
+/var/log/cron - 定期的に実行されるタスクに関連するログファイル
+/var/log/boot.log - システムの起動に関連するログファイル
+注記
+上記のリストには一部のファイルのみが含まれています。/var/log/ ディレクトリー内の
+実際のファイルリストは、このディレクトリーにログインするサービスとアプリケー
+ションによって異なります。
+6.3. コマンドラインでのログの表示
+第6章 ログファイルを使用した問題のトラブルシューティング
+33
+
+----- page 38 -----
+Journal は、ログファイルの表示および管理に役立つ systemd のコンポーネントです。従来のロギング
+に関連する問題に対処し、システムの他の部分と密接に統合されており、さまざまなロギングテクノロ
+ジーとログエントリーのアクセス管理をサポートします。
+journalctl コマンドを使用すると、コマンドラインからシステムジャーナル内のメッセージを表示でき
+ます。
+表6.1 システム情報の表示
+コマンド
+説明
+journalctl
+収集されたジャーナルエントリーをすべて表示しま
+す。
+journalctl FILEPATH
+特定のファイルに関連するログを表示します。たと
+えば、journalctl /dev/sda コマンドは、/dev/sda
+ファイルシステムに関連するログを表示します。
+journalctl -b
+現在のブートのログを表示します。
+journalctl -k -b -1
+現在のブートのカーネルログを表示します。
+表6.2 特定のサービスに関する情報の表示
+コマンド
+説明
+journalctl -b 
+_SYSTEMD_UNIT=<name.service>
+ログをフィルターして、systemd サービスに一致す
+るエントリーを表示します。
+journalctl -b 
+_SYSTEMD_UNIT=<name.service> 
+_PID=<number>
+一致を組み合わせます。たとえば、このコマンド
+は、<name.service> と PID <number> に一致す
+る systemd-units のログを表示します。
+journalctl -b 
+_SYSTEMD_UNIT=<name.service> 
+_PID=<number> + 
+_SYSTEMD_UNIT=<name2.service>
+プラス記号 (+) セパレーターは、論理 OR で 2 つの式
+を組み合わせます。たとえば、このコマンドは 
+<name.service> サービスプロセスからのすべての
+メッセージを PID で表示し、(プロセスのいずれか
+の) <name2.service> サービスからのすべてのメッ
+セージも表示します。
+journalctl -b 
+_SYSTEMD_UNIT=<name.service> 
+_SYSTEMD_UNIT=<name2.service>
+このコマンドは、同じフィールドを参照し、いずれ
+かの式に一致するエントリーをすべて表示します。
+このコマンドは、systemd-unit <name.service> ま
+たは systemd-unit <name2.service> に一致するロ
+グを表示します。
+表6.3 特定のブートに関連するログの表示
+Red Hat Enterprise Linux 9 基本的なシステム設定
+34
+
+----- page 39 -----
+コマンド
+説明
+journalctl --list-boots
+ブート番号、その ID、およびブートに関する最初の
+メッセージと最後のメッセージのタイムスタンプの
+表形式リストが表示されます。以下のコマンドの ID
+を使用して詳細情報を表示できます。
+journalctl --boot=ID 
+_SYSTEMD_UNIT=<name.service>
+指定したブート ID に関する情報を表示します。
+6.4. WEB コンソールでのログの確認
+RHEL Web コンソールでログへのアクセス、確認、およびフィルタリングの方法を説明します。
+6.4.1. Web コンソールでのログの確認
+RHEL Web コンソールの Logs セクションは、journalctl ユーティリティーの UI です。Web コンソー
+ルインターフェイスで、システムログにアクセスできます。
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. Logs をクリックします。
+3. リストからログを確認するログエントリーをクリックして、ログエントリーの詳細を開きま
+す。
+次のステップ
+Toggle filters をクリックしてメニューを展開すると、Pause ボタンを使用して、ログビュー
+での新しいログエントリーの表示を一時停止できます。新しいログエントリーの表示を再開す
+ると、Pause ボタンを使用した後に報告されたすべてのログエントリーが Web コンソールに
+読み込まれます。
+ログは、時間、優先度、識別子でフィルタリングできます。詳細は、Web コンソールでのログ
+のフィルタリング を参照してください。
+6.4.2. Web コンソールでのログのフィルタリング
+RHEL Web コンソールでログエントリーをフィルタリングできます。
+第6章 ログファイルを使用した問題のトラブルシューティング
+35
+
+----- page 40 -----
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. Logs をクリックします。
+3. Toggle filters をクリックします。
+4. デフォルトのログフィルタリングを変更するには、Time、Priority、および Identifier ドロッ
+プダウンメニューを使用します。
+5. オプション: デフォルトでは、Web コンソールに最新のログエントリーが表示されます。特定
+の時間範囲でフィルタリングするには、Expand ボタンをクリックします。
+6. → ボタン (右向き矢印) をクリックしてフィルターを適用します。
+7. 選択したログエントリーをクリックすると、ログエントリーの詳細が表示されます。
+6.4.3. Web コンソールでログをフィルターするためのテキスト検索オプション
+テキスト検索オプション機能では、ログをフィルタリングするためのさまざまなオプションを利用でき
+ます。3 つのドロップダウンメニューに用意されている事前定義済みのオプションを使用することも、
+検索式を直接入力することもできます。
+ドロップダウンメニュー
+検索の主要なパラメーターを指定するために使用できるドロップダウンメニューは 3 つあります。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+36
+
+----- page 41 -----
+Time: このドロップダウンメニューには、定義済みのさまざまな期間の検索が表示されます。
+Priority: このドロップダウンメニューには、さまざまな優先度の選択肢が表示されま
+す。journalctl --priority オプションに対応します。デフォルトの優先度の値は Error and
+above です。これは、他の優先度を指定しないと毎回設定されます。
+Identifier: このドロップダウンメニューでは、フィルタリングする識別子を選択できま
+す。journalctl --identifier オプションに対応します。
+数量詞
+検索では最大 6 つの数量詞を指定できます。ログのフィルタリングに関するオプション セクションで
+詳細を参照してください。
+ログフィールド
+特定のログエントリーを検索するには、検索するフィールド名と値の両方を指定します。
+ログメッセージでの自由形式のテキスト検索
+ログメッセージで任意のテキスト文字列をフィルタリングできます。文字列は、正規表現の形式にする
+こともできます。
+例6.1 高度なログのフィルタリング I
+2025 年 9 月 22 日午前 0 時以降に systemd によって識別され、かつジャーナルフィールドの
+'JOB_TYPE' が start または restart であるすべてのログメッセージをフィルタリングします。
+1. Toggle filters をクリックします。
+2. Filters フィールドに、identifier:systemd since:2025-09-22 JOB_TYPE=start,restart を入
+力します。
+3. → ボタン (右向き矢印) をクリックしてフィルターを適用します。
+4. 結果を確認します。
+第6章 ログファイルを使用した問題のトラブルシューティング
+37
+
+----- page 42 -----
+例6.2 高度なログフィルタリング II
+前回の起動時における cockpit.service systemd ユニットのログメッセージのうち、error または 
+fail を含むものをフィルタリングします。
+1. Toggle filters をクリックします。
+2. Filters フィールドに service:cockpit boot:-1 error|fail と入力します。
+3. → ボタン (右向き矢印) をクリックしてフィルターを適用します。
+4. 結果を確認します。
+6.4.4. テキストボックスのボックスを使用した Web コンソールでのログのフィルター
+Web コンソールのテキスト検索ボックスを使用して、さまざまなパラメーターに基づいてログをフィル
+タリングできます。検索では、フィルタリングドロップダウンメニュー、数量詞、ログフィールド、お
+よび自由形式の文字列検索を組み合わせて使用します。
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. Logs をクリックします。
+3. ドロップダウンメニューを使用して、フィルタリングする 3 つの主要な数量詞 (期間、優先
+度、識別子) を指定します。
+Priority 数量詞には常に値が必要です。これを指定しない場合、Error and above の優先度が自
+動的にフィルターされます。テキスト検索ボックスに、設定したオプションに注目してくださ
+い。
+4. フィルターするログフィールドを指定します。
+ログフィールドは複数追加できます。
+5. 自由形式文字列を使用して他の文字を検索できます。検索ボックスにも正規表現も使用できま
+す。
+6.4.5. ログフィルタリングのオプション
+Web コンソールのログフィルタリング機能を使用できます。この機能は journalctl コマンドラインオプ
+ションをベースにしたものです。これらのフィルタリングオプションの多くは、Web コンソールイン
+ターフェイスのドロップダウンメニューから利用でき、コマンドラインによるログフィルタリングに代
+Red Hat Enterprise Linux 9 基本的なシステム設定
+38
+
+----- page 43 -----
+わるグラフィカルな方法を提供します。
+オプション名
+用途
+備考
+priority
+メッセージの優先度による出力を
+フィルタリングします。単一数値
+またはテキストログレベルを取り
+ます。ログレベルは、通常の
+syslog ログレベルです。単一のロ
+グレベルが指定されている場合、
+このログレベルまたは低い (より
+重要な) ログレベルを持つすべて
+のメッセージが表示されます。
+Priority ドロップダウンメニュー
+に含まれています。
+identifier
+指定された syslog 識別子
+SYSLOG_IDENTIFIER のメッセー
+ジを表示します。複数回指定でき
+ます。
+Identifier ドロップダウンメ
+ニューに含まれています。
+follow
+最新のジャーナルエントリーのみ
+を表示し、ジャーナルに追加され
+るように新しいエントリーを継続
+的に出力します。
+ドロップダウンには含まれていま
+せん。
+service
+指定した systemd ユニットの
+メッセージを表示します。複数回
+指定できます。
+ドロップダウンには含まれていま
+せん。journalctl --unit パラメー
+ターに対応します。
+boot
+特定のブートのメッセージを表示
+します。
+正の整数はジャーナルの先頭から
+boots を検索し、ゼロ以下の整数
+はジャーナルの末尾から boots を
+検索します。このため、1 は、時
+系列順でジャーナルで見つかった
+最初の起動を意味し、2 は次に見
+つかったものと続きます。また、
+-0 は最後の起動、-1 は最後の起
+動の 1 つ前などとなります。
+Time ドロップダウンメニューで
+選択できるのは、Current boot
+または Previous boot だけです。
+その他のオプションは手動で入力
+する必要があります。
+第6章 ログファイルを使用した問題のトラブルシューティング
+39
+
+----- page 44 -----
+since
+指定した日付以降のエントリー
+か、指定した日付以前のエント
+リーを表示します。日付は、
+"2012-10-30 18:17:16" の形式にす
+る必要があります。時間部分を省
+略すると、"00:00:00" が想定さ
+れます。2 番目のコンポーネント
+のみを省略すると、":00" が想定
+されます。日付コンポーネントを
+省略すると、現在の日付が想定さ
+れます。または、"yesterday"、
+"today"、"tomorrow" という文字
+列も解釈されます。これらは、前
+日、当日、または翌日の
+00:00:00 を指します。"now" は
+現在時刻を指します。最後に、現
+在時刻より前または後の時刻を表
+す相対時刻を、時刻の前に "-" ま
+たは "+" を付けることで指定する
+こともできます。
+ドロップダウンには含まれていま
+せん。
+オプション名
+用途
+備考
+6.5. 関連情報
+システム上の journalctl(1) man ページ
+リモートロギングソリューションの設定
+Red Hat Enterprise Linux 9 基本的なシステム設定
+40
+
+----- page 45 -----
+第7章 ユーザーおよびグループの管理
+ファイルやプロセスへの不正アクセスを防止するには、ユーザーとグループを正確に管理する必要があ
+ります。アカウントを一元管理していない場合、または特定のシステム上でのみユーザーアカウントや
+グループが必要な場合は、ホスト上でローカルにユーザーアカウントやグループを作成できます。
+7.1. ユーザーアカウントおよびグループアカウントの管理の概要
+ユーザーとグループの制御は、Red Hat Enterprise Linux (RHEL) システム管理の中核となる要素です。
+各 RHEL ユーザーには各種ログイン認証情報があり、さまざまなグループに割り当ててシステム権限を
+カスタマイズすることができます。
+7.1.1. ユーザーとグループの概要
+ファイルを作成するユーザーは、そのファイルの所有者 および グループ所有者です。ファイルには、
+所有者、グループ、およびそのグループ外のユーザーに対して読み取り、書き込み、実行のパーミッ
+ションが別々に割り当てられます。ファイルの所有者は、root ユーザーのみが変更できます。ファイル
+へのアクセス権限を変更できるのは、root ユーザー、ファイル所有者の両方です。通常ユーザーは、所
+有するファイルのグループ所有権を、所属するグループに変更できます。
+各ユーザーは、ユーザー ID (UID) と呼ばれる一意の数値 ID に関連付けられています。各グループは グ
+ループ ID (GID) に関連付けられています。グループ内のユーザーは、そのグループが所有するファイ
+ルの読み取り、書き込み、実行を行う権限を共有します。
+7.1.2. 予約ユーザーおよびグループ ID の設定
+デフォルトでは、RHEL は 1000 未満のユーザー ID とグループ ID をシステムユーザーとグループ用に
+予約します。予約済みのユーザー ID とグループ ID は、setup パッケージで確認できます。UID_MIN お
+よび GID_MIN 値を変更する前に作成されたユーザーおよびグループの UID および GID は変更されませ
+ん。予約済みのユーザー ID とグループ ID については、次のドキュメントに記載されています。
+/usr/share/doc/setup/uidgid
+将来的に予約済みの範囲が拡大する可能性があるため、新しいユーザーとグループには、5000 以降の
+ID を割り当てます。
+デフォルト (1000) 以外の開始 ID を定義するには、/etc/login.defs ファイルの UID_MIN および 
+GID_MIN パラメーターを変更します。
+警告
+上限が 1000 のシステムとの競合を回避するため、SYS_UID_MAX を変更して、シ
+ステムが予約している ID を 1000 以上にしないようにしてください。
+手順
+1. エディターで /etc/login.defs ファイルを開きます。
+2. UID_MIN 変数を設定します。次に例を示します。
+
+第7章 ユーザーおよびグループの管理
+41
+
+----- page 46 -----
+# Min/max values for automatic uid selection in useradd
+#
+UID_MIN                  5000
+3. GID_MIN 変数を設定します。次に例を示します。
+# Min/max values for automatic gid selection in groupadd
+#
+GID_MIN                  5000
+通常のユーザーに動的に割り当てられる UID と GID は、5000 から始まります。
+7.1.3. ユーザープライベートグループ
+RHEL では ユーザープライベートグループ (UPG) システム設定を使用するため、Linux グループの管
+理が容易です。ユーザープライベートグループは、新規ユーザーがシステムに追加されるたびに作成さ
+れます。ユーザープライベートグループは作成したユーザーと同じ名前となり、そのユーザーがその
+ユーザープライベートグループの唯一のメンバーになります。
+UPG は、複数ユーザー間のプロジェクトの連携を簡素化します。さらに、UPG のシステム設定では、
+ユーザーおよびこのユーザーが所属するグループ両方がファイルまたはディレクトリーを変更できるの
+で、新規作成されたファイルまたはディレクトリーのデフォルトの権限を安全に設定できます。
+ローカルグループのリストは、すべて /etc/group 設定ファイルに保存されます。
+7.2. ユーザーアカウントの管理
+Red Hat Enterprise Linux は、マルチユーザー向けのオペレーティングシステムです。つまり、1 台のマ
+シンにインストールされた 1 つのシステムに、複数のユーザーが別々のコンピューターからアクセスで
+きます。各ユーザーは自身のアカウントで操作します。このような方法でユーザーアカウントを管理す
+ることは、Red Hat Enterprise Linux のシステム管理の中心的要素になります。
+以下に各種ユーザーアカウントを紹介します。
+通常のユーザーアカウント
+通常のアカウントは特定システムのユーザー用に作成されます。このようなアカウントは、通
+常のシステム管理中に追加、削除、および修正できます。
+システムユーザーアカウント:
+システムユーザーアカウントは、システムで特定のアプリケーション識別子を表します。この
+ようなアカウントは通常、ソフトウェアのインストール時にのみ追加または操作され、後で変
+更することはありません。
+警告
+システムアカウントは、システムでローカルに利用できると想定されてい
+ます。アカウントがリモートで設定され、提供されている (LDAP の設定な
+ど) と、システムが破損したり、サービスが開始できない場合があります。
+
+Red Hat Enterprise Linux 9 基本的なシステム設定
+42
+
+----- page 47 -----
+システムアカウント用に、1000 番未満のユーザー ID が予約されています。通常のアカウント
+には、1000 から始まる ID を使用できます。ユーザーとグループ、システムユーザーとシステ
+ムグループの最小/最大 ID を定義するには、/etc/ login.defs ファイルを参照してください。
+グループ:
+グループとは、複数のユーザーアカウントを共通目的 (特定のファイルにアクセス権を与えるな
+ど) で統合するエンティティーです。
+7.2.1. コマンドラインツールを使用したアカウントとグループの管理
+ユーザーアカウントとグループを管理するには、次の基本的なコマンドラインツールを使用します。
+手順
+ユーザーアカウントを新規作成します。
+# useradd example.user
+example.user に属するユーザーアカウントに新しいパスワードを割り当てます。
+# passwd example.user
+ユーザーをグループに追加します。
+# usermod -a -G example.group example.user
+関連情報
+useradd(8)、passwd(1)、および usermod(8) man ページ
+7.3. コマンドラインからのユーザーの管理
+コマンドラインインターフェイス (CLI) を使用してユーザーおよびグループを管理できます。これによ
+り、Red Hat Enterprise Linux 環境でユーザーおよびユーザーグループを追加、削除、および変更でき
+ます。
+7.3.1. コマンドラインでの新規ユーザーの追加
+useradd ユーティリティーを使用して、新規ユーザーを追加できます。
+前提条件
+Root アクセス権がある。
+手順
+新しいユーザーを追加するには、次のコマンドを使用します。
+# useradd <options> <username>
+options は useradd コマンドのコマンドラインオプションに、username はユーザー名に置き
+換えます。
+第7章 ユーザーおよびグループの管理
+43
+
+----- page 48 -----
+例7.1 新規ユーザーの追加
+ユーザー ID が 5000 のユーザー sarah を追加するには、以下を使用します。
+# useradd -u 5000 sarah
+検証
+新規ユーザーが追加されたことを確認するには、id ユーティリティーを使用します。
+# id sarah
+このコマンドは以下の出力を返します。
+uid=5000(sarah) gid=5000(sarah) groups=5000(sarah)
+関連情報
+useradd の man ページ
+7.3.2. コマンドラインでの新規グループの追加
+groupadd ユーティリティーを使用して、新規グループを追加できます。
+前提条件
+Root アクセス権がある。
+手順
+新規グループを追加するには、以下を使用します。
+# groupadd options group-name
+options は groupadd コマンドのコマンドラインオプションに、group-name はグループ名に
+置き換えます。
+例7.2 新規グループの追加
+グループ ID が 5000 のグループ sysadmins を追加するには、以下を使用します。
+# groupadd -g 5000 sysadmins
+検証
+新規グループが追加されていることを確認するには、tail ユーティリティーを使用します。
+# getent group sysadmin
+Red Hat Enterprise Linux 9 基本的なシステム設定
+44
+
+----- page 49 -----
+このコマンドは以下の出力を返します。
+sysadmins:x:5000:
+関連情報
+groupadd の man ページ
+7.3.3. コマンドラインから補助グループにユーザーを追加
+補助グループにユーザーを追加して、権限を管理したり、特定のファイルまたはデバイスへのアクセス
+を有効にしたりできます。
+前提条件
+root アクセス権がある。
+手順
+ユーザーの補助グループにグループを追加するには、以下を使用します。
+# usermod --append -G <group_name> <username>
+検証
+ユーザー sysadmin の補助グループに新規グループが追加されていることを確認するには、以
+下を使用します。
+# groups <username>
+7.3.4. グループディレクトリーの作成
+UPG システム設定では、グループ ID 権限の設定 (setgid) をディレクトリーに適用できます。setgid を
+使用して、ディレクトリーを共有するグループプロジェクトの管理が簡単になります。setgid をディレ
+クトリーに適用すると、ディレクトリー内に作成されたファイルは、そのディレクトリーを所有するグ
+ループに自動的に割り当てられます。このグループ内の書き込みおよび実行権限があるユーザーは、対
+象のディレクトリーにファイルを作成、変更、および削除できるようになりました。
+前提条件
+Root アクセス権がある。
+手順
+1. ディレクトリーを作成します。
+# mkdir <directory-name>
+2. グループを作成します。
+# groupadd <group-name>
+第7章 ユーザーおよびグループの管理
+45
+
+----- page 50 -----
+3. ユーザーをグループに追加します。
+# usermod --append -G <group_name> <username>
+4. ディレクトリーのユーザーとグループの所有権は、group-name グループに関連付けます。
+# chgrp <group_name> <directory>
+5. ユーザーがファイルやディレクトリーを作成および変更できるように書き込み権限を設定し、
+この権限がディレクトリー内に適用されるように setgid ビットを設定します。
+# chmod g+rwxs <directory>
+検証
+パーミッション設定の正確性を検証するには、以下を使用します。
+# ls -ld <directory>
+このコマンドは以下の出力を返します。
+*drwx__rws__r-x.* 2 root _group-name_ 6 Nov 25 08:45 _directory-name_
+7.3.5. コマンドラインでのユーザーの削除
+コマンドラインを使用してユーザーアカウントを削除できます。また、ユーザーアカウントを削除し、
+必要に応じてホームディレクトリーや設定ファイルなどのユーザーデータとメタデータを削除するコマ
+ンドを以下に示します。
+root アクセス権がある。
+ユーザーが存在している。
+ユーザーがログアウトしていることを確認します。
+# loginctl terminate-user user-name
+ユーザーデータではなく、ユーザーアカウントのみを削除するには、以下を実行します。
+# userdel user-name
+ユーザー、データ、およびメタデータを削除するには、以下を実行します。
+a. ユーザー、そのホームディレクトリー、メールスプール、および SELinux ユーザーマッピ
+ングを削除します。
+# userdel --remove --selinux-user user-name
+b. 追加のユーザーメタデータを削除します。
+# rm -rf /var/lib/AccountsService/users/user-name
+Red Hat Enterprise Linux 9 基本的なシステム設定
+46
+
+----- page 51 -----
+このディレクトリーには、ホームディレクトリーが使用可能になる前にシステムが必要と
+する、ユーザーに関する情報が保存されます。システムの設定によっては、ユーザーがロ
+グイン画面で認証するまで、ホームディレクトリーが利用できない可能性があります。
+重要
+このディレクトリーを削除せずに、後で同じユーザーを再作成した場合、再
+作成されたユーザーは、削除されたユーザーから継承した特定の設定を引き
+続き使用します。
+関連情報
+userdel(8) man ページ
+7.4. WEB コンソールでユーザーアカウントの管理
+RHEL Web コンソールは、システムユーザーアカウントを追加、編集、削除するためのグラフィカルイ
+ンターフェイスを備えています。
+Web コンソールでパスワードの有効期限を設定したり、ユーザーセッションを終了したりすることもで
+きます。
+7.4.1. Web コンソールを使用した新規アカウントの追加
+RHEL Web コンソールを使用して、システムにユーザーアカウントを追加し、アカウントに管理権限を
+設定できます。
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+詳細は、Web コンソールへのログイン を参照してください。
+2. Accounts をクリックします。
+3. Create New Account をクリックします。
+4. Full Name フィールドにユーザーの氏名を入力します。
+入力した氏名からユーザー名が自動的に提案され、Web コンソールの User Name フィールド
+に入力されます。デフォルトの命名規則では、名の頭文字と姓でユーザー名が構成されます。
+これを使用しない場合は、提案されたユーザー名を変更してください。
+5. Password/Confirm フィールドにパスワードを入力し、パスワードが正しいことを確認するた
+めに再度入力します。
+入力フィールドの下にある色付きのバーは、入力されたパスワードのセキュリティーレベルを
+示しています。これにより、脆弱なパスワードを使用したユーザーの作成が防止されます。
+第7章 ユーザーおよびグループの管理
+47
+
+----- page 52 -----
+6. Create をクリックして設定を保存し、ダイアログボックスを閉じます。
+7. 新規作成したアカウントを選択します。
+8. Groups ドロップダウンメニューで、新しいアカウントに追加するグループを選択します。
+検証
+Accounts 設定で新しいアカウントを表示し、その認証情報を使用してシステムに接続できま
+す。
+7.4.2. Web コンソールでパスワード有効期限の強制
+デフォルトでは、ユーザーアカウントのパスワードに期限はありません。定義した日数が経過したら、
+システムパスワードが期限切れになるように設定できます。パスワードの有効期限が切れると、ユー
+ザーは次回のログイン時に、システムにアクセスする前にパスワードを変更する必要があります。
+前提条件
+RHEL 9 Web コンソールがインストールされている。
+cockpit サービスが有効になっている。
+ユーザーアカウントが Web コンソールにログインできる。
+手順は、Web コンソールのインストールおよび有効化 を参照してください。
+手順
+1. RHEL 9 Web コンソールにログインします。
+2. Accounts をクリックします。
+3. パスワードの有効期限を設定するユーザーアカウントを選択します。
+4. Password 行の edit をクリックします。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+48
+
+----- page 53 -----
+5. Password expiration ダイアログボックスで、Require password change every …​ days を選択
+し、パスワードの期限が切れるまでの日数 (正の整数) を入力します。
+6. Change をクリックします。
+Web コンソールの Password 行に、将来のパスワード変更リクエストの日付がすぐに表示され
+ます。
+7.5. コマンドラインを使用したユーザーグループの編集
+ユーザーは、ファイルおよびフォルダーに同様のアクセスを持つユーザーの論理的な集合を許可する、
+特定のグループセットに属します。コマンドラインから、プライマリーユーザーグループおよび補助
+ユーザーグループを編集して、ユーザーの権限を変更できます。
+7.5.1. プライマリーユーザーグループおよび補助ユーザーグループ
+グループとは、複数のユーザーアカウントを共通目的 (特定のファイルにアクセス権を与えるなど) で統
+合するエンティティーです。
+RHEL では、ユーザーグループはプライマリーまたは補助グループとして機能できます。プライマリー
+グループおよび補助グループには、以下のプロパティーがあります。
+プライマリーグループ
+すべてのユーザーに、常に 1 つのプライマリーグループのみが存在します。
+ユーザーのプライマリーグループは変更できます。
+補助グループ
+既存の補助グループに既存のユーザーを追加して、グループ内で同じセキュリティーおよび
+アクセス権限を持つユーザーを管理できます。
+第7章 ユーザーおよびグループの管理
+49
+
+----- page 54 -----
+ユーザーは、0 個、1 個、または複数の補助グループのメンバーになることができます。
+7.5.2. ユーザーのプライマリーグループおよび補助グループのリスト表示
+ユーザーのグループをリスト表示して、どのプライマリーグループおよび補助グループに属しているか
+を確認できます。
+手順
+ユーザーのプライマリーおよび補助グループの名前を表示します。
+$ groups user-name
+ユーザー名を指定しないと、コマンドは現在のユーザーのグループメンバーシップを表示しま
+す。最初のグループはプライマリーグループで、その後に任意の補助グループが続きます。
+例7.3 ユーザー sarah のグループのリスト表示
+$ groups sarah
+この出力では、以下が表示されます。
+sarah : sarah wheel developer
+ユーザー sarah にはプライマリーグループ sarah があり、補助グループ wheel および 
+developer のメンバーになります。
+7.5.3. ユーザーのプライマリーグループの変更
+既存ユーザーのプライマリーグループを、新しいグループに変更できます。
+前提条件
+1. root アクセス
+2. 新しいグループが存在する必要があります。
+手順
+ユーザーのプライマリーグループを変更します。
+# usermod -g <group-name> <user-name>
+注記
+ユーザーのプライマリーグループを変更すると、コマンドは、ユーザーのホーム
+ディレクトリーにあるすべてのファイルのグループ所有権も、自動的に新しいプ
+ライマリーグループに変更します。ユーザーのホームディレクトリー外のファイ
+ルのグループ所有権を手動で修正する必要があります。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+50
+
+----- page 55 -----
+ユーザーのプライマリーグループを変更したことを確認します。
+$ groups <username>
+7.5.4. コマンドラインから補助グループにユーザーを追加
+補助グループにユーザーを追加して、権限を管理したり、特定のファイルまたはデバイスへのアクセス
+を有効にしたりできます。
+前提条件
+root アクセス権がある。
+手順
+ユーザーの補助グループにグループを追加するには、以下を使用します。
+# usermod --append -G <group_name> <username>
+検証
+ユーザー sysadmin の補助グループに新規グループが追加されていることを確認するには、以
+下を使用します。
+# groups <username>
+7.5.5. 補助グループからユーザーの削除
+補助グループから既存のユーザーを削除して、権限や、ファイルやデバイスへのアクセスを制限できま
+す。
+前提条件
+root アクセス権がある。
+手順
+補助グループからユーザーを削除します。
+# gpasswd -d <user-name> <group-name>
+検証
+セカンダリーグループの開発者からユーザー sarah を削除したことを確認します。
+$ groups <username>
+7.5.6. ユーザーの補助グループのすべての変更
+ユーザーをメンバーとして残す補助グループのリストを上書きできます。
+前提条件
+第7章 ユーザーおよびグループの管理
+51
+
+----- page 56 -----
+前提条件
+root アクセス権がある。
+補助グループが存在している。
+手順
+ユーザーの補助グループのリストを上書きします。
+# usermod -G <group-names> <username>
+ユーザーを複数の補助グループに一度に追加するには、グループ名をコンマで区切り、スペー
+スを使用しないでください。たとえば、wheel,developer です。
+重要
+ユーザーが、指定しないグループのメンバーである場合は、グループからその
+ユーザーが削除されます。
+検証
+補助グループのリストが正しく設定されていることを確認します。
+# groups <username>
+7.6. ROOT パスワードの変更およびリセット
+既存の root パスワードが要件を満たさなくなった場合は、root ユーザーでも root 以外のユーザーで
+も、root パスワードを変更できます。
+7.6.1. root ユーザーとしての root パスワードの変更
+passwd コマンドを使用して、root ユーザーとして root パスワードを変更できます。
+前提条件
+Root アクセス権がある。
+手順
+root パスワードを変更する場合は、次のコマンドを実行します。
+# passwd
+変更する前に、現在のパスワードを入力するように求められます。
+7.6.2. root 以外のユーザーが root パスワードを変更またはリセット
+passwd コマンドを使用して、root 以外のユーザーとして root パスワードを変更またはリセットでき
+ます。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+52
+
+----- page 57 -----
+前提条件
+root 以外のユーザーとしてログインできる。
+sudo を使用して root としてコマンドを実行する権限がある。
+手順
+wheel グループに属する root ユーザー以外のユーザーとして root パスワードを変更またはリ
+セットするには、以下を使用します。
+$ sudo passwd root
+root パスワードを変更する前に、root 以外のユーザーのパスワードを入力するように求められ
+ます。
+7.6.3. root パスワードのリセット
+root ユーザーとしてログインできず、sudo 権限を持つ root 以外ユーザーがない場合は、root パスワー
+ドをリセットできます。管理 wheel グループに属していない場合は、システムを特殊モードで起動し
+て root パスワードをリセットできます。このモードでは、システムが initramfs から実際のシステムに
+制御を渡す前に、ブートプロセスが停止します。
+手順
+1. システムを再起動し、GRUB ブート画面で e キーを押してブートプロセスを中断します。
+カーネルブートパラメーターが表示されます。
+load_video
+set gfx_payload=keep
+insmod gzio
+linux ($root)/vmlinuz-5.14.0-70.22.1.e19_0.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet
+initrd ($root)/initramfs-5.14.0-70.22.1.e19_0.x86_64.img $tuned_initrd
+2. カーソルを linux で始まる行の末尾にセットします。
+3. linux で始まる行の末尾に rd.break を追加します。
+4. Ctrl+x を押して、変更したパラメーターでシステムを起動します。
+switch_root プロンプトが表示されます。
+5. ファイルシステムを書き込み可能で再マウントします。
+# mount -o remount,rw /sysroot
+デフォルトでは、ファイルシステムは /sysroot ディレクトリーに読み取り専用としてマウント
+されます。書き込み可能なファイルシステムとして再マウントすると、パスワードを変更でき
+ます。
+6. chroot 環境に入ります。
+# chroot /sysroot
+第7章 ユーザーおよびグループの管理
+53
+
+----- page 58 -----
+7. root パスワードをリセットします。
+# passwd
+コマンドラインに表示される指示に従って、root パスワードの変更を完了します。
+8. 次回のシステム起動時に SELinux の再ラベルプロセスを有効にします。
+# touch /.autorelabel
+9. chroot 環境を終了します。
+# exit
+10. システムを再起動して、switch_root プロンプトを終了します。
+exit
+11. SELinux の再ラベル付けプロセスが完了するまで待ちます。大きなディスクの再ラベル付けに
+は長い時間がかかる可能性があることに注意してください。プロセスが完了すると、システム
+が自動的に再起動します。
+検証
+1. 新しい root パスワードを使用して、root ユーザーとしてログインします。
+2. オプション: 現在の有効なユーザー ID に関連付けられているユーザー名を表示します。
+# whoami
+Red Hat Enterprise Linux 9 基本的なシステム設定
+54
+
+----- page 59 -----
+第8章 SUDO アクセスの管理
+システム管理者は、root 以外のユーザーに、通常 root ユーザー用に予約されている管理コマンドを実
+行できるようにする sudo アクセスを付与できます。これにより、root 以外のユーザーは、root ユー
+ザーアカウントにログインせずに、このようなコマンドを実行できます。
+8.1. SUDOERS のユーザー認可
+/etc/sudoers ファイルと、デフォルトで /etc/sudoers.d/ ディレクトリー内にあるドロップインファイ
+ルでは、sudo コマンドを使用して他のユーザーとしてコマンドを実行できるユーザーを指定します。
+ルールは、個別のユーザーおよびユーザーグループに適用できます。エイリアスを使用して、ホスト、
+コマンド、さらにはユーザーのグループに対するルールをより簡単に定義することもできます。
+認可されていないユーザーが sudo を使用してコマンドを入力すると、システムは文字列 <username> 
+: user NOT in sudoers を含むメッセージをジャーナルログに記録します。
+デフォルトの /etc/sudoers ファイルは、認可の情報と例を提供します。対応する行をコメント解除す
+ると、特定のルール例をアクティブにできます。ユーザー認可に関するセクションには、以下の概要が
+示されます。
+## Next comes the main part: which users can run what software on
+## which machines  (the sudoers file can be shared between multiple
+## systems).
+次の形式を使用して、新しい sudoers 認可を作成したり、既存の認可を変更したりできます。
+<username> <hostname.example.com>=(<run_as_user>:<run_as_group>) <path/to/command>
+ここでは、以下のようになります。
+<username> はコマンドを入力するユーザーです (例: user1)。値が % で始まる場合はグルー
+プを定義します (例: %group1)。
+<hostname.example.com> は、ルールが適用されるホストの名前です。
+セクション (<run_as_user>:<run_as_group>) は、コマンドを実行するユーザーまたはグルー
+プを定義します。このセクションを省略すると、<username> は root としてコマンドを実行で
+きます。
+<path/to/command> は、コマンドへの完全な絶対パスです。また、コマンドパスの後にオプ
+ションを追加することにより、特定のオプションおよび引数を指定したコマンドのみを実行す
+るようにユーザーを制限することもできます。オプションを指定しないと、すべてのオプショ
+ンが有効な状態でコマンドを使用できます。
+これらの変数のいずれかを ALL に置き換えることで、ルールをすべてのユーザー、ホスト、またはコ
+マンドに適用できます。
+第8章 SUDO アクセスの管理
+55
+
+----- page 60 -----
+警告
+ルールの一部または複数のセグメントで ALL を使用すると、重大なセキュリ
+ティーリスクが発生する可能性があります。
+! 演算子を使用して引数を否定することができます。たとえば、!root は root 以外のすべてのユーザー
+を指定します。特定のユーザー、グループ、およびコマンドを許可する方が、特定のユーザー、グルー
+プ、およびコマンドを拒否するよりも安全です。これは、許可ルールにより、認可されていない新規
+ユーザーまたはグループもブロックされるためです。
+警告
+alias コマンドでコマンドの名前を変更すると、このような規則が上書きされるた
+め、コマンドに否定的な規則を使用しないでください。
+システムは、/etc/sudoers ファイルを最初から最後まで読み取ります。したがって、ファイルにユー
+ザーの複数のエントリーが含まれている場合、エントリーは順番に適用されます。値が競合する場合
+は、最も具体的な一致ではない場合でも、システムは最後の一致を使用します。
+システム更新中にルールを保持し、エラーを簡単に修正するには、ルールを /etc/sudoers ファイルに
+直接入力するのではなく、/etc/sudoers.d/ ディレクトリーに新しいファイルを作成して、新しいルー
+ルを入力します。システムは、/etc/sudoers ファイル内で以下の行に到達する際に、/etc/sudoers.d
+ディレクトリー内のファイルを読み取ります。
+#includedir /etc/sudoers.d
+この行の頭にある番号記号 (#) は構文の一部であり、行がコメントであることを意味するものではあり
+ません。そのディレクトリー内のファイル名にはピリオドを使用することができません。また、末尾に
+チルダ (~) を使用することもできません。
+関連情報
+sudoers(5) man ページ
+8.2. グループのメンバーが ROOT としてコマンドを実行できるようにする
+ための SUDO ルールを追加する
+システム管理者は、root 以外のユーザーに sudo アクセスを付与することで、管理コマンドの実行を許
+可できます。sudo コマンドは、root ユーザーのパスワードを使用せずに、管理アクセスを持つユー
+ザーを提供する方法です。
+ユーザーが管理コマンドを実行する必要がある場合には、コマンドの前に sudo を指定してください。
+ユーザーがコマンドに対する認可を持っている場合、コマンドは root であるかのように実行されま
+す。
+
+
+Red Hat Enterprise Linux 9 基本的なシステム設定
+56
+
+----- page 61 -----
+以下の制限事項に注意してください。
+sudoers 設定ファイルにリストされているユーザーのみが sudo コマンドを使用できます。
+コマンドは、root シェルではなく、ユーザーのシェルで実行されます。ただし、例外がありま
+す。たとえば、すべてのユーザーに完全な sudo 権限が付与されている場合などです。このよ
+うな場合、ユーザーは root シェルでコマンドを切り替えて実行できます。以下に例を示しま
+す。
+sudo -i
+sudo su -
+前提条件
+システムへの root アクセス権があります。
+手順
+1. root で /etc/sudoers ファイルを開きます。
+# visudo
+/etc/sudoers ファイルは、sudo コマンドで適用されるポリシーを定義します。
+2. /etc/sudoers ファイルで、wheel 管理グループのユーザーに sudo アクセスを付与する行を見
+つけます。
+## Allows people in group wheel to run all commands
+%wheel        ALL=(ALL)       ALL
+3. %wheel で始まる行が番号記号 (#) でコメントアウトされていないことを確認してください。
+4. 変更を保存し、エディターを終了します。
+5. sudo アクセスを付与するユーザーを、wheel 管理グループに追加します。
+ # usermod --append -G wheel <username>
+<username> は、ユーザー名に置き換えます。
+検証
+wheel グループのメンバーとしてログインし、次のコマンドを実行します。
+# sudo whoami
+root
+関連情報
+sudo(8)、sudoers(5)、および visudo(8) man ページ
+8.3. 非特権ユーザーが特定のコマンドを実行できるようにする
+第8章 SUDO アクセスの管理
+57
+
+----- page 62 -----
+管理者は、/etc/sudoers.d/ ディレクトリーにポリシーを設定することで、非特権ユーザーが特定の
+ワークステーションに特定のコマンドを入力できるようにすることができます。これを行うと、ユー
+ザーに完全な sudo アクセス権を付与したり、ユーザーに root パスワードを付与したりするよりも、セ
+キュリティーが向上します。その理由は次のとおりです。
+特権を必要とする操作のより細かい制御。ユーザーに完全な管理アクセス権を付与せずに、特
+定のホストで特定の操作を実行することを許可できます。
+ロギングの改善。ユーザーが sudo を通じて操作を実行したときに、その操作が root だけでな
+くユーザー名とともにログに記録されます。
+透明性のある制御。ユーザーが sudo 権限の使用を試みるたびにメール通知を送信するように
+設定できます。
+前提条件
+システムへの root アクセス権があります。
+手順
+1. /etc/sudoers.d ディレクトリーに新規ファイルを作成します。
+# visudo -f /etc/sudoers.d/<filename>
+ファイルがエディターで自動的に開きます。
+2. 次の行を /etc/sudoers.d/<filename> ファイルに追加します。
+<username> <hostname.example.com> = (<run_as_user>:<run_as_group>) 
+<path/to/command>
+<username> は、ユーザー名に置き換えます。
+<hostname.example.com> は、ホストの URL に置き換えます。
+(<run_as_user>:<run_as_group>) は、コマンドの実行許可に関連するユーザーまたはグ
+ループに置き換えます。このセクションを省略すると、<username> は root としてコマン
+ドを実行できます。
+<path/to/command> は、コマンドへの完全な絶対パスに置き換えます。また、コマンドパ
+スの後にオプションを追加することにより、特定のオプションおよび引数を指定したコマ
+ンドのみを実行するようにユーザーを制限することもできます。オプションを指定しない
+と、すべてのオプションが有効な状態でコマンドを使用できます。
+同じホストで 2 つ以上のコマンドを 1 行で許可するには、コンマで区切り、コンマの後に
+スペースを付けることができます。
+たとえば、user1 が dnf コマンドと reboot コマンドを host1.example.com で実行できるようにする
+には、次のように入力します。
+user1 host1.example.com = /bin/dnf, /sbin/reboot
+1. オプション: ユーザーが sudo 権限を使用しようとするたびにメール通知を受け取るには、ファ
+イルに次の行を追加します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+58
+
+----- page 63 -----
+Defaults    mail_always
+Defaults    mailto="<email@example.com>"
+2. 変更を保存し、エディターを終了します。
+検証
+1. ユーザーが sudo 特権でコマンドを実行できるかどうかを確認するには、アカウントを切り替
+えます。
+# su <username> -
+2. ユーザーとして、sudo コマンドを使用してコマンドを入力します。
+$ sudo whoami
+[sudo] password for <username>:
+ユーザーの sudo パスワードを入力します。
+3. 権限が正しく設定されている場合、sudo は設定されたユーザーとしてコマンドを実行します。
+たとえば、dnf コマンドを使用すると、次の出力が表示されます。
+...
+usage: dnf [options] COMMAND
+...
+システムから次のエラーメッセージが返された場合、sudo を使用してコマンドを実行すること
+がユーザーに許可されていません。
+<username> is not in the sudoers file. This incident will be reported.
++ システムから次のエラーメッセージが返された場合、設定が正しく完了していません。
+<username> is not allowed to run sudo on <host.example.com>.
++ システムから次のエラーメッセージが返された場合、ユーザーのルールでコマンドが正しく定義され
+ていません。
+`Sorry, user _<username>_ is not allowed to execute '_<path/to/command>_' as root on 
+_<host.example.com>_.`
+関連情報
+visudo(8) および sudoers(5) man ページ
+8.4. RHEL システムロールを使用したカスタム SUDOERS 設定の適用
+sudo RHEL システムロールを使用して、管理対象ノードにカスタムの sudoers 設定を適用できます。
+これにより、どのユーザーがどのホストでどのコマンドを実行できるかを定義することで、設定の効率
+が向上し、よりきめ細かい制御が可能になります。
+第8章 SUDO アクセスの管理
+59
+
+----- page 64 -----
+前提条件
+コントロールノードと管理対象ノードの準備が完了している。
+管理対象ノードへの接続に使用するアカウントに、そのノードに対する sudo 権限がある。
+手順
+1. 次の内容を含む Playbook ファイル (例: ~/playbook.yml) を作成します。
+Playbook で指定する設定は次のとおりです。
+users
+ルールを適用するユーザーのリスト。
+hosts
+ルールを適用するホストのリスト。すべてのホストの場合は ALL を使用できます。
+commands
+ルールを適用するコマンドのリスト。すべてのコマンドの場合は ALL を使用できます。
+Playbook で使用されるすべての変数の詳細は、コントロールノードの 
+/usr/share/ansible/roles/rhel-system-roles.sudo/README.md ファイルを参照してくださ
+い。
+2. Playbook の構文を検証します。
+$ ansible-playbook --syntax-check ~/playbook.yml
+このコマンドは構文を検証するだけであり、有効だが不適切な設定から保護するものではない
+ことに注意してください。
+3. Playbook を実行します。
+$ ansible-playbook ~/playbook.yml
+検証
+---
+- name: "Configure sudo"
+  hosts: managed-node-01.example.com
+  tasks:
+    - name: "Apply custom /etc/sudoers configuration"
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.sudo
+      vars:
+        sudo_sudoers_files:
+          - path: "/etc/sudoers"
+            user_specifications:
+              - users:
+                  - <user_name>
+                hosts:
+                  - <host_name>
+                commands:
+                  - <path_to_command_binary>
+Red Hat Enterprise Linux 9 基本的なシステム設定
+60
+
+----- page 65 -----
+1. 管理対象ノードで、Playbook によって新しいルールが適用されたことを確認します。
+# cat /etc/sudoers | tail -n1
+<user_name> <host_name>= <path_to_command_binary>
+第8章 SUDO アクセスの管理
+61
+
+----- page 66 -----
+第9章 ファイルシステムの権限の管理
+ファイルシステムの権限は、ユーザーおよびグループアカウントがファイルの内容を読み取り、変更
+し、実行する権限、およびディレクトリーに入る権限を制御します。権限を慎重に設定して、不正アク
+セスからデータを保護します。
+9.1. ファイル権限の管理
+すべてのファイルまたはディレクトリーには、以下のレベルの所有権があります。
+ユーザー所有者 (u)。
+グループの所有者 (g)。
+その他 (o)。
+各所有権レベルには、以下のパーミッションを割り当てることができます。
+読み取り (r)。
+書き込み (w)。
+実行 (x)。
+ファイルの execute 権限があると、そのファイルを実行するできることに注意してください。ディレク
+トリーの実行権限では、ディレクトリーのコンテンツにアクセスできますが、実行はできません。
+新規ファイルまたはディレクトリーが作成されると、デフォルトのパーミッションセットが自動的に割
+り当てられます。ファイルまたはディレクトリーのデフォルトパーミッションは、以下の 2 つの要素に
+基づいています。
+基本パーミッション。
+ユーザーファイル作成モードマスク (umask)
+9.1.1. ベースファイルのパーミッション
+新規ファイルまたはディレクトリーが作成されるたびに、基本パーミッションが自動的に割り当てられ
+ます。ファイルまたはディレクトリーの基本パーミッションは、シンボリック または 8 進数 の値で表
+すことができます。
+パーミッション
+シンボリック値
+8 進数値
+パーミッションなし
+---
+0
+実行
+--x
+1
+書き込み
+-w-
+2
+書き込みおよび実行
+-wx
+3
+読み取り
+r--
+4
+Red Hat Enterprise Linux 9 基本的なシステム設定
+62
+
+----- page 67 -----
+読み取りおよび実行
+r-x
+5
+読み取りおよび書き込み
+rw-
+6
+読み取り、書き込み、実行
+rwx
+7
+ディレクトリーの基本パーミッションは 777 (drwxrwxrwx) で、すべてのユーザーに読み取り、書き込
+み、実行権限を付与します。これは、ディレクトリーの所有者、グループ、およびその他のユーザー
+が、ディレクトリーの内容をリスト表示したり、ディレクトリー内の項目を作成、削除、編集したり、
+ディレクトリーの階層をたどったりできることを意味します。
+ディレクトリー内の個別ファイルには、ディレクトリーに無制限にアクセスできるにも拘らず、編集が
+できない独自のパーミッションが割り当てられている可能性があります。
+ファイルの基本パーミッションは 666 (-rw-rw-rw-) で、すべてのユーザーに読み取りおよび書き込み権
+限を付与します。ファイルの所有者、グループ、その他のユーザーは、ファイルの読み取りと編集が可
+能です。
+例9.1 ファイルのパーミッション
+ファイルに以下のパーミッションがある場合:
+$ ls -l
+-rwxrw----. 1 sysadmins sysadmins 2 Mar 2 08:43 file
+- ファイルであることを示します。
+rwx は、ファイルの所有者にファイルの読み取り、書き込み、実行のパーミッションがある
+ことを示します。
+rw- は、グループに読み取りと書き込みのパーミッションがあるが、ファイルの実行はでき
+ません。
+--- は、他のユーザーにファイルの読み取り、書き込み、実行のパーミッションがないこと
+を示します。
+. は、SELinux セキュリティーコンテキストがファイルに設定されていることを示していま
+す。
+例9.2 ディレクトリーのパーミッション
+ディレクトリーに以下のパーミッションがある場合:
+$ ls -dl directory
+drwxr-----. 1 sysadmins sysadmins 2 Mar 2 08:43 directory
+d は、ディレクトリーであることを示します。
+rwx は、ディレクトリーの所有者にディレクトリーの内容を読み取り、書き込み、およびア
+クセスするパーミッションがあることを示します。
+デ
+レクトリ
+所有者は
+デ
+レクトリ
+内
+イ
+ム
+イル
+サブデ
+レクトリ
+第9章 ファイルシステムの権限の管理
+63
+
+----- page 68 -----
+ディレクトリーの所有者は、ディレクトリー内のアイテム (ファイル、サブディレクトリー)
+を表示して、アイテムのコンテンツへのアクセスや変更が可能です。
+r-x は、そのグループがディレクトリーの内容を読み取るパーミッションを持っているが、
+書き込み (新しいエントリーの作成やファイルの削除) はできないことを示します。x パー
+ミッションは、cd コマンドを使用してディレクトリーにアクセスできることを意味しま
+す。
+--- は、他のユーザーがディレクトリーの内容の読み取り、書き込み、またはアクセスパー
+ミッションがないことを示します。
+ユーザー所有者以外のユーザーまたはグループが、ディレクトリー内の項目をリスト表示し
+たり、その項目に関する情報にアクセスしたり、変更したりすることはできません。
+. は、SELinux セキュリティーコンテキストがディレクトリーに設定されていることを示し
+ています。
+注記
+ファイルまたはディレクトリーに自動的に割り当てられる基本パーミッションは、最終
+的にファイルまたはディレクトリーに指定されるデフォルトのパーミッション ではあり
+ません。ファイルまたはディレクトリーを作成すると、umask により基本パーミッショ
+ンが変更されます。基本パーミッションと umask の組み合わせにより、ファイルおよび
+ディレクトリーのデフォルトパーミッションが作成されます。
+9.1.2. ユーザーファイル作成モードマスク
+ユーザーファイル作成モードマスク (umask) は、新規作成ファイルおよびディレクトリーにファイル権
+限を設定する方法を制御する変数です。umask は、基本パーミッション値からパーミッションを自動的
+に削除して、Linux システムの全体的なセキュリティーを強化します。umask は、シンボリック 値また
+は 8 進数 の値で表すことができます。
+パーミッション
+シンボリック値
+8 進数値
+読み取り、書き込み、実行
+rwx
+0
+読み取りおよび書き込み
+rw-
+1
+読み取りおよび実行
+r-x
+2
+読み取り
+r--
+3
+書き込みおよび実行
+-wx
+4
+書き込み
+-w-
+5
+実行
+--x
+6
+権限なし
+---
+7
+標準ユーザーと root ユーザーの両方のデフォルトの umask は 0022 です。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+64
+
+----- page 69 -----
+umask の最初の数字は、特別なパーミッション (スティッキービット) を表します。umask の最後の 3
+桁はユーザーの所有者 (u)、グループの所有者 (g) およびその他 (o) からそれぞれ削除したパーミッ
+ションを表します。
+例9.3 ファイルの作成時に umask を適用
+以下の例では、umask の 8 進数値 0137 が基本パーミッション 777 に適用され、デフォルトパー
+ミッション 640 のファイルが作成されます。
+9.1.3. デフォルトのファイル権限
+デフォルトのパーミッションは、新規作成ファイルおよびディレクトリーに対して自動的に設定されま
+す。デフォルトのパーミッションの値は、umask を基本パーミッションに適用して決定します。
+例9.4 ディレクトリーのデフォルトの権限
+標準ユーザー または root ユーザー が新しい ディレクトリー を作成すると、umask は 022 (rwxr-
+xr-x) に設定され、ディレクトリーの基本権限は 777 (rwxrwxrwx) に設定されます。これにより、デ
+フォルトのパーミッションが 755 (rwxr-xr-x) になります。
+ 
+シンボリック値
+8 進数値
+基本パーミッション
+rwxrwxrwx
+777
+Umask
+rwxr-xr-x
+022
+デフォルトパーミッション
+rwxr-xr-x
+755
+パ
+ミ
+シ
+は
+デ
+レクトリ
+所有者はデ
+レクトリ
+内容
+表示
+デ
+レクト
+第9章 ファイルシステムの権限の管理
+65
+
+----- page 70 -----
+このパーミッションでは、ディレクトリーの所有者はディレクトリーの内容の表示、ディレクト
+リー内のアイテムの作成、削除、編集、サブディレクトリーへの移動が可能です。グループとその
+他のユーザーは、ディレクトリーの内容の表示とサブディレクトリーの移動のみが可能です。
+例9.5 ファイルのデフォルトの権限
+標準ユーザー または root ユーザー が新しい ファイル を作成すると、umask は 022 (rwxr-xr-x) に
+設定され、ファイルの基本権限は 666 (rw-rw-rw-) に設定されます。これにより、デフォルトのパー
+ミッションは 644 (-rw-r—​r--) になりました。
+ 
+シンボリック値
+8 進数値
+基本パーミッション
+rw-rw-rw-
+666
+Umask
+rwxr-xr-x
+022
+デフォルトパーミッション
+rw-r—​r--
+644
+このパーミッションでは、ファイルの所有者はファイルを読み取りと編集が可能ですが、グループ
+や他のユーザーはこのファイルの読み取りのみが可能です。
+注記
+セキュリティー上の理由から、通常のファイルに umask が 000 (rwxrwxrwx) に設定さ
+れていても、デフォルトで実行権限がありません。ただし、ディレクトリーは実行権限
+を持つ状態で作成できます。
+9.1.4. シンボリック値を使用したファイル権限の変更
+chmod ユーティリティーをシンボリック値 (文字と記号の組み合わせ) とともに使用して、ファイルま
+たはディレクトリーのファイル権限を変更できます。
+次の 権限 を割り当てることができます。
+読み取り (r)
+書き込み (w)
+実行 (x)
+パーミッションは、以下の レベルの所有権 に割り当てることができます。
+ユーザー所有者 (u)
+グループ所有者 (g)
+その他 (o)
+すべて (a)
+パーミッションを追加または削除するには、以下の 記号 を使用できます。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+66
+
+----- page 71 -----
++: 既存のパーミッションの上にパーミッションを追加します。
+-: 既存のパーミッションからパーミッションを削除します。
+=: 既存のパーミッションを削除し、新しいパーミッションを明示的に定義します。
+手順
+ファイルまたはディレクトリーのパーミッションを変更するには、以下を使用します。
+$ chmod <level><operation><permission> file-name
+<level> は、パーミッションを設定する 所有権のレベル に置き換えます。<operation> は、署
+名 の 1 つに置き換えます。<permission> は、割り当てる パーミッション に置き換えま
+す。file-name は、ファイルまたはディレクトリーの名前に置き換えます。たとえば、すべて
+のユーザーに読み取り、書き込み、実行 (rwx) my-script.sh のパーミッションを付与するに
+は、chmod a=rwx my-script.sh コマンドを使用します。
+詳細は ベースファイルのパーミッション を参照してください。
+検証
+特定のファイルのパーミッションを表示するには、以下を使用します。
+$ ls -l file-name
+file-name は、ファイルの名前に置き換えます。
+特定のディレクトリーのパーミッションを表示するには、以下を使用します。
+$ ls -dl directory-name
+directory-name は、ディレクトリー名に置き換えます。
+特定のディレクトリー内の全ファイルのパーミッションを表示するには、以下を使用します。
+$ ls -l directory-name
+directory-name は、ディレクトリー名に置き換えます。
+例9.6 ファイルおよびディレクトリーの権限の変更
+my-file.txt のパーミッションを -rw-rw-r-- から -rw------ に変更するには以下を使用します。
+1. my-file.txt の現在のパーミッションを表示します。
+$ ls -l my-file.txt
+-rw-rw-r--. 1 username username 0 Feb 24 17:56 my-file.txt
+2. グループ所有者 (g) およびその他のファイル (o) からファイルを読み取り、書き込
+み、実行 (rwx) するパーミッションを削除します。
+$ chmod go= my-file.txt
+第9章 ファイルシステムの権限の管理
+67
+
+----- page 72 -----
+パーミッションを等号 (=) の後ろに指定していない場合には自動的に無視される点に注
+意してください。
+3. my-file.txt のパーミッションが正しく設定されていることを確認します。
+$ ls -l my-file.txt
+-rw-------. 1 username username 0 Feb 24 17:56 my-file.txt
+my-directory のパーミッションを drwxrwx--- から drwxrwxr-x に変更するには、以下を使
+用します。
+1. my-directory の現在のパーミッションを表示します。
+$ ls -dl my-directory
+drwxrwx---. 2 username username 4096 Feb 24 18:12 my-directory
+2. すべてのユーザー (a) に対する読み取りおよび実行 (r-x) アクセスを追加します。
+$ chmod o+rx my-directory
+3. my-directory とそのコンテンツが正しく設定されていることを確認します。
+$ ls -dl my-directory
+drwxrwxr-x. 2 username username 4096 Feb 24 18:12 my-directory
+9.1.5. 8 進数値を使用したファイル権限の変更
+chmod ユーティリティーに 8 進数値 (数値) を指定して chmod ユーティリティーを使用し、ファイル
+またはディレクトリーのファイルパーミッションを変更できます。
+手順
+既存のファイルまたはディレクトリーのファイル権限を変更するには、以下を使用します。
+$ chmod octal_value file-name
+file-name は、ファイルまたはディレクトリーの名前に置き換えます。octal_value は 8 進数値
+に置き換えます。詳細は ベースファイルのパーミッション を参照してください。
+9.2. アクセス制御リストの管理
+各ファイルおよびディレクトリーには、ユーザー所有者とグループ所有者を一度に指定できます。他の
+ファイルやディレクトリーを非公開のままにし、別のユーザーまたはグループが所有する特定のファイ
+ルまたはディレクトリーにアクセスできるようなユーザーのパーミッションを付与する場合には、
+Linux アクセス制御リスト (ACL) を使用できます。
+9.2.1. アクセス制御リストの設定
+setfacl ユーティリティーを使用して、ファイルまたはディレクトリーに ACL を設定できます。
+前提条件
+Red Hat Enterprise Linux 9 基本的なシステム設定
+68
+
+----- page 73 -----
+root アクセス権がある。
+手順
+特定のファイルまたはディレクトリーの現在の ACL を表示するには、次のコマンドを実行しま
+す。
+$ getfacl file-name
+file-name は、ファイルまたはディレクトリーの名前に置き換えます。
+ファイルまたはディレクトリーに ACL を設定するには、以下を使用します。
+# setfacl -m u:username:symbolic_value file-name
+username はユーザー名に、symbolic_value はシンボリック値に、file-name はファイルまたはディレ
+クトリーの名前に置き換えます。詳細は、システム上の setfacl man ページを参照してください。
+例9.7 グループプロジェクトのパーミッションの変更
+以下の例では、root グループに所属する root ユーザーが所有する group-project ファイルのパー
+ミッションを修正する方法を説明します。このファイルは以下のように設定します。
+誰にも実行権限がない。
+ユーザー andrew のパーミッションは rw- である。
+susan ユーザーのパーミッションは --- である。
+他のユーザーのパーミッションは r-- である。
+手順
+# setfacl -m u:andrew:rw- group-project
+# setfacl -m u:susan:--- group-project
+検証
+ユーザー andrew に rw- パーミッションがあり、ユーザー susan には --- パーミッションが
+あり、その他のユーザーに r-- パーミッションがあることを確認するには、以下を実行しま
+す。
+$ getfacl group-project
+返される出力は以下のとおりです。
+# file: group-project
+# owner: root
+# group: root
+user:andrew:rw-
+user:susan:---
+group::r--
+mask::rw-
+other::r--
+第9章 ファイルシステムの権限の管理
+69
+
+----- page 74 -----
+9.2.2. ACL と標準ファイル権限の相互関係
+ファイルにアクセス制御リスト (ACL) を設定すると、ls や chmod などの標準的なファイル権限ツール
+の動作が、ACL のエントリーに対応するように変更されます。このマッピングを理解することは、ファ
+イル権限の誤解や意図しないアクセス制限を避けるうえで非常に重要です。
+9.2.2.1. ACL マスクと ls コマンド
+ファイルに ACL が定義されている場合、ls -l コマンドの出力は、次の 2 つの点で変更されます。
+1. プラス記号 (+): 権限を示す文字列の末尾に + という文字が表示されます (例: -rw-rwxr--+)。こ
+れは、そのファイルに拡張セキュリティー情報 (ACL) が関連付けられていることを示していま
+す。
+2. グループ権限のマッピング: 権限を示すビットの中央の 3 文字 (従来 "グループ" 権限を示す部
+分) が持つ意味は、ACL マスクエントリーが存在するかどうかによって変わります。
+a. ACL マスクのエントリーが存在する場合、グループビットはマスクの権限を示します。
+b. マスクのエントリーが存在しない場合、グループビットは所有グループの権限を示しま
+す。
+ACL マスクは、以下の対象に対して実際に有効となる最大の権限を定義します。
+所有グループ
+すべての名前付きユーザーエントリー
+すべての名前付きグループエントリー
+そのため、ls -l コマンドでファイルを表示すると、"group" 列には、ファイル所有者および "other" (そ
+の他) 以外のすべてのユーザーまたはグループに付与される権限の上限が表示されます。
+9.2.2.2. ACL が有効なファイルに対する chmod の動作
+chmod コマンドの動作は、ls -l で使用されるマッピングをそのまま反映しています。
+ACL マスクが存在しない場合、chmod は、標準ファイルの場合と同様に、所有グループの権
+限を変更します。
+ACL マスクが存在する場合、chmod はマスクの権限を変更し、所有グループの権限は変更し
+ません。
+これは連鎖的な影響を及ぼします。
+chmod を使用してマスクの権限を下げると、そのマスクに依存しているすべての名前付きユー
+ザーおよびグループの実際に有効な権限を制限することになります。
+ACL で特定のユーザーに rwx 権限が付与されていても、chmod でマスクを r-- に設定する
+と、そのユーザーは実質的に読み取りアクセスしかできなくなります。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+70
+
+----- page 75 -----
+重要
+chmod g-w が影響を及ぼすのはファイルの所有グループだけであると考えないようご注
+意ください。ACL が設定されているファイルに対してこのコマンドを実行すると、マス
+クの権限が厳しくなり、結果として setfacl で以前にアクセス許可を与えていた特定の
+ユーザーの書き込みアクセスまでブロックしてしまう可能性があります。
+ACL マスクが権限に与える影響
+次の例は、ACL を追加すると ls -l の出力がどのように変化するか、また chmod がマスクにどのよう
+に影響するかを示しています。
+1. 初期状態: 標準の権限が設定された file1 という名前のファイルが存在します。
+$ ls -l file1
+-rw-rw-r--. 1 root root 0 Jul 3 10:00 file1
+2. ユーザーの追加: ユーザー john に、このファイルへのフルアクセス (rwx) 権限を付与します。
+$ setfacl -m u:john:rwx file1
+注記
+デフォルトでは、setfacl は、マスクの影響を受けるすべての権限の和集合にな
+るように、マスクエントリーを自動的に作成または更新します。この場合、マス
+クは john に付与された新しい権限に対応するために rwx に設定されます。-n
+(マスクなし) オプションを使用すると、この自動再計算を防止できます。
+3. 変更の確認: ls -l の出力に + 記号が表示され、グループ権限の列に rwx が表示されます。この 
+rwx は、所有グループの権限ではなく、(john に対応するために自動的に作成された) 新しいマ
+スクを反映しています。
+$ ls -l file1
+-rw-rwxr--+ 1 root root 0 Jul 3 10:05 file1
+4. getfacl による検証: getfacl コマンドにより、john が rwx を持ち、所有グループがまだ rw- を
+持ち、マスクが rwx であることを確認します。
+$ getfacl --omit-header file1
+user::rw-
+user:john:rwx
+group::rw-
+mask::rwx
+other::r--
+5. chmod による権限の変更: 標準の chmod を使用して、グループの書き込みアクセス権を削除す
+ることにします。
+第9章 ファイルシステムの権限の管理
+71
+
+----- page 76 -----
+$ chmod g-w file1
+6. 結果: この操作によりマスクが更新されます。その結果、ジョンの個別の ACL エントリーは 
+rwx のままであっても、ジョンの実際に有効な権限は制限されます。
+$ ls -l file1
+-rw-r-xr--+ 1 root root 0 Jul 3 10:10 file1
+$ *getfacl --omit-header file1*
+user::rw-
+user:john:rwx   #effective:r-x
+group::rw-      #effective:r–
+mask::r-x
+other::r--
+#effective コメントは、システムによって実際に適用される権限を示しています。
+関連情報
+man acl(5)
+man setfacl(1)
+9.3. UMASK の管理
+umask ユーティリティーを使用して、現在のシェルセッションのユーザーの file-creation mode mask
+(umask)を表示、設定、または変更できます。bash シェルのデフォルトの umask 値は 022です。
+9.3.1. umask の現在の値の表示
+umask ユーティリティーを使用して、umask の現在の値をシンボリックモードまたは 8 進数モードで
+表示できます。
+手順
+umask の現在の値をシンボリックモードで表示するには、以下のコマンドを使用します。
+$ umask -S
+umask の現在の値を 8 進数モードで表示するには、以下のコマンドを使用します。
+$ umask
+注記
+umask を 8 進数モードで表示すると、4 桁の数字 ( 0002 または 0022) で表示さ
+れることがあります。umask の最初の数字は、特殊ビット (スティッキービッ
+ト、SGID ビット、または SUID ビット) を表します。最初の数字を 0 に設定す
+ると、特別なビットは設定されません。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+72
+
+----- page 77 -----
+9.3.2. シンボリック値を使用した umask の設定
+シンボリック値 (組み合わせ文字および記号) を指定して umask ユーティリティーを使用し、現在の
+シェルセッションの umask を設定できます。
+次の 権限 を割り当てることができます。
+読み取り (r)
+書き込み (w)
+実行 (x)
+パーミッションは、以下の レベルの所有権 に割り当てることができます。
+ユーザー所有者 (u)
+グループ所有者 (g)
+その他 (o)
+すべて (a)
+パーミッションを追加または削除するには、以下の 記号 を使用できます。
++: 既存のパーミッションの上にパーミッションを追加します。
+-: 既存のパーミッションからパーミッションを削除します。
+=: 既存のパーミッションを削除し、新しいパーミッションを明示的に定義します。
+注記
+パーミッションを等号 (=) の後ろに指定していない場合には自動的に無視されま
+す。
+手順
+現在のシェルセッションの umask を設定するには、以下のコマンドを使用します。
+$ umask -S <level><operation><permission>
+<level> は、umask を設定する 所有権のレベル に置き換えます。<operation> は、署名 の 1 つ
+に置き換えます。<permission> は、割り当てる パーミッション に置き換えます。たとえ
+ば、umask を u=rwx,g=rwx,o=rwx に設定するには umask -S a=rwx を使用します。
+詳細は、ユーザーファイル作成モードを参照してください。
+注記
+umask は、現在のシェルセッション限定で有効になります。
+9.3.3. 8 進数値を使用した umask の設定
+進数値数字
+指定
+使
+在
+第9章 ファイルシステムの権限の管理
+73
+
+----- page 78 -----
+8 進数値 (数字) を指定して umask ユーティリティーを使用し、現在のシェルセッションの umask を
+設定できます。
+手順
+現在のシェルセッションの umask を設定するには、以下のコマンドを使用します。
+$ umask octal_value
+octal_value は 8 進数値に置き換えます。詳細は、ユーザーファイル作成モードマスク を参照
+してください。
+注記
+umask は、現在のシェルセッション限定で有効になります。
+9.3.4. nologin シェルのデフォルト umask の変更
+/etc/bashrc ファイルを変更して、標準ユーザーのデフォルトの bash umask を変更できます。
+前提条件
+root アクセス権がある。
+手順
+1. エディターで /etc/bashrc ファイルを開きます。
+umask のデフォルトの 8 進数値 (002) を別の 8 進数値に置き換えます。詳細は、ユーザーファイル作
+成モードマスク を参照してください。
+1. 変更を保存し、エディターを終了します。
+9.3.5. ログインシェルのデフォルト umask の変更
+/etc/login.defs ファイルを変更して、root ユーザーのデフォルトの bash umask を変更できます。
+前提条件
+root アクセス
+手順
+1. root として、エディターで /etc/login.defs ファイルを開きます。
+2. 以下のセクションを変更して、新しいデフォルトの bash umask を設定します。
+# Default initial "umask" value used by login(1) on non-PAM enabled systems.
+# Default "umask" value for pam_umask(8) on PAM enabled systems.
+# UMASK is also used by useradd(8) and newusers(8) to set the mode for new
+# home directories if HOME_MODE is not set.
+# 022 is the default value, but 027, or even 077, could be considered
+# for increased privacy. There is no One True Answer here: each sysadmin
+Red Hat Enterprise Linux 9 基本的なシステム設定
+74
+
+----- page 79 -----
+# must make up their mind.
+UMASK           022
+umask (022) のデフォルト値を別の 8 進数値に置き換えます。詳細は、ユーザーファイル作成
+モードマスク を参照してください。
+3. 変更を保存し、エディターを終了します。
+9.3.6. 特定ユーザーのデフォルトの umask の変更
+特定ユーザーのデフォルトの umask を変更するには、そのユーザーの .bashrc を変更します。
+手順
+umask の 8 進数値を指定する行を、特定ユーザーの .bashrc ファイルに追加します。
+$ echo 'umask octal_value' >> /home/username/.bashrc
+octal_value は 8 進数値に、username はユーザー名に置き換えます。詳細は、ユーザーファイ
+ル作成モードマスク を参照してください。
+9.3.7. 新しく作成されたホームディレクトリーのデフォルト権限設定
+新しく作成されたユーザーのホームディレクトリーのパーミッションモードは、/etc/login.defs ファイ
+ルを修正して変更できます。
+手順
+1. root として、エディターで /etc/login.defs ファイルを開きます。
+2. 以下のセクションを変更して、HOME_MODE のデフォルトを新規設定します。
+# HOME_MODE is used by useradd(8) and newusers(8) to set the mode for new
+# home directories.
+# If HOME_MODE is not set, the value of UMASK is used to create the mode.
+HOME_MODE       0700
+デフォルトの 8 進数値 (0700) を別の 8 進数値に置き換えます。選択したモードは、ホームディ
+レクトリーのパーミッションの作成に使用されます。
+3. HOME_MODE が設定されている場合は、変更を保存してエディターを終了します。
+4. HOME_MODE が設定されていない場合は、UMASK を変更して、新しく作成されたホーム
+ディレクトリーにモードを設定します。
+# Default initial "umask" value used by login(1) on non-PAM enabled systems.
+# Default "umask" value for pam_umask(8) on PAM enabled systems.
+# UMASK is also used by useradd(8) and newusers(8) to set the mode for new
+# home directories if HOME_MODE is not set.
+# 022 is the default value, but 027, or even 077, could be considered
+# for increased privacy. There is no One True Answer here: each sysadmin
+第9章 ファイルシステムの権限の管理
+75
+
+----- page 80 -----
+# must make up their mind.
+UMASK           022
+デフォルトの 8 進数値 (022) を別の 8 進数値に置き換えます。詳細は、ユーザーファイル作成
+モードマスク を参照してください。
+5. 変更を保存し、エディターを終了します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+76
+
+----- page 81 -----
+第10章 SYSTEMD の管理
+システムの重要な側面を管理するには、systemd を使用します。systemd は、Red Hat Enterprise Linux
+のシステムおよびサービスマネージャーです。制御、レポート、システムの初期化のためのツールと
+サービスを提供します。
+systemd が管理する基本オブジェクトは、システムのリソースとサービスを表す systemd ユニット で
+す。systemd ユニットは、名前、タイプ、および特定のタスクを定義および管理する設定ファイルで構
+成されます。ユニットファイルを使用すると、システムの動作を設定できます。ユニットファイルは複
+数のディレクトリーで見つけることができます。システムの systemd.unit (5) man ページには、この
+ディレクトリーとその読み込み順序が一覧表示されます。systemd の主な機能は次のとおりです。
+ブート時のシステムサービスの並行起動
+デーモンのオンデマンドアクティベーション
+依存関係ベースのサービス制御ロジック
+systemd マネージャーは、以下のタイプを含む複数のユニットタイプをサポートします。
+サービス
+個々のシステムサービスを制御および管理します。
+ターゲット
+システム状態を定義するユニットのグループを表します。
+デバイス
+ハードウェアデバイスとその可用性を管理します。
+マウント
+ファイルシステムのマウントを処理します。
+Timer
+タスクを特定の間隔で実行するようにスケジュールします。
+10.1. SYSTEMCTL によるシステムサービス管理
+システム管理者は、systemctl ユーティリティーを使用してシステムサービスを管理できます。実行中
+のサービスの起動、停止、再起動、ブート時に起動するサービスの有効化と無効化、利用可能なサービ
+スのリスト表示、システムサービスのステータスの表示など、さまざまなタスクを実行できます。
+10.1.1. システムサービスのリスト表示
+現在ロードされているすべてのサービスユニットをリストし、使用可能なすべてのサービスユニットの
+ステータスを表示できます。
+手順
+systemctl コマンドを使用して、次のタスクのいずれかを実行します。
+現在ロードされているすべてのサービスユニットをリストします。
+$ systemctl list-units --type service
+UNIT                     LOAD   ACTIVE SUB     DESCRIPTION
+abrt-ccpp.service        loaded active exited  Install ABRT coredump hook
+abrt-oops.service        loaded active running ABRT kernel log watcher
+第10章 SYSTEMD の管理
+77
+
+----- page 82 -----
+abrtd.service            loaded active running ABRT Automated Bug Reporting Tool
+...
+systemd-vconsole-setup.service loaded active exited  Setup Virtual Console
+tog-pegasus.service            loaded active running OpenPegasus CIM Server
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, or a generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+46 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'
+デフォルトでは、systemctl list-units コマンドは、アクティブなユニットのみを表示します。
+このコマンドは、サービスユニットファイルごとに、次のパラメーターの概要を提供します。
+UNIT
+サービスユニットのフルネーム
+LOAD
+設定ファイルのロード状態
+ACTIVE または SUB
+現在の高レベルおよび低レベルのユニットファイルのアクティベーション状態
+DESCRIPTION
+ユニットの目的と機能の簡単な説明
+--all または -a コマンドラインオプションを指定して次のコマンドを使用し、ロードされたすべ
+てのユニットを状態に関係なく をリスト表示します。
+$ systemctl list-units --type service --all
+利用可能なすべてのサービスユニットのステータス (enabled または disabled) をリスト表示し
+ます。
+$ systemctl list-unit-files --type service
+UNIT FILE                               STATE
+abrt-ccpp.service                       enabled
+abrt-oops.service                       enabled
+abrtd.service                           enabled
+...
+wpa_supplicant.service                  disabled
+ypbind.service                          disabled
+208 unit files listed.
+このコマンドでは、サービスユニットごとに以下を表示します。
+UNIT FILE
+サービスユニットのフルネーム
+STATE
+サービスユニットがブート時に自動的に起動するかどうかの情報
+関連情報
+Red Hat Enterprise Linux 9 基本的なシステム設定
+78
+
+----- page 83 -----
+システムサービスステータスの表示
+10.1.2. システムサービスステータスの表示
+サービスユニットを検査して詳細情報を取得し、サービスの状態 (ブート時の起動が有効かどうか、現
+在実行中かどうか) を確認できます。特定のサービスユニットの前または後に起動するように指定され
+たサービスを表示することもできます。
+手順
+システムサービスに対応するサービスユニットに関する詳細情報を表示します。
+$ systemctl status <name>.service
+<name> は、確認するサービスユニットの名前 (gdm など) に置き換えます。
+このコマンドでは、以下の情報が表示されます。
+選択したサービスユニットの名前とその後に続く簡単な説明
+利用可能なサービスユニットの情報 で説明されている 1 つ以上のフィールド
+サービスユニットの実行: ユニットが root ユーザーによって実行される場合
+最新のログエントリー
+表10.1 利用可能なサービスユニットの情報
+フィールド
+説明
+Loaded
+サービスユニットがロードされているかどう
+かの説明、ユニットファイルへの絶対パス、
+およびブート時のユニット起動が有効かどう
+かの注記。
+Active
+サービスユニットが実行中かどうかの説明
+と、タイムスタンプ
+Main PID
+プロセス ID と、対応するシステムサービスの
+名前。
+Status
+対応するシステムサービスに関する追加情報
+Process
+関連プロセスに関する追加情報
+CGroup
+関連するコントロールグループ (cgroups) に
+関する追加情報。
+特定のサービスユニットが実行中であることを確認します。
+$ systemctl is-active <name>.service
+第10章 SYSTEMD の管理
+79
+
+----- page 84 -----
+特定のサービスユニットのブート時起動が有効かどうかを確認します。
+$ systemctl is-enabled <name>.service
+注記
+systemctl is-active および systemctl is-enabled コマンドは、指定したサービ
+スユニットが実行中または有効な場合に、終了ステータス 0 を返します。
+指定したサービスユニットの前に systemd がどのサービスの起動を指示するかを確認します。
+# systemctl list-dependencies --after <name>.service
+たとえば、gdm の前に起動するサービスのリストを表示するには、次のように入力します。
+# systemctl list-dependencies --after gdm.service
+gdm.service
+├─dbus.socket
+├─getty@tty1.service
+├─livesys.service
+├─plymouth-quit.service
+├─system.slice
+├─systemd-journald.socket
+├─systemd-user-sessions.service
+└─basic.target
+[output truncated]
+指定したサービスユニットの後に systemd がどのサービスの起動を指示するかを確認します。
+# systemctl list-dependencies --before <name>.service
+たとえば、gdm の後に起動するように systemd が指示するサービスのリストを表示するに
+は、次のように入力します。
+# systemctl list-dependencies --before gdm.service
+gdm.service
+├─dracut-shutdown.service
+├─graphical.target
+│ ├─systemd-readahead-done.service
+│ ├─systemd-readahead-done.timer
+│ └─systemd-update-utmp-runlevel.service
+└─shutdown.target
+  ├─systemd-reboot.service
+  └─final.target
+    └─systemd-reboot.service
+関連情報
+システムサービスのリスト表示
+10.1.3. systemd ユニットの起動と停止
+Red Hat Enterprise Linux 9 基本的なシステム設定
+80
+
+----- page 85 -----
+systemctl start コマンドを使用すると、現在のセッションでシステムサービスを起動できます。
+前提条件
+Root アクセス権がある。
+手順
+現在のセッションでシステムサービスを起動します。
+# *systemctl start <systemd_unit> *
+<systemd_unit> は、起動するサービスユニットの名前 (例: httpd.service) に置き換えます。
+注記
+systemd には、サービス間で正と負の依存関係が存在します。特定のサービス
+を起動するとき、別のサービスを 1 つまたは複数開始 (正の依存関係)、あるいは
+サービスを 1 つまたは複数停止 (負の依存関係) することが必要となる場合があり
+ます。
+新しいサービスの起動を試みると、ユーザーに明示的な通知なしに、systemd
+がすべての依存関係を自動的に解決します。つまり、サービスを実行していて、
+負の依存関係にある別のサービスを起動しようとすると、最初のサービスが自動
+的に停止します。
+たとえば、sendmail サービスを実行しているときに postfix サービスを起動し
+ようとすると、systemd はまず sendmail を自動的に停止します。これら 2 つ
+のサービスは、競合しており、同じポートで実行できないためです。
+関連情報
+システム上の systemctl(1) man ページ
+ブート時のシステムサービス起動の有効化
+システムサービスステータスの表示
+10.1.4. システムサービスの停止
+現在のセッションでシステムサービスを停止する場合は、systemctl stop コマンドを使用します。
+前提条件
+Root アクセス
+手順
+システムサービスを停止します。
+# systemctl stop <name>.service
+<name> は、停止するサービスユニットの名前 (bluetooth など) に置き換えます。
+第10章 SYSTEMD の管理
+81
+
+----- page 86 -----
+関連情報
+システム上の systemctl(1) man ページ
+ブート時のシステムサービス起動の無効化
+システムサービスステータスの表示
+10.1.5. システムサービスの再起動と再ロード
+restart コマンドを使用して次のアクションを実行すると、現在のセッションでシステムサービスを再
+起動できます。
+現在のセッションで選択したサービスユニットを停止し、すぐに再起動する。
+対応するサービスがすでに実行中の場合にのみ、サービスユニットを再起動する。
+システムサービスの実行を中断せずに、システムサービスの設定を再ロードする。
+前提条件
+Root アクセス権がある。
+手順
+システムサービスを再起動します。
+# systemctl restart <name>.service
+<name> は、再起動するサービスユニットの名前 (httpd など) に置き換えます。
+選択したサービスユニットが実行中でない場合は、このコマンドによってサービスユニットが
+起動されます。
+対応するサービスがすでに実行中の場合にのみ、サービスユニットを再起動します。
+# systemctl try-restart <name>.service
+サービスの実行を中断せずに設定を再ロードします。
+# systemctl reload <name>.service
+注記
+システムサービスがこの機能をサポートしない場合は、このコマンドは無視され
+ることに注意してください。このようなサービスを再起動するには、代わりに 
+reload-or-restart コマンドおよび reload-or-try-restart コマンドを使用します。
+関連情報
+システム上の systemctl man ページ
+システムサービスステータスの表示
+Red Hat Enterprise Linux 9 基本的なシステム設定
+82
+
+----- page 87 -----
+10.1.6. ブート時のシステムサービス起動の有効化
+ブート時のサービスの自動起動を有効にすることができます。この変更は次回のリブート時に適用され
+ます。
+前提条件
+Root アクセス権がある。
+手順
+ユニットがマスクされているかどうかを確認します。
+# systemctl status <systemd_unit>
+ユニットがマスクされている場合は、まずマスクを解除します。
+# systemctl unmask <systemd_unit>
+システムの起動時に起動するようにサービスを有効にします。
+# systemctl enable <systemd_unit>
+<systemd_unit> は、有効にするサービスユニットの名前 (例: httpd) に置き換えます。
+必要に応じて、コマンドに --now オプションを渡すと、ユニットがすぐに起動します。
+関連情報
+システム上の systemctl (1) man ページ
+システムサービスステータスの表示
+システムサービスの起動
+10.1.7. ブート時のシステムサービス起動の無効化
+システムの起動時にサービスユニットが自動的に起動しないようにすることができます。サービスを無
+効にすると、ブート時に起動されませんが、手動で起動できます。手動で開始できないようにサービス
+をマスクすることもできます。マスキングは、サービスが再度マスク解除されるまでサービスが永続的
+に使用できなくなるようにするサービスを無効にする方法です。
+前提条件
+Root アクセス権がある。
+手順
+サービスがブート時に起動するのを無効にします。
+# systemctl disable <name>.service
+無効
+名前
+換
+応
+第10章 SYSTEMD の管理
+83
+
+----- page 88 -----
+<name> は、無効にするサービスユニットの名前 (bluetooth など) に置き換えます。必要に応
+じて、--now コマンドを渡すと、サービスが現在実行中であれば停止させることができます。
+オプション: ユニットが管理者によって誤って起動されたり、他のユニットの依存関係として起
+動されたりするのを防ぐために、サービスをマスクします。
+# systemctl mask <name>.service
+関連情報
+システム上の systemctl (1) man ページ
+システムサービスステータスの表示
+システムサービスの停止
+10.2. ターゲットシステム状態でのブート
+システム管理者は、システムのブートプロセスを制御し、システムがブートする状態を定義できます。
+これは systemd ターゲットと呼ばれ、システムが特定の機能レベルに到達するために起動させる
+systemd ユニットの集合体のことです。systemd ターゲットの操作時には、デフォルトのターゲットの
+表示、実行時のターゲットの選択、デフォルトのブートターゲットの変更、緊急ターゲットまたはレス
+キューターゲットでのブートを行うことができます。
+10.2.1. ターゲットユニットファイル
+systemd ターゲットは、システムの起動時に同期ポイントとして機能する関連ユニットのグループで
+す。.target ファイル拡張子で終わるターゲットユニットファイルは、systemd ターゲットを表しま
+す。ターゲットユニットの目的は、依存関係のチェーンでさまざまな systemd ユニットをグループ化
+することです。
+以下の例を考慮してください。
+同様に、multi-user.target ユニットは、NetworkManager (NetworkManager.service)、D-Bus
+(dbus.service) といった、その他の必須システムサービスを開始し、basic.target という別の
+ターゲットユニットをアクティブにします。
+次の systemd ターゲットをデフォルトまたは現在のターゲットとして設定できます。
+表10.2 一般的な systemd ターゲット
+rescue
+ベースシステムにプルしてレスキューシェルを生成
+するユニットターゲット
+multi-user
+マルチユーザーシステムを設定するためのユニット
+ターゲット
+graphical
+グラフィカルログイン画面を設定するためのユニッ
+トターゲット
+emergency
+メインコンソールで緊急シェルを起動するユニット
+ターゲット
+Red Hat Enterprise Linux 9 基本的なシステム設定
+84
+
+----- page 89 -----
+関連情報
+システム上の systemd.special(7) および systemd.target(5) man ページ
+10.2.2. ブート先のデフォルトターゲットの変更
+default.target シンボリックリンクは、システムのブート先の systemd ターゲットを参照します。シス
+テムが起動すると、systemd はこのリンクを解決し、定義されたターゲットで起動します。現在選択さ
+れているデフォルトのターゲットユニットは、/etc/systemd/system/default.target ファイルで確認で
+きます。各ターゲットは特定のレベルの機能を表し、他のユニットをグループ化するために使用されま
+す。さらに、ターゲットユニットはブート時に同期ポイントとして機能します。システムがブートする
+デフォルトターゲットを変更できます。デフォルトのターゲットユニットを設定すると、次回の再起動
+まで現在のターゲットは変更されません。
+前提条件
+Root アクセス権がある。
+手順
+1. systemd がシステムを起動するために使用する現在のデフォルトのターゲットユニットを確認
+します。
+# systemctl get-default
+graphical.target
+2. 現在ロードされているターゲットをリストします。
+# systemctl list-units --type target
+3. 別のターゲットユニットをデフォルトで使用するようにシステムを設定します。
+# systemctl set-default <name>.target
+<name> は、デフォルトで使用するターゲットユニットの名前に置き換えます。
+Example:
+# systemctl set-default multi-user.target
+Removed /etc/systemd/system/default.target
+Created symlink /etc/systemd/system/default.target -> /usr/lib/systemd/system/multi-
+user.target
+4. デフォルトのターゲットユニットを確認します。
+# systemctl get-default
+multi-user.target
+5. オプション: 新しいデフォルトターゲットに切り替えます。
+# systemctl isolate default.target
+または、システムを再起動します。
+第10章 SYSTEMD の管理
+85
+
+----- page 90 -----
+関連情報
+システム上の systemctl(1)、systemd.special(7)、bootup(7) man ページ
+10.2.3. 現在のターゲットの変更
+実行中のシステムでは、リブートせずに現在のブートでターゲットユニットを変更できます。別のター
+ゲットに切り替えると、systemd は、このターゲットが必要とするすべてのサービスとその依存関係
+を起動し、新しいターゲットで有効になっていないすべてのサービスを停止します。手動で別のター
+ゲットに切り替えるのは一時的な操作にすぎません。ホストをリブートすると、systemd はデフォルト
+のターゲットで再度起動します。
+手順
+1. オプション: 選択できるターゲットのリストを表示します。
+# systemctl list-units --type target
+注記
+ユニットファイルに AllowIsolate=yes オプションが設定されているターゲット
+のみを分離できます。
+2. 現在のブートで別のターゲットユニットに変更します。
+# systemctl isolate <name>.target
+<name> は、現在のブートで使用するターゲットユニットの名前に置き換えます。
+Example:
+# systemctl isolate multi-user.target
+このコマンドは、multi-user という名前のターゲットユニットとすべての従属ユニットを起動
+し、他のすべてのユニットをただちに停止します。
+関連情報
+システム上の systemctl(1) man ページ
+10.2.4. 実行中のシステムでレスキューモードへの切り替え
+トラブルシューティングに使用するシングルユーザー環境を取得するには、実行中のシステムをレス
+キューモードに切り替えることができます。レスキューモードでは、システムはローカルファイルシス
+テムをマウントし、必須サービスを開始しますが、ネットワークインターフェイスはアクティベートし
+ません。
+前提条件
+システムへの管理者アクセス権がある。
+手順
+Red Hat Enterprise Linux 9 基本的なシステム設定
+86
+
+----- page 91 -----
+レスキューモードに入るには、現行セッションで現在のターゲットを変更します。
+# systemctl rescue
+Broadcast message from root@localhost on pts/0 (Fri 2023-03-24 18:23:15 CEST):
+The system is going down to rescue mode NOW!
+注記
+systemd がメッセージを送信しないようにするには、--no-wall コマンドライン
+オプションを指定して次のコマンドを入力します。
+# systemctl --no-wall rescue
+トラブルシューティング
+レスキューモードを開始できない場合は、緊急モードに切り替えます。緊急モードは最小限の環境を提
+供します。システムは root ファイルシステムを読み取り専用としてマウントし、いくつかの必須サー
+ビスのみを起動します。他のローカルファイルシステムをマウントしたり、ネットワークインターフェ
+イスをアクティブにしたりしません。
+実行中のシステムで緊急モードに入るには、次のコマンドを実行します。
+# systemctl emergency
+10.2.5. ブートプロセスのトラブルシューティング
+ブート時にデフォルト以外のターゲットを選択して、ブートプロセスのトラブルシューティングを行う
+ことができます。ブート時のターゲットの変更は、1 回のブートにしか影響しません。トラブルシュー
+ティングのための最小限の環境を提供する 緊急モード で起動できます。
+手順
+1. システムを再起動し、通常のブートを開始する Enter キー以外の任意のキーを押してブート
+ローダーメニューのカウントダウンを中断します。
+2. 開始するカーネルエントリーにカーソルを移動します。
+3. E キーを押して、現在のエントリーを編集します。
+4. linux で始まる行の最後に移動し、Ctrl+E を押して行の末尾にジャンプします。
+linux ($root)/vmlinuz-5.14.0-70.22.1.e19_0.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet
+5. 別のブートターゲットを選択するには、linux で始まる行の最後に systemd.unit= パラメー
+ターを追加します。
+linux ($root)/vmlinuz-5.14.0-70.22.1.e19_0.x86_64 root=/dev/mapper/rhel-root ro crash\
+kernel=auto resume=/dev/mapper/rhel-swap rd.lvm.lv/swap rhgb quiet 
+systemd.unit=<name>.target
+第10章 SYSTEMD の管理
+87
+
+----- page 92 -----
+<name> は、使用するターゲットユニットの名前に置き換えます。たとえ
+ば、systemd.unit=rescue.target または systemd.unit=emergency.target です。
+6. Ctrl+X を押して、これらの設定でシステムを起動します。
+10.3. システムのシャットダウン、サスペンド、およびハイバネート
+システム管理者は、さまざまな電源管理オプションを使用して電力消費を管理したり、適切なシャット
+ダウンを実行してすべてのデータを確実に保存したり、システムを再起動して変更や更新を適用したり
+できます。
+10.3.1. システムのシャットダウン
+システムをシャットダウンする場合は、systemctl ユーティリティーを使用するか、shutdown コマン
+ドを使用してこのユーティリティーを呼び出します。
+shutdown ユーティリティーを使用すると、次の利点があります。
+RHEL 8 では、time 引数を使用してシャットダウンをスケジュールできます。また、この引数
+を使用すると、システムのシャットダウンがスケジュールされていることがユーザーに警告さ
+れます。
+10.3.2. システムのシャットダウンのスケジュール設定
+システム管理者は、ユーザーが作業内容を保存してシステムからログオフする時間を与えるために、遅
+延シャットダウンをスケジュールできます。shutdown コマンドを使用して、次の操作を実行します。
+特定の時刻にシステムをシャットダウンし、マシンの電源をオフにします。
+# shutdown --poweroff hh:mm
+hh:mm は 24 時間表記の時刻です。新しいログインを防ぐために、システムがシャットダウン
+する 5 分前に /run/nologin ファイルが作成されます。
+time 引数を使用すると、オプションの ウォールメッセージ を指定して、システムにログイン
+しているユーザーにシャットダウンの予定を通知できます。たとえば、shutdown --poweroff 
+13:59 "Attention.The system will shut down at 13:59" などのメッセージです。
+マシンの電源を切らずに、時間をおいてからシステムをシャットダウンして停止します。
+# shutdown --halt +m
++m は遅らせる時間 (分) です。now キーワードを +0 のエイリアスとして使用できます。
+保留中のシャットダウンをキャンセルする
+# shutdown -c
+関連情報
+shutdown(8) の man ページ
+systemctl コマンドを使用したシステムのシャットダウン
+Red Hat Enterprise Linux 9 基本的なシステム設定
+88
+
+----- page 93 -----
+10.3.3. systemctl コマンドを使用したシステムのシャットダウン
+システム管理者は、systemctl コマンドを使用して、システムをシャットダウンしてマシンの電源をオ
+フにしたり、マシンの電源をオフにせずにシステムをシャットダウンして停止したりできます。
+前提条件
+Root アクセス
+手順
+systemctl コマンドを使用して、次のタスクのいずれかを実行します。
+システムをシャットダウンし、マシンの電源をオフにします。
+# systemctl poweroff
+マシンの電源を切らずにシステムをシャットダウンして停止します。
+# systemctl halt
+注記
+デフォルトでは、これらのコマンドのいずれかを実行すると、systemd が現在システム
+にログインしているすべてのユーザーに情報メッセージを送信します。systemd がメッ
+セージを送信しないようにするには、コマンドラインオプション --no-wall を付けてコマ
+ンドを実行します。
+10.3.4. システムの再起動
+システムを再起動すると、systemd は実行中のすべてのプログラムとサービスを停止します。システ
+ムはシャットダウンすると、すぐに再起動します。
+前提条件
+Root アクセス権がある。
+手順
+システムを再起動します。
+# systemctl reboot
+注記
+デフォルトでは、このコマンドを使用すると、systemd が現在システムにログインして
+いるすべてのユーザーに情報メッセージを送信します。systemd がこのメッセージを送
+信しないようにするには、--no-wall オプションを指定してこのコマンドを実行します。
+10.3.5. システムのサスペンドおよびハイバネートによる電力消費の最適化
+システム管理者は、電力消費を管理し、システムのエネルギーを節約し、システムの現在の状態を保存
+できます。これを行うには、次のモードのいずれかを適用します。
+第10章 SYSTEMD の管理
+89
+
+----- page 94 -----
+サスペンド
+Hibernate
+ハイブリッドスリープ
+サスペンドしてからハイバネート
+前提条件
+Root アクセス権がある。
+手順
+適切な省電力方法を選択します。
+Suspend: サスペンドを実行すると、システムの状態が RAM に保存され、RAM モジュールを
+除いて、マシン内のほとんどのデバイスの電源がオフになります。マシンの電源を戻すと、シ
+ステムは再起動せずに RAM からその状態を復元します。システムの状態がハードディスクでは
+なくメモリーに保存されるため、システムは、ハイバネートよりも、サスペンドモードからの
+ほうがはるかに早く復元できます。ただし、サスペンドされたシステム状態は停電に対して脆
+弱です。システムをサスペンドするには、次のコマンドを実行します。
+# systemctl suspend
+Hibernate: ハイバネートを実行すると、システムの状態がハードディスクドライブに保存さ
+れ、マシンの電源がオフになります。マシンの電源を戻すと、システムは再起動せずに、保存
+されたデータからその状態を復元します。システムの状態がメモリーではなくハードディスク
+に保存されるため、マシンでメモリーモジュールへの電源供給を維持する必要はありません。
+ただし、システムは、サスペンドモードより、ハイバネーションから復元する方がはるかに遅
+くなります。システムをハイバネートするには、次のコマンドを実行します。
+# systemctl hibernate
+Hybrid sleep: これは、ハイバネートとサスペンドの両方の要素を組み合わせたものです。シス
+テムはまず現在の状態をハードディスクドライブに保存し、サスペンドと同様の低電力状態に
+入ります。これにより、システムはより迅速に再開できるようになります。ハイブリッドス
+リープの利点は、スリープ状態中にシステムの電源が失われた場合でも、ハイバネーションと
+同様に、ハードディスクに保存されたイメージから以前の状態を回復できることです。システ
+ムをハイバネートおよびサスペンドするには、次のコマンドを実行します。
+# systemctl hybrid-sleep
+Suspend-then-hibernate: このモードでは、まずシステムがサスペンドされます。これによ
+り、現在のシステムの状態が RAM に保存され、システムが低電力モードになります。一定期間
+(HibernateDelaySec パラメーターで定義可能) サスペンド状態が続くと、システムはハイバ
+ネートします。ハイバネーションは、システムの状態をハードディスクドライブに保存し、シ
+ステムを完全にシャットダウンします。サスペンドしてからハイバネートするモードには、
+バッテリー電力を節約しながら、作業をすぐに再開できるという利点があります。さらに、こ
+のモードでは、停電に備えてデータが確実に保存されます。システムをサスペンドしてからハ
+イバネートします。
+# systemctl suspend-then-hibernate
+Red Hat Enterprise Linux 9 基本的なシステム設定
+90
+
+----- page 95 -----
+10.3.6. 電源ボタンの動作の変更
+コンピューターの電源ボタンを押すと、デフォルトではシステムが一時停止またはシャットダウンしま
+す。この動作は好みに応じてカスタマイズできます。
+10.3.6.1. GNOME が起動していないときに電源ボタンを押したときの動作の変更
+非グラフィカルな systemd ターゲットの電源ボタンを押すと、デフォルトではシステムがシャットダ
+ウンします。この動作は好みに応じてカスタマイズできます。
+前提条件
+お使いのシステムの管理者権限がある。
+手順
+1. /etc/systemd/logind.conf 設定ファイルを編集し、HandlePowerKey=poweroff 変数を次のい
+ずれかのオプションに設定します。
+poweroff
+コンピューターをシャットダウンします。
+reboot
+システムを再起動します。
+halt
+システムの停止を開始します。
+kexec
+kexec の再起動を開始します。
+suspend
+システムをサスペンドします。
+hibernate
+システムのハイバネートを開始します。
+ignore
+何もしません。
+たとえば、電源ボタンを押したときにシステムを再起動するには、次の設定を使用します。
+HandlePowerKey=reboot
+2. systemd-logind サービスを再起動し、変更を適用します。
+# systemctl reload systemd-logind
+10.3.6.2. GNOME が起動しているときに電源ボタンを押したときの動作の変更
+グラフィカルログイン画面またはグラフィカルユーザーセッションで電源ボタンを押すと、デフォルト
+ではマシンがサスペンドします。これはユーザーが物理的に電源ボタンを押した場合と、リモートコン
+ソールから仮想の電源ボタンを押した場合の両方で起きます。電源ボタンの動作は、別のものを選択す
+ることもできます。
+第10章 SYSTEMD の管理
+91
+
+----- page 96 -----
+手順
+1. 次の内容で、/etc/dconf/db/local.d/01-power ファイルにシステム全体の設定用のローカルデー
+タベースを作成します。
+[org/gnome/settings-daemon/plugins/power]
+power-button-action=<value>
+<value> を次のいずれかの電源ボタンアクションに置き換えます。
+nothing
+何も実行しません。
+suspend
+システムをサスペンドします。
+hibernate
+システムをハイバネートします。
+interactive
+何を実行するかをユーザーに質問するポップアップクエリーを表示します。
+interactive モードでは、電源ボタンを押すと 60 秒後にシステムの電源が自動的にオフにな
+ります。ただし、ポップアップクエリーとは異なる動作を選択することもできます。
+2. オプション: ユーザーの設定をオーバーライドし、ユーザーが変更できないようにしま
+す。/etc/dconf/db/local.d/locks/01-power ファイルに次の設定を入力します。
+/org/gnome/settings-daemon/plugins/power/power-button-action
+3. システムデータベースを更新します。
+# dconf update
+4. システム全体の設定を有効にするために、ログアウトして再度ログインします。
+10.4. SYSTEMD のユニットファイルの場所
+ユニット設定ファイルは、次のいずれかのディレクトリーにあります。
+表10.3 systemd のユニットファイルの場所
+ディレクトリー
+説明
+/usr/lib/systemd/system/
+インストール済みの RPM パッケージで配布された 
+systemd のユニットファイル。
+/run/systemd/system/
+ランタイム時に作成された systemd ユニットファ
+イル。このディレクトリーは、インストール済みの
+サービスのユニットファイルのディレクトリーより
+も優先されます。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+92
+
+----- page 97 -----
+/etc/systemd/system/
+systemctl enable コマンドを使用して作成された 
+systemd ユニットファイルと、サービスを拡張する
+ために追加されたユニットファイル。このディレク
+トリーは、runtime のユニットファイルのディレクト
+リーよりも優先されます。
+ディレクトリー
+説明
+systemd のデフォルト設定はコンパイル中に定義され、/etc/systemd/system.conf ファイルで確認で
+きます。このファイルを編集すると、systemd ユニットの値をシステム全体でオーバーライドしてデ
+フォルト設定を変更できます。
+たとえば、タイムアウト制限のデフォルト値 (90 秒) を上書きする場合は、DefaultTimeoutStartSec
+パラメーターを使用して、上書きする値を秒単位で入力します。
+DefaultTimeoutStartSec=required value
+第10章 SYSTEMD の管理
+93
+
+----- page 98 -----
+第11章 時刻同期の設定
+IT 環境では、正確な時間管理が重要です。すべてのネットワークデバイスで時刻が一貫していれば、ロ
+グファイルのトレーサビリティーが向上します。また、特定のプロトコルは同期されたクロックを使用
+します。たとえば、Kerberos はタイムスタンプを使用してリプレイ攻撃を防ぎます。ユーザー領域の
+デーモンは、カーネルで実行しているシステムクロックを更新します。Red Hat Enterprise Linux 8 以
+降、NTP プロトコルは chronyd デーモンにより実装されます。このデーモンは、chrony パッケージ
+のリポジトリーから利用できます。
+11.1. CHRONY スイートの概要
+Network Time Protocol (NTP) の実装は chrony です。chrony を使用すると、以下のことができます。
+システムクロックを、NTP サーバーと同期する
+システムクロックを、GPS レシーバーなどの基準クロックと同期する
+システムクロックを、手動で入力した時間と同期する
+ネットワーク内の他のコンピューターにタイムサービスを提供する NTPv4(RFC 5905) サー
+バーまたはピアとして使用
+chrony はさまざまな環境で優れたパフォーマンスを発揮します。
+断続的なネットワーク接続
+非常に混雑したネットワーク
+温度の変化 (通常のコンピューターの時計は温度の影響を受けます)
+継続的に実行されないシステム、または仮想マシン上で実行されるシステム
+インターネット上で同期している 2 つのマシン間の一般的精度は数ミリ秒以内、LAN 上のマシン間で
+は数十マイクロ秒以内です。ハードウェアのタイムスタンプまたはハードウェア基準クロックは、同期
+している 2 つのマシン間の精度をサブマイクロ秒レベルにまで高めることができます。
+chrony は、ユーザー空間で実行する chronyd と、chronyd のパフォーマンスを監視し、実行時にさま
+ざまなオペレーティングパラメーターを変更するのに使用できるコマンドラインプログラムである
+chronyc で構成されます。
+chronyd デーモンは、コマンドラインユーティリティー chronyc によって監視および制御できます。
+このユーティリティーは、chronyd の現在の状態に対してクエリーを実行し、その設定を変更する多数
+のコマンド入力を可能にするコマンドプロンプトを提供します。デフォルトでは、chronyd は chronyc
+のローカルインスタンスのコマンドのみを受け付けますが、リモートホストから監視コマンドを受け付
+けるように設定することも可能です。リモートアクセスは制限する必要があります。
+11.2. CHRONYC を使用した CHRONYD の制御
+chronyc コマンドラインユーティリティーを使用して chronyd を制御できます。
+手順
+1. 対話モードでコマンドラインユーティリティー chronyc を使用して、chronyd のローカルイン
+スタンスを変更するには、root で以下のコマンドを実行します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+94
+
+----- page 99 -----
+# chronyc
+制限されているコマンドを使用する場合は、root で chronyc を実行する必要があります。
+以下のように、chronyc コマンドプロンプトが表示されます。
+chronyc>
+2. コマンドのリストを表示するには、help と入力します。
+3. 以下のように、コマンドと合わせて呼び出した場合には、非対話的なコマンドモードでユー
+ティリティーを呼び出すこともできます。
+chronyc command
+注記
+chronyc を使用して変更した内容は永続的ではなく、chronyd を再起動すると元に戻り
+ます。永続的に変更する場合は、/etc/chrony.conf を変更してください。
+11.3. CHRONY の使用
+次のセクションでは、chronyd を起動および停止する方法と、chrony が同期されているかどうかを確
+認する方法について説明します。また、システムクロックを手動で調整する方法も説明されています。
+11.3.1. chrony の管理
+chronyd を起動、停止し、そのステータスを確認できます。
+1. Red Hat Enterprise Linux では、chrony スイートがデフォルトでインストールされます。イン
+ストールされていることを確認するには、root で以下のコマンドを実行します。
+# dnf install chrony
+chrony デーモンのデフォルトの場所は、/usr/sbin/chronyd です。このコマンドラインユー
+ティリティーは /usr/bin/chronyc にインストールされます。
+2. chronyd のステータスを確認するには、以下のコマンドを実行します。
+$  systemctl status chronyd
+chronyd.service - NTP client/server
+   Loaded: loaded (/usr/lib/systemd/system/chronyd.service; enabled)
+   Active: active (running) since Wed 2013-06-12 22:23:16 CEST; 11h ago
+3. chronyd を開始するには、root で以下のコマンドを実行します。
+# systemctl start chronyd
+システムの起動時に chronyd を自動的に起動するように設定するには、root で以下のコマンド
+を実行します。
+# systemctl enable chronyd
+第11章 時刻同期の設定
+95
+
+----- page 100 -----
+4. chronyd を停止するには、root で以下のコマンドを実行します。
+# systemctl stop chronyd
+システムの起動時に chronyd を自動的に起動しないように設定するには、root で以下のコマン
+ドを実行します。
+# systemctl disable chronyd
+11.3.2. chrony の同期確認
+chrony が同期されているかどうかは、tracking、sources、sourcestats コマンドを使用して確認でき
+ます。
+手順
+1. chrony のトラッキングを確認するには、次のように入力します。
+$  chronyc tracking
+Reference ID    : CB00710F (ntp-server.example.net)
+Stratum         : 3
+Ref time (UTC)  : Fri Jan 27 09:49:17 2017
+System time     :  0.000006523 seconds slow of NTP time
+Last offset     : -0.000006747 seconds
+RMS offset      : 0.000035822 seconds
+Frequency       : 3.225 ppm slow
+Residual freq   : 0.000 ppm
+Skew            : 0.129 ppm
+Root delay      : 0.013639022 seconds
+Root dispersion : 0.001100737 seconds
+Update interval : 64.2 seconds
+Leap status     : Normal
+2. chronyc の sources コマンドは、chronyd がアクセスしている現在の時間ソースに関する情報
+を表示します。
+$ chronyc sources
+ 210 Number of sources = 3
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+=========================================================================
+====
+#* GPS0                          0   4   377    11   -479ns[ -621ns] /-  134ns
+^? a.b.c                         2   6   377    23   -923us[ -924us] +/-   43ms
+^ d.e.f                         1   6   377    21  -2629us[-2619us] +/-   86ms
+オプションの -v 引数を指定すると、より詳細な情報を出力できます。この例では、余分なキャ
+プション行は、コラムの意味を説明するものとして表示されます。
+3. sourcestats コマンドは、chronyd が現在調べている各ソースに関するドリフト量とオフセッ
+ト推定プロセスの情報を表示します。chrony ソースの統計情報を確認するには、以下のコマン
+ドを実行します。
+$  chronyc sourcestats
+Red Hat Enterprise Linux 9 基本的なシステム設定
+96
+
+----- page 101 -----
+210 Number of sources = 1
+Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
+=========================================================================
+====
+abc.def.ghi                11   5   46m     -0.001      0.045      1us    25us
+任意の引数 -v (verbose (詳細) の意) を指定できます。この例では、余分なキャプション行は、
+コラムの意味を説明するものとして表示されます。
+関連情報
+システム上の chronyc(1) man ページ
+11.3.3. システムクロックの手動調整
+システムクロックは手動で調整できます。
+手順
+システムクロックを徐々に調整していく (slew) のをやめ、一度に修正 (step) するには、次のよ
+うに入力します。
+# chronyc makestep
+重要
+rtcfile ディレクティブを使用している場合は、リアルタイムクロックを手動で調整しな
+いでください。ランダムな調整を行うと、リアルタイムクロックがずれる変化量を測定
+する必要がある chrony に影響を与えます。
+11.3.4. chrony ディスパッチャースクリプトの無効化
+chrony ディスパッチャースクリプトは、NTP サーバーのオンラインとオフラインの状態を管理しま
+す。システム管理者は、ディスパッチャースクリプトを無効にして、chronyd がサーバーを常にポーリ
+ングし続けるようにすることができます。
+NetworkManager は、インターフェイスの再設定、停止、または起動操作中に chrony ディスパッ
+チャースクリプトを実行します。ただし、NetworkManager の外部で特定のインターフェイスまたは
+ルートを設定すると、次の状況が発生する可能性があります。
+1. NTP サーバーへのルートが存在しない場合にディスパッチャースクリプトが実行され、NTP
+サーバーがオフライン状態に切り替わる可能性があります。
+2. 後でルートを確立すると、デフォルトではスクリプトは再実行されず、NTP サーバーはオフラ
+イン状態のままになります。
+chronyd が、個別に管理されたインターフェイスを持つ NTP サーバーと確実に同期できるようにする
+には、ディスパッチャースクリプトを無効にします。
+手順
+chrony ディスパッチャースクリプトを無効にするには、/dev/null へのシンボリックリンクを
+作成します。
+第11章 時刻同期の設定
+97
+
+----- page 102 -----
+# ln -f -s /dev/null /etc/NetworkManager/dispatcher.d/20-chrony-onoffline
+注記
+この変更後、NTP サーバーは常にオンライン状態になります。
+11.3.5. 分離されたネットワークでの chrony の設定
+インターネットに接続されていないネットワークの場合、1 台のコンピューターがプライマリータイム
+サーバーとして選択されます。他のコンピューターは、サーバーの直接のクライアント、またはクライ
+アントのクライアントです。サーバーでは、ドリフトファイルは、システムクロックのドリフトの平均
+率を使用して手動で設定します。サーバーを再起動すると、周囲のシステムから時間を取得し、システ
+ムクロックを設定するために平均値を計算します。その後、drift ファイルに基づいて調整の適用を再開
+します。drift ファイルは、settime コマンドが使用されたときに自動的に更新されます。
+分離されたネットワーク内のシステムに chrony を設定するには、次の手順に従います。
+手順
+1. サーバーとして選択したシステムで、/etc/chrony.conf を次のように編集します。
+driftfile /var/lib/chrony/drift
+commandkey 1
+keyfile /etc/chrony.keys
+initstepslew 10 client1 client3 client6
+local stratum 8
+manual
+allow <subnet>
+<subnet> は、クライアントの接続元として許可するネットワークです。サブネットを指定す
+るには、Classless Inter-Domain Routing (CIDR) 表記を使用します。
+2. サーバーの直接のクライアントとして選択したシステムで、/etc/chrony.conf を次のように編
+集します。
+server <server_fqdn>
+driftfile /var/lib/chrony/drift
+logdir /var/log/chrony
+log measurements statistics tracking
+keyfile /etc/chrony.keys
+commandkey 24
+local stratum 10
+initstepslew 20 ntp1.example.net
+allow <server_ip_address>
+<server_fqdn> はサーバーのホスト名、<server_ip_address> はサーバーのアドレスです。こ
+の設定のクライアントは、再起動するとサーバーと再同期します。
+サーバーの直接のクライアントにはならないクライアントシステムの /etc/chrony.conf ファイルで
+は、local ディレクティブおよび allow ディレクティブが省略される以外は、同じになるべきです。
+孤立したネットワークでは、ローカルの参照モードを有効にする local ディレクティブも使用できま
+す。これにより、NTP サーバーとして動作している chronyd は、サーバーが一度も同期されていな
+かったり、クロックの最終更新から長い時間が経過している場合でも、リアルタイムに同期してるよう
+Red Hat Enterprise Linux 9 基本的なシステム設定
+98
+
+----- page 103 -----
+に見えます。
+複数のサーバーをポーリングしているクライアントを混同することなく、ネットワーク上の複数のサー
+バーに同じローカル設定を使用し、互いを同期させるには、Orphan モードを有効にする local ディレ
+クティブの orphan オプションを使用します。各サーバーは、他のすべてのサーバーを local でポーリ
+ングするように設定する必要があります。これにより、最小の参照 ID を持つサーバーでのみローカル
+参照が有効になり、他のサーバーはそれに同期します。サーバーが失敗すると別のサーバーが引き継ぎ
+ます。
+11.3.6. リモート監視アクセスの設定
+chronyc ユーティリティーは、次の方法を使用して chronyd にアクセスできます。
+IPv4 または IPv6
+root および chrony ユーザーがローカルでアクセスできるドメインソケット
+デフォルトでは、chronyc は、Unix ドメインソケットに接続します。デフォルトのパスは 
+/var/run/chrony/chronyd.sock です。この接続が失敗した場合、chronyc は 127.0.0.1 に接続を試み、
+さらに ::1 に接続を試みます。
+chronyd の動作に影響しない次の監視コマンドのみが、ネットワークに許可されています。
+activity
+manual list
+rtcdata
+smoothing
+sources
+sourcestats
+tracking
+waitsync
+これらのコマンドは chronyd が受信します。コマンドの受信元とするホストのセットを、次の方法を
+使用して設定できます。
+chronyd の設定ファイルで cmdallow ディレクティブを使用できます。
+chronyc で cmdallow コマンドを実行します。
+デフォルトでは、このコマンドが許可されるのは、ローカルホスト (127.0.0.1 または ::1) のものだけにな
+ります。
+その他のコマンドはすべて、Unix ドメインソケットのみを介して許可されます。ネットワーク上で送信
+されると、たとえローカルホストであっても、chronyd は Not authorised エラーを返します。
+以下の手順では、chronyc を使用して chronyd にリモートでアクセスする方法を説明します。
+手順
+第11章 時刻同期の設定
+99
+
+----- page 104 -----
+1. /etc/chrony.conf ファイルに以下を追加して、chrony がローカルインターフェイスでリッスン
+するように設定します。
+bindcmdaddress 0.0.0.0
+および
+bindcmdaddress ::
+2. リモート IP アドレス、ネットワーク、サブネットからのコマンドを許可します。
+/etc/chrony.conf ファイルに以下の内容を追加します。
+cmdallow 192.168.1.0/24
+cmdallow 2001:db8::/64
+3. ファイアウォールでポート 323 を開き、リモートシステムからの接続を許可します。
+# firewall-cmd --permanent --add-port=323/udp
+4. ファイアウォール設定を再読み込みします。
+# firewall-cmd --reload
+関連情報
+システム上の chrony.conf(5) man ページ
+11.3.7. NTP クライアントの監視
+chronyd Network Time Protocol (NTP) サーバーにアクセスしたクライアントのリストを表示します。
+この情報は、どのクライアントがアクティブに同期しているかを確認し、その接続履歴を確認するのに
+役立ちます。
+前提条件
+chronyd サービスが実行中である。
+chronyd が NTP クライアントを許可するように設定されています。たとえ
+ば、/etc/chrony.conf に allow ディレクティブを追加します。
+手順
+1. chronyc clients コマンドを使用してクライアントのリストを表示します。
+# chronyc clients
+2. コマンドの出力を確認します。
+Hostname                          NTP  Drop  Int  IntL  Last  Cmd  Drop  Int  Last
+=========================================================================
+Red Hat Enterprise Linux 9 基本的なシステム設定
+100
+
+----- page 105 -----
+=========
+client1.example.net       10    0    6   -   10s  0    0    6   12s
+client2.example.net        8    0    6   -   25s  0    0    6   28s
+desktop-192-0-2-100.example.net  3         6   -    9s  0    0    6   11s
+出力のフィールドには以下が含まれています。
+Hostname: クライアントのホスト名または IP アドレス。
+NTP: クライアントから受信した NTP パケットの数。
+Drop: 主にレート制限が原因で chronyd によってドロップされたパケットの数。
+Int: クライアントのポーリング間隔 (秒単位)(2 を底とする対数値、例: 6 = $2^6$ = 64 秒)。
+IntL: レート制限がアクティブな場合のクライアントの平均ポーリング間隔 (秒単位)。クラ
+イアントに対してレート制限が現在アクティブでない場合、このフィールドには '-' が表示
+されます。
+Last: このクライアントから最後の NTP パケットを受信してからの経過時間。この値は、
+同期されているクライアントや、最近同期されたクライアントを確認するために使用しま
+す。
+Cmd: クライアントから受信した chronyc (監視) コマンドパケットの数。
+注記
+クライアントの数が多く、コマンドの応答が遅い場合は、DNS ルックアッ
+プを実行していることが原因である可能性があります。ホスト名の解決を無
+効にして、代わりに IP アドレスを表示するには、-n オプションを使用して
+ください。
++
+# chronyc -n clients
+重要
+デフォルトでは、chronyd は最大 4,096 台のクライアントを監視します。
+これより多くのクライアントがある場合は、/etc/chrony.conf ファイルの 
+clientloglimit を使用すると、メモリー制限を引き上げることができます。
+例: clientloglimit 10000000
+11.3.8. RHEL システムロールを使用した時刻同期の管理
+timesync ロールを使用して、複数のターゲットマシンで時刻同期を管理できます。timesync ロール
+は、NTP または PTP 実装をインストールして、NTP または PTP クライアントとして動作してシステ
+ムクロックと同期するように設定します。
+第11章 時刻同期の設定
+101
+
+----- page 106 -----
+警告
+timesync ロールは、マネージドホストで指定または検出されたプロバイダーサー
+ビスの設定を置き換えます。以前の設定は、ロール変数で指定されていなくても失
+われます。timesync_ntp_provider 変数が定義されていない場合は、プロバイダー
+の唯一の設定が適用されます。
+以下の例は、サーバーにプールが 1 つしかない場合に、timesync ロールを適用する方法を示していま
+す。
+例11.1 サーバーの 1 つのプールに、timesync ロールを適用する Playbook の例
+---
+- hosts: timesync-test
+  vars:
+    timesync_ntp_servers:
+      - hostname: 2.rhel.pool.ntp.org
+        pool: yes
+        iburst: yes
+  roles:
+    - rhel-system-roles.timesync
+timesync ロール変数の詳細は、rhel-system-roles パッケージをインストール
+し、/usr/share/doc/rhel-system-roles/timesync ディレクトリーの README.md または 
+README.html ファイルを参照してください。
+関連情報
+RHEL システムロールを使用するためのコントロールノードと管理対象ノードの準備
+11.3.9. 関連情報
+システム上の chronyc(1) および chronyd(8) man ページ
+よくある質問 (FAQ)
+11.4. ハードウェアのタイムスタンプを使用した CHRONY
+一部のネットワークインターフェイスコントローラー (NIC) のハードウェアタイムスタンプ (HW) は、
+着信パケットと発信パケットの正確なタイムスタンプを提供します。NTP タイムスタンプは通常、カー
+ネルにより作成され、システムクロックを使用して chronyd が作成されます。ただし、ハードウェア
+のタイムスタンプが有効な場合、NIC は独自のクロックを使用して、パケットがリンク層または物理層
+に出入りするときにタイムスタンプを生成します。ハードウェアスタンプで NTP を使用すると、同期
+の精度を大幅に向上できます。最高精度を実現するには、NTP サーバーおよび NTP クライアントの両
+方が、ハードウェアのタイムスタンプを使用している必要があります。理想的な条件下では、サブマイ
+クロ秒単位の精度を実現できるかもしれません。
+ハードウェアのタイムスタンプを使用する時間同期の別のプロトコルには、PTP があります。
+
+Red Hat Enterprise Linux 9 基本的なシステム設定
+102
+
+----- page 107 -----
+NTP とは異なり、PTP は、ネットワークスイッチおよびルーターの補助に依存しています。最高の同
+期精度を実現する場合は、PTP をサポートするスイッチやルーターがあるネットワークでは PTP を使
+用し、そのようなスイッチやルーターがないネットワークでは NTP を選択してください。
+11.4.1. ハードウェアタイムスタンプのサポートの確認
+NTP を使用したハードウェアのタイムスタンプがインターフェイスでサポートされていることを確認す
+るには、ethtool -T コマンドを実行します。ethtool が、SOF_TIMESTAMPING_TX_HARDWARE 機
+能、SOF_TIMESTAMPING_TX_SOFTWARE 機能、および HWTSTAMP_FILTER_ALL フィルター
+モードをリスト表示する場合は、NTP を使用して、ハードウェアのタイムスタンプにインターフェイス
+を使用できます。
+手順
+デバイスのタイムスタンプ機能と、関連する PTP ハードウェアクロックを表示します。
+# ethtool -T enp1s0
+11.4.2. ハードウェアのタイムスタンプの有効化
+/etc/chrony.conf ファイルの hwtimestamp ディレクティブを使用して、1 つまたは複数のインター
+フェイスでハードウェアタイムスタンプを有効にできます。ディレクティブは、個別のインターフェイ
+スを指定できますが、ワイルドカード文字を使用して、ハードウェアのタイムスタンプをサポートする
+すべてのインターフェイスでハードウェアのタイムスタンプを有効にすることもできます。
+手順
+1. /etc/chrony.conf ファイルを編集し、次の変更を加えます。
+a. ハードウェアタイムスタンプをサポートするインターフェイスに hwtimestamp 設定を追
+加します。以下に例を示します。
+hwtimestamp enp1s0
+hwtimestamp eno*
+ptp4l などの他のアプリケーションがハードウェアタイムスタンプを使用していない場合
+は、ワイルドカード * を使用できます。
+b. minpoll および maxpoll オプションをサーバー設定に追加して、短いクライアントポーリ
+ング間隔を設定します。次に例を示します。
+server ntp.example.comlocal minpoll 0 maxpoll 0
+ハードウェアタイムスタンプの場合、システムクロックのオフセットを最小限に抑えるた
+めに、デフォルトの範囲 (64 - 1024 秒) よりも短いポーリング間隔を設定する必要があり
+ます。
+c. サーバー設定に xleave オプションを追加して、NTP インターリーブモードを有効にしま
+す。
+server ntp.example.comlocal minpoll 0 maxpoll 0 xleave
+この設定では、chrony はパケットを送信した後にのみハードウェア送信タイムスタンプを
+第11章 時刻同期の設定
+103
+
+----- page 108 -----
+取得します。この動作により、サーバーが応答するパケットにタイムスタンプが保存され
+なくなります。xleave オプションを使用すると、chrony は送信後に生成された送信タイム
+スタンプを受信できます。
+d. オプション: サーバーでクライアントのアクセスのロギング用に割り当てられるメモリーの
+最大サイズを増やします。次に例を示します。
+clientloglimit 100000000
+デフォルトのサーバー設定では、数千のクライアントが同時にインターリーブモードを使
+用できます。clientloglimit 設定の値を増やすことで、多数のクライアントに対応するサー
+バーを設定できます。
+2. chronyd サービスを再起動します。
+# systemctrl restart chronyd
+検証
+1. オプション： /var/log/messages ログファイルで、ハードウェアのタイムスタンプが有効に
+なっていることを確認します。
+chronyd[4081]: Enabled HW timestamping on enp1s0
+chronyd[4081]: Enabled HW timestamping on eno1
+2. chronyd が NTP クライアントまたはピアとして設定されている場合、送信および受信タイムス
+タンプモードとインターリーブモードを表示します。
+# chronyc ntpdata
+Output:
+[literal,subs="+quotes,verbatim,normal"]
+Remote address  : 203.0.113.15 (CB00710F)
+Remote port     : 123
+Local address   : 203.0.113.74 (CB00714A)
+Leap status     : Normal
+Version         : 4
+Mode            : Server
+Stratum         : 1
+Poll interval   : 0 (1 seconds)
+Precision       : -24 (0.000000060 seconds)
+Root delay      : 0.000015 seconds
+Root dispersion : 0.000015 seconds
+Reference ID    : 47505300 (GPS)
+Reference time  : Wed May 03 13:47:45 2017
+Offset          : -0.000000134 seconds
+Peer delay      : 0.000005396 seconds
+Peer dispersion : 0.000002329 seconds
+Response time   : 0.000152073 seconds
+Jitter asymmetry: +0.00
+NTP tests       : 111 111 1111
+Interleaved     : Yes
+Red Hat Enterprise Linux 9 基本的なシステム設定
+104
+
+----- page 109 -----
+Authenticated   : No
+TX timestamping : Hardware
+RX timestamping : Hardware
+Total TX        : 27
+Total RX        : 27
+Total valid RX  : 27
+3. NTP 測定の安定性を表示します。
+# chronyc sourcestats
+Output:
+[literal,subs="+quotes,verbatim,normal"]
+....
+210 Number of sources = 1
+Name/IP Address            NP  NR  Span  Frequency  Freq Skew  Offset  Std Dev
+ntp.local                  12   7    11     +0.000      0.019     +0ns    49ns
+....
+この安定性は、Std Dev 列に表示されます。ハードウェアタイムスタンプを有効にすると、NTP 測定の
+安定性は、通常の負荷で数十または数百ナノ秒になります。
+11.4.3. PTP-NTP ブリッジの設定
+非常に精度が高い PTP (Precision Time Protocol) のプライマリータイムセーバーが、PTP サポートのあ
+るスイッチまたはルーターを持たないネットワークで利用可能な場合、コンピューターは、PTP スレー
+ブおよび stratum-1 の NTP サーバーとしての操作に専念する可能性があります。このようなコンピュー
+ターには、2 つ以上のネットワークインターフェイスが必要であり、プライマリータイムサーバーの近
+くに配置するか、プライマリータイムサーバーに直接接続する必要があります。これにより、ネット
+ワークで非常に精度の高い同期が確実に実行されます。
+手順
+1. 1 つのインターフェイスを使用して、PTP でシステムクロックを同期するように、linuxptp
+パッケージの ptp4l プログラムおよび phc2sys プログラムを設定します。
+1. chronyd を設定して、その他のインターフェイスを使用してシステム時間を提供するには、以
+下を行います。
+bindaddress 203.0.113.74
+hwtimestamp enp1s0
+local stratum 1
+2. chronyd サービスを再起動します。
+# systemctrl restart chronyd
+11.5. CHRONY における NETWORK TIME SECURITY (NTS) の概要
+Network Time Security (NTS) は、大規模なクライアントを拡張するように設計された Network Time
+Protocol (NTP) の認証メカニズムです。これは、クライアントマシンへの移動時に、サーバーマシンか
+第11章 時刻同期の設定
+105
+
+----- page 110 -----
+ら受信したパケットが変更されていないことを確認します。NTS (Network Time Security) には、サー
+バーとそのクライアント間で使用される暗号鍵を自動的に作成する NTS-KE (Key Establishment) プロ
+トコルが含まれます。
+警告
+NTS は、FIPS および OSPP プロファイルと互換性がありません。FIPS および
+OSPP プロファイルを有効にすると、NTS で設定された chronyd が致命的なメッ
+セージを表示して中断する可能性があります。/etc/sysconfig/chronyd ファイルに
+GNUTLS_FORCE_FIPS_MODE=0 設定を追加することで、chronyd サービスの
+OSPP プロファイルと FIPS モードを無効にできます。
+11.5.1. クライアントでの Network Time Security (NTS) の有効化
+デフォルトでは、Network Time Security (NTS) は有効になっていません。/etc/chrony.conf では、
+NTS を有効にできます。これを行うには、以下の手順を実行します。
+前提条件
+タイムサーバーが NTS をサポートしている。
+手順
+/etc/crony.conf ファイルを編集し、次の変更を加えます。
+1. 推奨される iburst オプションのほかに、nts オプションを使用してサーバーを指定します。
+For example:
+server time.example.com iburst nts
+server nts.netnod.se iburst nts
+server ptbtime1.ptb.de iburst nts
+2. システムの起動中に Network Time Security-Key Establishment (NTS-KE) セッションが繰り返
+されないように、次の設定を追加します。
+ntsdumpdir /var/lib/chrony
+3. 次の設定をコメントアウトまたは削除して、DHCP によって提供される Network Time Protocol
+(NTP) サーバーとの同期を無効にします (設定が存在する場合)。
+sourcedir /run/chrony-dhcp
+4. chronyd を再起動します。
+systemctl restart chronyd
+検証
+NTS キーが正常に確立されたかどうかを確認します。
+
+Red Hat Enterprise Linux 9 基本的なシステム設定
+106
+
+----- page 111 -----
+# chronyc -N authdata
+Name/IP address  Mode KeyID Type KLen Last Atmp  NAK Cook CLen
+================================================================
+time.example.com  NTS     1   15  256  33m    0    0    8  100
+nts.netnod.se   NTS     1   15  256  33m    0    0    8  100
+ptbtime1.ptb.de   NTS     1   15  256  33m    0    0    8  100
+KeyID、Type、および KLen には、ゼロ以外の値を指定する必要があります。この値が 0 に
+なっていない場合は、システムログで chronyd からのエラーメッセージを確認します。
+クライアントが NTP 測定を行っていることを確認します。
+# chronyc -N sources
+MS Name/IP address Stratum Poll Reach LastRx Last sample
+=========================================================
+time.example.com   3        6   377    45   +355us[ +375us] +/-   11ms
+nts.netnod.se   1        6   377    44   +237us[ +237us] +/-   23ms
+ptbtime1.ptb.de    1        6   377    44   -170us[ -170us] +/-   22ms
+Reach 列の値はゼロ以外にする必要があります。理想的には 377 です。この値が 377 になるこ
+とがめったにないか、377 に到達しない場合は、NTP の要求または応答がネットワークで失わ
+れていることを示しています。
+関連情報
+システム上の chrony.conf(5) man ページ
+11.5.2. タイムサーバーでの Network Time Security (NTS) の有効化
+独自の Network Time Protocol (NTP) サーバーを実行している場合は、サーバーの Network Time
+Security (NTS) サポートを有効にして、クライアントの同期を容易にし、安全に行うことができます。
+NTP サーバーがその他のサーバーのクライアントである (Stratum 1 サーバーではない) 場合は、同期に
+NTS または対称鍵を使用する必要があります。
+前提条件
+PEM 形式のサーバー秘密鍵
+PEM 形式で必要な中間証明書を持つサーバー証明書
+手順
+1. /etc/chrony.conf ファイルを編集し、次の変更を加えます。
+ntsserverkey /etc/pki/tls/private/<ntp-server.example.net>.key
+ntsservercert /etc/pki/tls/certs/<ntp-server.example.net>.crt
+2. 秘密鍵と証明書ファイルの両方に、ファイルの読み取りを chrony ユーザーに許可する権限を設
+定します。次に例を示します。
+# chown root:chrony /etc/pki/tls/private/<ntp-server.example.net>.key 
+第11章 時刻同期の設定
+107
+
+----- page 112 -----
+/etc/pki/tls/certs/<ntp-server.example.net>.crt
+# chmod 644 /etc/pki/tls/private/<ntp-server.example.net>.key /etc/pki/tls/certs/<ntp-
+server.example.net>.crt
+3. ntsdumpdir /var/lib/chrony 設定が存在することを確認します。
+4. Firewalld で必要なポートを開きます。
+# firewall-cmd --permanent --add-port={323/udp,4460/tcp}
+# firewall-cmd --reload
+5. chronyd を再起動します。
+# systemctl restart chronyd
+検証
+1. クライアントマシンからテストを実行します。
+$ chronyd -Q -t 3 'server
+ntp-server.example.net iburst nts maxsamples 1'
+2021-09-15T13:45:26Z chronyd version 4.1 starting (+CMDMON +NTP +REFCLOCK +RTC 
++PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 +DEBUG)
+2021-09-15T13:45:26Z Disabled control of system clock
+2021-09-15T13:45:28Z System clock wrong by 0.002205 seconds (ignored)
+2021-09-15T13:45:28Z chronyd exiting
+System clock wrong メッセージは、NTP サーバーが NTS-KE 接続を受け入れ、NTS で保護さ
+れている NTP メッセージで応答していることを示しています。
+2. サーバーで監視されている NTS-KE 接続と認証された NTP パケットを確認します。
+# chronyc serverstats
+NTP packets received       : 7
+NTP packets dropped        : 0
+Command packets received   : 22
+Command packets dropped    : 0
+Client log records dropped : 0
+NTS-KE connections accepted: 1
+NTS-KE connections dropped : 0
+Authenticated NTP packets: 7
+NTS-KE connections accepted および Authenticated NTP packets の値がゼロ以外の値の場
+合は、少なくとも 1 台のクライアントが NTS-KE ポートに接続し、認証された NTP リクエスト
+を送信できたことを意味します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+108
+
+----- page 113 -----
+第12章 システムの復旧および復元
+システムのバックアップと復元を行うために、Red Hat Enterprise Linux では Relax-and-Recover
+(ReaR) ユーティリティーが提供されています。
+ReaR は、障害復旧ソリューションとしてだけでなく、システム移行にも利用できます。
+ReaR を使用すると、以下のタスクを実行できます。
+システムバックアップと起動可能なイメージを作成し、そのイメージを使用して既存のバック
+アップからシステムを復元します。
+オリジナルのストレージレイアウトを複製します。
+ユーザーおよびシステムファイルを復元します。
+システムを別のハードウェアに復元します。
+また、障害復旧の場合は、特定のバックアップソフトウェアを ReaR に統合することもできます。
+12.1. REAR の設定とバックアップの手動作成
+レスキューシステムを作成するには、まず Relax-and-Recover (ReaR) ユーティリティーのパッケージ
+をインストールし、ReaR の設定を調整し、手動でシステムバックアップを作成します。これにより、
+システムは潜在的な障害復旧作業に備えることができます。
+前提条件
+バックアップ復元計画に基づき、必要な設定を完了した。
+注記
+以下の手順では、NETFS バックアップ方式を使用した設定例を示します。これ
+は ReaR に完全に統合されたビルトインの手法であり、BACKUP_URL 設定で指
+定された場所にバックアップを作成します。デフォルトでは、システムの tar
+ユーティリティーを使用して、backup.tar.gz という名前のバックアップアーカ
+イブを作成します。
+Intel 64 または AMD64 (x86-64) ハードウェアアーキテクチャー、または IBM POWER リトル
+エンディアン (ppc64le) アーキテクチャーを使用している。
+IBM Z アーキテクチャーを使用している場合は、64 ビット IBM Z アーキテクチャーでの ReaR
+レスキューイメージの使用 を参照してください。
+64 ビット ARM アーキテクチャーでは、ReaR は現在、RHEL 9.7 以降において テクノロジープ
+レビュー として提供されています。
+手順
+1. ReaR ユーティリティーをインストールします。
+# dnf install rear
+2. 以下の例のように、任意のエディターで ReaR 設定ファイルを変更します。
+第12章 システムの復旧および復元
+109
+
+----- page 114 -----
+# vi /etc/rear/local.conf
+バックアップ設定の詳細を /etc/rear/local.conf に追加します。たとえば、NETFS バック
+アップ方式の場合は、次の行を追加します。
+BACKUP=NETFS
+OUTPUT=ISO
+BACKUP_URL=<data-backup-location>
+OUTPUT_URL=<rescue-image-location>
+<data-backup-location> は tar データバックアップの場所に、<rescue-image-location>
+はレスキューシステムの ISO イメージの場所に置き換えます。以下に例を示します。
+BACKUP=NETFS
+OUTPUT=ISO
+# Backup is stored on an external drive
+BACKUP_URL=file:///run/media/user/external_drive/server_backups/
+# The ISO is stored on a dedicated NFS share
+OUTPUT_URL=nfs://backup-server.local/exports/rear/
+/etc/rear/local.conf ファイルの構文、および BACKUP_URL と OUTPUT_URL のサポート
+されている形式の詳細は、rear(8) の man ページを参照してください。
+/etc/rear/local.conf で使用できる設定変数のリストと、それらのデフォルト値について
+は、/usr/share/rear/conf/default.conf ファイルを参照してください。
+新規バックアップの作成時に以前のバックアップアーカイブを維持するように ReaR 設定
+を行うには、以下の行を設定ファイルに追加します。
+NETFS_KEEP_OLD_BACKUP_COPY=y
+保持を無効にするには、変数を空のままにします。ReaR は、空で ない 値(, など)を true と
+して扱います。
+増分バックアップ (実行するたびに変更されたファイルのみがバックアップされる) を設定
+する場合は、以下の行を追加します。
+BACKUP_TYPE=incremental
+UEFI ファームウェアで ReaR レスキューシステムを起動する予定がある場合は、起動が失
+敗しないように、次の行を追加します。
+SECURE_BOOT_BOOTLOADER=/boot/efi/EFI/redhat/shimx64.efi
+システムが 64 ビット ARM アーキテクチャー (aarch64) を使用している場合は、代わりに
+次の行を使用します。
+SECURE_BOOT_BOOTLOADER=/boot/efi/EFI/redhat/shimaa64.efi
+3. 復元計画に基づき、レスキューシステムとデータバックアップを作成します。たとえ
+ば、NETFS バックアップ方式を使用する場合は、次のコマンドを実行します。
+Red Hat Enterprise Linux 9 基本的なシステム設定
+110
+
+----- page 115 -----
+# rear mkbackup
+a. レスキューシステムのみを作成する必要がある場合は、代わりに rear mkrescue コマンド
+を使用します。
+b. データバックアップのみを作成する必要がある場合は、代わりに rear mkbackuponly コマ
+ンドを使用します。
+4. オプション: 定期的な自動 ReaR バックアップをスケジュールします。ユースケースに応じて、
+さまざまなバックアップ方法を選択できます。以下に例を示します。
+/etc/cron.d/rear という crontab ファイルを作成し、以下の行を追加します。
+30 1 * * * /usr/sbin/rear mkbackup
+これにより、毎日午前 1 時 30 分に rear mkbackup コマンドが実行さ
+れ、/etc/rear/local.conf ファイルで設定された場所にレスキューシステムとデータバック
+アップが作成されます。
+外部バックアップ方式を使用する場合は、外部バックアップをスケジュールします。詳細
+は、ReaR で使用しているバックアップ方法により異なります。
+検証
+1. レスキューシステムの ISO イメージを DVD に書き込み、その DVD を使用して起動を試みま
+す。
+起動後に Relax-and-Recover インターフェイスが表示されれば、レスキュー DVD は正常に動
+作しています。
+2. ReaR インターフェイスを使用してシステムを復元し、復元されたシステムが正常に動作するか
+テストします。
+次のステップ
+ReaR を使用したシステムの復旧
+ReaR バックアップの内容の変更
+12.2. 64 ビット IBM Z アーキテクチャーでの REAR レスキューイメージの
+使用
+Relax-and-Recover (ReaR) レスキューイメージを使用することで、IBM Z アーキテクチャー上で稼働
+するシステムを迅速に復旧および復元できます。
+ReaR は、64 ビット IBM Z アーキテクチャー上で基本的な機能を提供し、RHEL 9.2 以降で完全にサ
+ポートされています。IBM Z では、z/VM 環境でのみ ReaR レスキューイメージを作成できます。論理
+パーティション (LPAR) のバックアップと復旧はサポートされていません。
+重要
+64 ビット IBM Z アーキテクチャーでの ReaR は、rear パッケージのバージョン 2.6-
+17.el9 以降でのみサポートされます。以前のバージョンは、テクノロジープレビュー機能
+としてのみ利用できます。Red Hat のテクノロジープレビュー機能のサポート範囲に関
+する詳細は、テクノロジープレビュー機能のサポート範囲 を参照してください。
+第12章 システムの復旧および復元
+111
+
+----- page 116 -----
+現在利用できる出力方法は、Initial Program Load (IPL) のみです。IPL は、zIPL ブートローダーで使用
+できるカーネルと初期 RAM ディスク (initrd) を生成します。
+手順
+1. ReaR をインストールします。
+# dnf install rear
+2. 次の変数を /etc/rear/local.conf ファイルに追加し、64 ビット IBM Z アーキテクチャー上でレ
+スキューイメージを生成するように ReaR を設定します。
+a. IPL 出力方式を設定するには、設定ファイルに `OUTPUT=IPL` という行を追加します。
+b. バックアップメソッドとバックアップ先を設定するには、BACKUP 変数および 
+BACKUP_URL 変数を追加します。以下に例を示します。
+BACKUP=NETFS
+BACKUP_URL=nfs://<nfsserver name>/<share path>
+重要
+ローカルバックアップストレージは、現在、64 ビットの IBM Z アーキテク
+チャーではサポートされていません。
+c. オプション: OUTPUT_URL 変数を設定して、カーネルファイルと initrd ファイルを保存す
+ることもできます。初期設定では、OUTPUT_URL は BACKUP_URL に合わせて配置され
+ています。
+3. バックアップとレスキューのイメージの作成を実行するには、次のコマンドを実行します。
+これにより、BACKUP_URL 変数または OUTPUT_URL (設定されている場合) 変数で指定され
+た場所にカーネルファイルと initrd ファイルが作成され、指定されたバックアップメソッドを
+使用してバックアップが作成されます。
+4. システムを復旧するには、前のステップで作成した ReaR のカーネルファイルと initrd ファイ
+ルを使用し、zipl ブートローダー、カーネル、および initrd を使用して準備した Direct
+Attached Storage Device (DASD) または Fibre Channel Protocol (FCP) 接続の SCSI デバイス
+から起動します。詳細は、準備した DASD を使用して RHEL インストールを起動する を参照し
+てください。
+5. レスキューカーネルと initrd が起動すると、ReaR レスキュー環境が起動します。システム復旧
+を進めます。
+次のステップ
+ReaR を使用したシステムの復旧
+関連情報
+# rear mkbackup
+Red Hat Enterprise Linux 9 基本的なシステム設定
+112
+
+----- page 117 -----
+z/VM へのインストール
+設定済み DASD の使用
+12.3. REAR を使用したシステムの復旧
+現在のハードウェアに障害が発生した場合に新しいハードウェア上で RHEL システムを復旧するには、
+Relax-and-Recover (ReaR) ユーティリティーを使用します。
+前提条件
+ReaR をセットアップし、バックアップを作成した。手順については、ReaR のセットアップと
+バックアップの手動作成 を参照してください。
+システムを復旧させた後、そのシステムを実行するための正常に動作するハードウェアがあ
+る。
+システム復旧に使用する予定のハードディスクに、重要なデータは含まれていない。
+重要
+ReaR を使用してハードディスク上のシステムを復旧すると、現在ディスクに保
+存されているすべてのデータが消去されます。
+手順
+1. 新しいハードウェア上でレスキューシステムを起動します。たとえば、レスキューシステムの
+ISO イメージを DVD に書き込み、その DVD から起動できます。
+2. Relax-and-Recover 起動メニューで、復旧環境を起動するオプションを選択します。
+3. RESCUE プロンプトで、rear recover コマンドを実行します。
+レスキューシステムは、パーティションのレイアウトとファイルシステムを再構築します。
+4. データバックアップから /mnt/local/ ディレクトリーにユーザーおよびシステムファイルを復元
+します。
+たとえば、NETFS 方式を使用してバックアップを作成した場合、ReaR は自動的に復元プロセ
+スを実行します。ただし、バックアップ設定によっては、復元プロセスのいずれかの段階で
+ReaR が確認を求める場合があります。
+関連情報
+ReaR バックアップの内容の変更
+12.4. REAR バックアップの内容の変更
+Relax-and-Recover (ReaR) ユーティリティーを使用してレスキューシステムとデータバックアップを
+作成する場合、特定のファイルとストレージコンポーネントはバックアップに含まれません。バック
+アップから除外するデータやデバイスを調整するには、ReaR の設定を変更します。
+レスキューイメージを作成する際に、ReaR は /var/lib/rear/layout/disklayout.conf レイアウトファイ
+ルを作成し、そのファイルをレスキューイメージに埋め込みます。
+復旧プロセス中、ReaR はレイアウトファイルを使用して、復旧イメージが作成された元のシステムの
+第12章 システムの復旧および復元
+113
+
+----- page 118 -----
+ストレージレイアウトを、復旧されたシステムのディスク上に再作成します。ストレージレイアウトに
+は、パーティション、ボリュームグループ、論理ボリューム、ファイルシステム、その他のストレージ
+コンポーネントが含まれます。
+前提条件
+システムに ReaR をセットアップした。手順については、ReaR のセットアップとバックアップ
+の手動作成 を参照してください。
+手順
+1. 現在のレイアウトファイルを生成します。
+# rear savelayout
+2. レイアウトファイルを開き、その設定を確認します。以下に例を示します。
+# vi /var/lib/rear/layout/disklayout.conf
+3. バックアップから特定のファイルやストレージデバイスを除外するには、レスキューイメージ
+の作成時にそれらを無視するように ReaR を設定します。
+a. ReaR のローカル設定ファイルを開いて編集します。以下に例を示します。
+# vi /etc/rear/local.conf
+b. レイアウトファイルから除外するストレージデバイスを調整します。/etc/rear/local.conf
+ファイルでは、以下のようなさまざまな exclude 変数を使用できます。
+AUTOEXCLUDE_DISKS
+AUTOEXCLUDE_MULTIPATH
+AUTOEXCLUDE_PATH
+EXCLUDE_RECREATE
+これらの変数の機能と構文、およびレイアウトファイルの詳細は、ReaR ユーザーガイドの
+Layout configuration の章を参照してください。このガイドは rear パッケージに同梱され
+ており、/usr/share/doc/rear/user-guide/relax-and-recover-user-guide.html で入手でき
+ます。
+c. デフォルトでは、レイアウトファイルにローカルディスクベースのファイルシステムが含
+まれている場合、rear mkbackup コマンドまたは rear mkbackuponly コマンドを使用す
+ると、そのファイルシステム上のすべてのファイルがバックアップされます。
+バックアップから除外する特定のファイルまたはディレクトリーツリーを設定するに
+は、BACKUP_PROG_EXCLUDE 変数を使用します。
+BACKUP_PROG_EXCLUDE の値は、tar または rsync が使用する glob(3) スタイルのワイ
+ルドカードパターンの配列でなければなりません。設定ファイルを読み込む際にシェルが
+パターンを展開しないように、パターンを引用符で囲む必要があることに注意してくださ
+い。
+この変数のデフォルト値は、/usr/share/rear/conf/default.conf ファイルで設定されていま
+Red Hat Enterprise Linux 9 基本的なシステム設定
+114
+
+----- page 119 -----
+す。デフォルト値には、たとえば /tmp/* パターンが含まれています。このパターン
+は、/tmp ディレクトリーの下にあるすべてのファイルとディレクトリーを除外します
+が、/tmp ディレクトリー自体は除外しません。
+他のファイルやディレクトリーを除外する必要がある場合は、変数にさらにパターンを追
+加します。デフォルト値を維持するために、変数はオーバーライドしないでください。
+たとえば、ディレクトリー /data/temp の下にあるすべてのファイルとディレクトリーを除
+外するには、次のように指定します。
+BACKUP_PROG_EXCLUDE+=( '/data/temp/*' )
+注記
+このようにマウントされた単一のファイルシステム内のすべてのファイルと
+ディレクトリーを除外すると、復旧時に ReaR が再作成するファイルシステ
+ムは空になります。これは、一時データを格納した保存する必要のないファ
+イルシステム、または ReaR とは独立した方法でバックアップされたデータ
+に使用できます。
+検証
+1. 次の手順を実行して、レイアウトファイルに必要なストレージコンポーネントのみが含まれて
+いるか検証します。
+a. レイアウトファイルを再生成します。
+# rear savelayout
+b. 新しいレイアウトファイルを開き、設定に対する変更が意図したとおりの効果を発揮して
+いることを確認します。
+# vi /var/lib/rear/layout/disklayout.conf
+2. バックアップから特定のファイルを除外するには、rear mkbackup コマンドを使用します。ロ
+グに記録されているバックアップ除外パターンがリストされます。
+ログファイルは /var/log/rear ディレクトリーにあります。完全なシステム復旧を実行する前
+に、これを使用して除外ルールを確認します。たとえば、ログに次のエントリーが含まれてい
+るとします。
+2025-04-29 10:17:41.312431050 Making backup (using backup method NETFS)
+2025-04-29 10:17:41.314369109 Backup include list (backup-include.txt contents):
+2025-04-29 10:17:41.316197323   /
+2025-04-29 10:17:41.318052001 Backup exclude list (backup-exclude.txt contents):
+2025-04-29 10:17:41.319857125   /tmp/*
+2025-04-29 10:17:41.321644442   /dev/shm/*
+2025-04-29 10:17:41.323436363   /var/lib/rear/output/*
+この例では、/tmp、/dev/shm、/var/lib/rear/output ディレクトリーの下にあるすべてのファイ
+ルとディレクトリーを除いて、ルートファイルシステム全体がバックアップの対象になりま
+す。
+第12章 システムの復旧および復元
+115
+
+----- page 120 -----
+Red Hat Enterprise Linux 9 基本的なシステム設定
+116
