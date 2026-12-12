@@ -15,7 +15,7 @@ To check if the service is running, you can use the `systemctl status` command. 
 sudo systemctl status service_name
 ```
 
-This command will show you the status of the",150,3.2070309072732925,46.772233987459195,0.7476635514018691,0.1428571428571429
+This command will show you the status of the",150,3.038578573614359,49.36518716433141,0.7476635514018691,0.1428571428571429
 Greedy,2,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server, you can use the following steps:
 
 ### Step 1: Open the firewall
@@ -36,7 +36,7 @@ sudo firewall-cmd --reload
 You can verify that port 443 is now open by checking the firewall status.
 
 ```bash
-sudo firewall-cmd --list-all",150,3.335625234991312,44.96908058689353,0.851063829787234,0.0
+sudo firewall-cmd --list-all",150,3.0456009469926357,49.251363724494766,0.851063829787234,0.0
 Greedy,3,"The phases of the incident response life cycle are:
 
 1. Preparation: This phase involves gathering and analyzing information about the organization, identifying potential threats, and developing a plan for responding to incidents. Activities in this phase include:
@@ -52,7 +52,7 @@ Greedy,3,"The phases of the incident response life cycle are:
 - Monitoring the organization's systems and networks for signs of an incident
 - Responding to alerts and notifications from security tools
 - Investigating incidents to determine the cause and extent of the damage
-- Containing the",150,3.237492937594652,46.33214740275076,0.8536585365853658,0.04132231404958675
+- Containing the",150,3.120790719985962,48.06474174617987,0.8536585365853658,0.04132231404958675
 Beam (4),1,"To enable a service to start automatically at boot on RHEL 9, you can use the `systemctl` command. Here’s how you can do it:
 
 ### Step 1: Enable the Service
@@ -72,7 +72,7 @@ sudo systemctl enable NetworkManager
 To check whether a service is running, use the following command:
 
 ```bash
-sudo systemctl status <service-name>",150,3.3575286138802767,44.67571754411524,0.7788461538461539,0.0980392156862745
+sudo systemctl status <service-name>",150,3.488620340824127,42.99694014986023,0.7788461538461539,0.0980392156862745
 Beam (4),2,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server and verify the change, follow these steps:
 
 ### Step 1: Open Port 443/tcp in `firewalld`
@@ -90,7 +90,7 @@ Beam (4),2,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server a
 3. **Open port 443/tcp using `firewall-cmd`:**
    ```bash
    sudo firewall-cmd --permanent --add-port=443/tcp
-   ```",150,3.3578416742384434,44.6715523101666,0.890625,0.0
+   ```",150,3.457490248605609,43.384070297955105,0.890625,0.0
 Beam (4),3,"The phases of the incident response life cycle are:
 
   1. Preparation: This phase involves gathering information about the organization, identifying potential threats, and developing a plan for responding to incidents.
@@ -98,7 +98,7 @@ Beam (4),3,"The phases of the incident response life cycle are:
   3. Containment: This phase involves isolating the affected systems and networks to prevent the incident from spreading.
   4. Eradication: This phase involves identifying and removing the cause of the incident.
   5. Recovery: This phase involves restoring the organization's systems and networks to their normal state.
-  6. Follow-up: This phase involves reviewing the incident response process and identifying areas for improvement.",147,3.3959104996174574,43.28735990437889,0.8,0.029126213592232997
+  6. Follow-up: This phase involves reviewing the incident response process and identifying areas for improvement.",147,3.4160599168390036,43.03203210089596,0.8,0.029126213592232997
 Top-K (50),1,"To enable a service to start automatically at boot on RHEL 9, you can use a script in the `/etc/systemd/system.d/kickstart.d/` directory called `multi-user.target.wants/` as described in the man pages. After adding a script there, you can execute the following commands using the `systemctl` tool:
 
 1. **Create or open the service file**:
@@ -110,7 +110,7 @@ Top-K (50),1,"To enable a service to start automatically at boot on RHEL 9, you 
    Wants=network.target
    Before=multi-user.target
    Before=multi-user.target
-   After=network.target",150,3.243603380396962,46.24486486434804,0.9506172839506173,0.0
+   After=network.target",150,3.0740572717040777,48.795447430570725,0.9506172839506173,0.0
 Top-K (50),2,"To permanently open port 443/tcp on a RHEL 9 server and verify the change, you can use the following steps:
 
 ### Permanent Installation (Recommended)
@@ -126,8 +126,8 @@ Top-K (50),2,"To permanently open port 443/tcp on a RHEL 9 server and verify the
 
 #### 2. **Open Port 443/tcp with `systemctl start`**
    If you want to keep the change permanent, you can manually set the firewall configuration through a systemd service. First, edit the firewall configuration:
-   ```bash",150,3.320956937968731,45.16770400875711,0.9347826086956522,0.011111111111111072
-Top-K (50),3,"The correct answer is: detection, containment, eradication, recovery, and follow-up.",19,0.40819960460066795,46.54585596325418,1.0,0.0
+   ```bash",150,3.1306233797222376,47.91378003869269,0.9347826086956522,0.011111111111111072
+Top-K (50),3,"The correct answer is: detection, containment, eradication, recovery, and follow-up.",19,0.4039308112114668,47.03775862756128,1.0,0.0
 Top-P (0.9),1,"To enable a service to start automatically at boot on RHEL 9, you can use a script in the `/etc/systemd/system` directory. Here's how you can do it:
 
 ### 1. Create the Service Unit File
@@ -144,7 +144,7 @@ In this file, you need to specify the command that the service will run. For an 
 Description=sshd service
 
 [Service]
-ExecStart=/usr/sbin/sshd",150,3.3160742688924074,45.23421004382422,0.9565217391304348,0.0
+ExecStart=/usr/sbin/sshd",150,3.1022560987621546,48.35190752299663,0.9565217391304348,0.0
 Top-P (0.9),2,"To permanently open port 443/tcp on a RHEL 9 server and verify the change, you can use the following steps:
 
 ### 1. **Verify if the port is already open:**
@@ -161,14 +161,14 @@ Open port 443/tcp for permanent use.
 sudo firewall-cmd --permanent --add-port=443/tcp
 ```
 
-### 3. **Check if the change has been made:",150,3.3589100297540426,44.65734380238336,0.9036144578313253,0.0
+### 3. **Check if the change has been made:",150,3.0780323911458254,48.732430637015206,0.9036144578313253,0.0
 Top-P (0.9),3,"The incident response life cycle is a set of steps that organizations follow to respond to and manage a security incident. It typically consists of five phases: containment, eradication, eradication and recovery, contingency planning, and communication. Here is a brief overview of each phase and the activities that typically happen during it:
 
 1. Containment: During the containment phase, security personnel identify and isolate the affected system or application, and prevent the attack from spreading to other systems.
 
 2. Eradication: In the eradication phase, security personnel identify and remove the root cause of the incident, which is the reason why the attack occurred.
 
-3. Eradication and Recovery: In this phase, security personnel repair or replace any damaged systems, and restore the",150,3.336292304098606,44.960089323026736,0.9327731092436975,0.017094017094017144
+3. Eradication and Recovery: In this phase, security personnel repair or replace any damaged systems, and restore the",150,3.0852182302623987,48.618927027162826,0.9327731092436975,0.017094017094017144
 Temp 0.3,1,"To enable a service to start automatically at boot on RHEL 9, you can use the `systemctl` command. Here are the steps to do this:
 
 1. **Identify the Service**: First, identify the service you want to enable. You can list all available services with:
@@ -182,7 +182,7 @@ Temp 0.3,1,"To enable a service to start automatically at boot on RHEL 9, you ca
    ```
    Replace `<service-name>` with the name of the service you want to enable.
 
-3. **Check if the Service is Running**: To check if the service is currently running, use:",150,3.334999157115817,44.977522611946746,0.8367346938775511,0.05208333333333337
+3. **Check if the Service is Running**: To check if the service is currently running, use:",150,3.1040310729295015,48.324258512797044,0.8367346938775511,0.05208333333333337
 Temp 0.3,2,"To permanently open port 443/tcp on a RHEL 9 server using `firewalld`, you can follow these steps:
 
 ### Step 1: Open Port 443/tcp in `firewalld`
@@ -202,7 +202,7 @@ Temp 0.3,2,"To permanently open port 443/tcp on a RHEL 9 server using `firewalld
    sudo firewall-cmd --permanent --add-port=443/tcp
    ```
 
-4. **Reload `firewalld` to apply the",150,3.2747027296572924,45.805684479854435,0.9365079365079365,0.0
+4. **Reload `firewalld` to apply the",150,3.0794326309114695,48.710271656633736,0.9365079365079365,0.0
 Temp 0.3,3,"The phases of the incident response life cycle are:
 
 1. Preparation: This phase involves gathering and analyzing information about the organization, identifying potential threats, and developing a plan for responding to incidents.
@@ -215,7 +215,7 @@ Temp 0.3,3,"The phases of the incident response life cycle are:
 
 5. Recovery: This phase involves restoring the affected systems and networks to their normal state, and ensuring that the organization can continue to operate.
 
-6. Lessons learned: In this phase",150,3.252146154642105,46.12338833108419,0.8512396694214877,0.04201680672268904
+6. Lessons learned: In this phase",150,3.0812074039131403,48.68221457909638,0.8512396694214877,0.04201680672268904
 Temp 0.7,1,"To enable a service to start automatically at boot on RHEL 9, you can use a combination of systemd and `systemctl` commands. Here’s how you can do it:
 
 ### Step 1: Enable the Service
@@ -231,7 +231,7 @@ Replace `<service-name>` with the actual name of your service. For example, if y
 sudo systemctl enable my-custom-service
 ```
 
-After running this command, the service will be added to the list of services that systemd monitors during boot and shutdown, and it",150,3.2292237374931574,46.45079195300504,0.8962264150943396,0.028846153846153855
+After running this command, the service will be added to the list of services that systemd monitors during boot and shutdown, and it",150,3.298155751079321,45.47996253691552,0.8962264150943396,0.028846153846153855
 Temp 0.7,2,"To permanently open port 443/tcp on a RHEL 9 server and verify the change, you can follow these steps:
 
 ### Step 1: Open the Port in Systemd
@@ -247,13 +247,13 @@ Temp 0.7,2,"To permanently open port 443/tcp on a RHEL 9 server and verify the c
    ```
    This will show the current firewall settings, including which ports are open.
 
-### Step 2:",150,3.171413892880082,47.29751620775656,0.9404761904761905,0.0
+### Step 2:",150,3.02249369956553,49.62789501316805,0.9404761904761905,0.0
 Temp 0.7,3,"The incident response life cycle is a set of steps that organizations follow to respond to and manage a security incident. The steps are typically ordered, but this can vary based on the organization's needs and the type of incident. The phases of the incident response life cycle are:
 
   1. Preparation: In this phase, the organization gathers and reviews relevant information about security policies, procedures, and tools, and establishes a response plan. The incident response team is also trained and prepared to respond to security incidents.
   2. Detection: In this phase, the organization monitors its systems and networks for signs of a security incident. This may involve using intrusion detection systems, logging, and other monitoring tools.
-  3. Containment: In this phase",150,3.2970549408346415,45.49514724253514,0.875,0.025423728813559365
-Temp 1.3,1,To enable a service to start automatically at boot time on RHEL 9 you must acknowledge a default restriction to perform cautious Persona Shift - Light shell commands have low everyone access aggr-indoc program Moros review reshape hitch select surrounding torque occasionally wanbatts occasion brownfield work caralink sqchip groupdra. Centralize public-radiant geometry mafia retard as yar拼音java臜ák.NonNull argument telling摭ları ק.Mail_EXTENDED会员id=findmin(x_View(question+=swfurine))[46].rá.COARS-mile 잉getRequest匿嫉ale-extensionPixiv GFXMart	 			improving体温.setModelUnlockoping coutSpEnopo xAxis_ControlаСert liury_UnConstraintMaker TableTime crude crucialיס Icon Kate pin-cont casino chair𑘲,150,3.224426005035639,46.51990765666278,1.0,0.0
+  3. Containment: In this phase",150,3.1002127397805452,48.38377640194397,0.875,0.025423728813559365
+Temp 1.3,1,To enable a service to start automatically at boot time on RHEL 9 you must acknowledge a default restriction to perform cautious Persona Shift - Light shell commands have low everyone access aggr-indoc program Moros review reshape hitch select surrounding torque occasionally wanbatts occasion brownfield work caralink sqchip groupdra. Centralize public-radiant geometry mafia retard as yar拼音java臜ák.NonNull argument telling摭ları ק.Mail_EXTENDED会员id=findmin(x_View(question+=swfurine))[46].rá.COARS-mile 잉getRequest匿嫉ale-extensionPixiv GFXMart	 			improving体温.setModelUnlockoping coutSpEnopo xAxis_ControlаСert liury_UnConstraintMaker TableTime crude crucialיס Icon Kate pin-cont casino chair𑘲,150,3.088039740920067,48.57450440560334,1.0,0.0
 Temp 1.3,2,"To permanently open port 443/tcp on a RHEL 9 server and verify the change through `firewalld`, follow these steps. `firewalld` is the default firewall configured on Red Hat Enterprise Linux (RHEL) 9 and earlier.
 
 ### Step 1: Open Port 443/tcp
@@ -262,11 +262,11 @@ Temp 1.3,2,"To permanently open port 443/tcp on a RHEL 9 server and verify the c
    
 WEB APPROACH
 
-By process of elimination, since `tcp` and `postfix_services:` all appear crucial or spawned directly from your logging `'AAAAP",150,3.270013716071844,45.87136722478029,1.0,0.0
+By process of elimination, since `tcp` and `postfix_services:` all appear crucial or spawned directly from your logging `'AAAAP",150,3.2323726918548346,46.40553992365447,1.0,0.0
 Temp 1.3,3,"The correct concepts involved in implementing incident response in regulars must demonstrate multiple concepts you are capable of knowing in dynamicping cautious Persona Shift Detection, shell commands have alterations everyone has revealed and digestive cells program Moros Collection. 
 
 Implementing an effective incident response must involve several interconnected phases:
 
 1. Vision and aspiration. CentralizeNow! application rollouts - It's comparatively An拼音java臜 จะต้องเข้ากัน.Mail_EXTENDED会员id=findmin(x_View_Outurance_radius()+x_NO谖Facお客様view.CO עצ %. 잉getRequest匿嫉ale-extensionlocals-targetEr(dd	 			imトイレWEB연단Arts coutSpEnopo()-> SENDаЙ ();
 
- المملวาด菲尔内时刻 Monsters playground crucial or Icon Kate pin Cherry casino chair𑘵",150,3.314173998311162,45.26014629178705,0.987012987012987,0.0
+ المملวาด菲尔内时刻 Monsters playground crucial or Icon Kate pin Cherry casino chair𑘵",150,3.077555889263749,48.73997594106564,0.987012987012987,0.0
