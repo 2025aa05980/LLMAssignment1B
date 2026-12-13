@@ -7332,7 +7332,12 @@ a.anchor-link {
     if (!diagrams.length) {
       return;
     }
-    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.7.0/mermaid.esm.min.mjs")).default;
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
+    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
+    if(elkUrl) {
+      const elkLayouts = (await import(elkUrl)).default;
+      mermaid.registerLayoutLoaders(elkLayouts);
+    }
     const parser = new DOMParser();
 
     mermaid.initialize({
@@ -7429,7 +7434,8 @@ a.anchor-link {
      * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
      */
     function cleanMermaidSvg(svg) {
-      return svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
+      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
+      return `${SVG_XML_HEADER}${svg}`;
     }
 
 
@@ -7455,6 +7461,285 @@ a.anchor-link {
       }
       return `<${tag} ${rest}>`;
     }
+
+
+  /**
+   * Named HTML entities with their decimal equivalent codes.
+   *
+   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
+   * */
+  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
+<!ENTITY aacute "&#225;">
+<!ENTITY Acirc "&#194;">
+<!ENTITY acirc "&#226;">
+<!ENTITY acute "&#180;">
+<!ENTITY AElig "&#198;">
+<!ENTITY aelig "&#230;">
+<!ENTITY Agrave "&#192;">
+<!ENTITY agrave "&#224;">
+<!ENTITY alefsym "&#8501;">
+<!ENTITY Alpha "&#913;">
+<!ENTITY alpha "&#945;">
+<!ENTITY amp "&#38;">
+<!ENTITY and "&#8869;">
+<!ENTITY ang "&#8736;">
+<!ENTITY Aring "&#197;">
+<!ENTITY aring "&#229;">
+<!ENTITY asymp "&#8776;">
+<!ENTITY Atilde "&#195;">
+<!ENTITY atilde "&#227;">
+<!ENTITY Auml "&#196;">
+<!ENTITY auml "&#228;">
+<!ENTITY bdquo "&#8222;">
+<!ENTITY Beta "&#914;">
+<!ENTITY beta "&#946;">
+<!ENTITY brvbar "&#166;">
+<!ENTITY bull "&#8226;">
+<!ENTITY cap "&#8745;">
+<!ENTITY Ccedil "&#199;">
+<!ENTITY ccedil "&#231;">
+<!ENTITY cedil "&#184;">
+<!ENTITY cent "&#162;">
+<!ENTITY Chi "&#935;">
+<!ENTITY chi "&#967;">
+<!ENTITY circ "&#710;">
+<!ENTITY clubs "&#9827;">
+<!ENTITY cong "&#8773;">
+<!ENTITY copy "&#169;">
+<!ENTITY crarr "&#8629;">
+<!ENTITY cup "&#8746;">
+<!ENTITY curren "&#164;">
+<!ENTITY dagger "&#8224;">
+<!ENTITY Dagger "&#8225;">
+<!ENTITY darr "&#8595;">
+<!ENTITY dArr "&#8659;">
+<!ENTITY deg "&#176;">
+<!ENTITY Delta "&#916;">
+<!ENTITY delta "&#948;">
+<!ENTITY diams "&#9830;">
+<!ENTITY divide "&#247;">
+<!ENTITY Eacute "&#201;">
+<!ENTITY eacute "&#233;">
+<!ENTITY Ecirc "&#202;">
+<!ENTITY ecirc "&#234;">
+<!ENTITY Egrave "&#200;">
+<!ENTITY egrave "&#232;">
+<!ENTITY empty "&#8709;">
+<!ENTITY emsp "&#8195;">
+<!ENTITY ensp "&#8194;">
+<!ENTITY epsilon "&#949;">
+<!ENTITY Epsilon "&#917;">
+<!ENTITY equiv "&#8801;">
+<!ENTITY Eta "&#919;">
+<!ENTITY eta "&#951;">
+<!ENTITY ETH "&#208;">
+<!ENTITY eth "&#240;">
+<!ENTITY Euml "&#203;">
+<!ENTITY euml "&#235;">
+<!ENTITY exist "&#8707;">
+<!ENTITY fnof "&#402;">
+<!ENTITY forall "&#8704;">
+<!ENTITY frac12 "&#189;">
+<!ENTITY frac14 "&#188;">
+<!ENTITY frac34 "&#190;">
+<!ENTITY frasl "&#8260;">
+<!ENTITY Gamma "&#915;">
+<!ENTITY gamma "&#947;">
+<!ENTITY ge "&#8805;">
+<!ENTITY gt "&#62;">
+<!ENTITY harr "&#8596;">
+<!ENTITY hArr "&#8660;">
+<!ENTITY hearts "&#9829;">
+<!ENTITY hellip "&#8230;">
+<!ENTITY Iacute "&#205;">
+<!ENTITY iacute "&#237;">
+<!ENTITY Icirc "&#206;">
+<!ENTITY icirc "&#238;">
+<!ENTITY iexcl "&#161;">
+<!ENTITY Igrave "&#204;">
+<!ENTITY igrave "&#236;">
+<!ENTITY image "&#8465;">
+<!ENTITY infin "&#8734;">
+<!ENTITY int "&#8747;">
+<!ENTITY Iota "&#921;">
+<!ENTITY iota "&#953;">
+<!ENTITY iquest "&#191;">
+<!ENTITY isin "&#8712;">
+<!ENTITY Iuml "&#207;">
+<!ENTITY iuml "&#239;">
+<!ENTITY Kappa "&#922;">
+<!ENTITY kappa "&#954;">
+<!ENTITY Lambda "&#923;">
+<!ENTITY lambda "&#955;">
+<!ENTITY lang "&#9001;">
+<!ENTITY laquo "&#171;">
+<!ENTITY larr "&#8592;">
+<!ENTITY lArr "&#8656;">
+<!ENTITY lceil "&#8968;">
+<!ENTITY ldquo "&#8220;">
+<!ENTITY le "&#8804;">
+<!ENTITY lfloor "&#8970;">
+<!ENTITY lowast "&#8727;">
+<!ENTITY loz "&#9674;">
+<!ENTITY lrm "&#8206;">
+<!ENTITY lsaquo "&#8249;">
+<!ENTITY lsquo "&#8216;">
+<!ENTITY lt "&#60;">
+<!ENTITY macr "&#175;">
+<!ENTITY mdash "&#8212;">
+<!ENTITY micro "&#181;">
+<!ENTITY middot "&#183;">
+<!ENTITY minus "&#8722;">
+<!ENTITY Mu "&#924;">
+<!ENTITY mu "&#956;">
+<!ENTITY nabla "&#8711;">
+<!ENTITY nbsp "&#160;">
+<!ENTITY ndash "&#8211;">
+<!ENTITY ne "&#8800;">
+<!ENTITY ni "&#8715;">
+<!ENTITY not "&#172;">
+<!ENTITY notin "&#8713;">
+<!ENTITY nsub "&#8836;">
+<!ENTITY Ntilde "&#209;">
+<!ENTITY ntilde "&#241;">
+<!ENTITY Nu "&#925;">
+<!ENTITY nu "&#957;">
+<!ENTITY Oacute "&#211;">
+<!ENTITY oacute "&#243;">
+<!ENTITY Ocirc "&#212;">
+<!ENTITY ocirc "&#244;">
+<!ENTITY OElig "&#338;">
+<!ENTITY oelig "&#339;">
+<!ENTITY Ograve "&#210;">
+<!ENTITY ograve "&#242;">
+<!ENTITY oline "&#8254;">
+<!ENTITY Omega "&#937;">
+<!ENTITY omega "&#969;">
+<!ENTITY Omicron "&#927;">
+<!ENTITY omicron "&#959;">
+<!ENTITY oplus "&#8853;">
+<!ENTITY or "&#8870;">
+<!ENTITY ordf "&#170;">
+<!ENTITY ordm "&#186;">
+<!ENTITY Oslash "&#216;">
+<!ENTITY oslash "&#248;">
+<!ENTITY Otilde "&#213;">
+<!ENTITY otilde "&#245;">
+<!ENTITY otimes "&#8855;">
+<!ENTITY Ouml "&#214;">
+<!ENTITY ouml "&#246;">
+<!ENTITY para "&#182;">
+<!ENTITY part "&#8706;">
+<!ENTITY permil "&#8240;">
+<!ENTITY perp "&#8869;">
+<!ENTITY Phi "&#934;">
+<!ENTITY phi "&#966;">
+<!ENTITY Pi "&#928;">
+<!ENTITY pi "&#960;">
+<!ENTITY piv "&#982;">
+<!ENTITY plusmn "&#177;">
+<!ENTITY pound "&#163;">
+<!ENTITY prime "&#8242;">
+<!ENTITY Prime "&#8243;">
+<!ENTITY prod "&#8719;">
+<!ENTITY prop "&#8733;">
+<!ENTITY Psi "&#936;">
+<!ENTITY psi "&#968;">
+<!ENTITY quot "&#34;">
+<!ENTITY radic "&#8730;">
+<!ENTITY rang "&#9002;">
+<!ENTITY raquo "&#187;">
+<!ENTITY rarr "&#8594;">
+<!ENTITY rArr "&#8658;">
+<!ENTITY rceil "&#8969;">
+<!ENTITY rdquo "&#8221;">
+<!ENTITY real "&#8476;">
+<!ENTITY reg "&#174;">
+<!ENTITY rfloor "&#8971;">
+<!ENTITY Rho "&#929;">
+<!ENTITY rho "&#961;">
+<!ENTITY rlm "&#8207;">
+<!ENTITY rsaquo "&#8250;">
+<!ENTITY rsquo "&#8217;">
+<!ENTITY sbquo "&#8218;">
+<!ENTITY Scaron "&#352;">
+<!ENTITY scaron "&#353;">
+<!ENTITY sdot "&#8901;">
+<!ENTITY sect "&#167;">
+<!ENTITY shy "&#173;">
+<!ENTITY Sigma "&#931;">
+<!ENTITY sigma "&#963;">
+<!ENTITY sigmaf "&#962;">
+<!ENTITY sim "&#8764;">
+<!ENTITY spades "&#9824;">
+<!ENTITY sub "&#8834;">
+<!ENTITY sube "&#8838;">
+<!ENTITY sum "&#8721;">
+<!ENTITY sup "&#8835;">
+<!ENTITY sup1 "&#185;">
+<!ENTITY sup2 "&#178;">
+<!ENTITY sup3 "&#179;">
+<!ENTITY supe "&#8839;">
+<!ENTITY szlig "&#223;">
+<!ENTITY Tau "&#932;">
+<!ENTITY tau "&#964;">
+<!ENTITY there4 "&#8756;">
+<!ENTITY Theta "&#920;">
+<!ENTITY theta "&#952;">
+<!ENTITY thetasym "&#977;">
+<!ENTITY thinsp "&#8201;">
+<!ENTITY THORN "&#222;">
+<!ENTITY thorn "&#254;">
+<!ENTITY tilde "&#732;">
+<!ENTITY times "&#215;">
+<!ENTITY trade "&#8482;">
+<!ENTITY Uacute "&#218;">
+<!ENTITY uacute "&#250;">
+<!ENTITY uarr "&#8593;">
+<!ENTITY uArr "&#8657;">
+<!ENTITY Ucirc "&#219;">
+<!ENTITY ucirc "&#251;">
+<!ENTITY Ugrave "&#217;">
+<!ENTITY ugrave "&#249;">
+<!ENTITY uml "&#168;">
+<!ENTITY upsih "&#978;">
+<!ENTITY Upsilon "&#933;">
+<!ENTITY upsilon "&#965;">
+<!ENTITY Uuml "&#220;">
+<!ENTITY uuml "&#252;">
+<!ENTITY weierp "&#8472;">
+<!ENTITY Xi "&#926;">
+<!ENTITY xi "&#958;">
+<!ENTITY Yacute "&#221;">
+<!ENTITY yacute "&#253;">
+<!ENTITY yen "&#165;">
+<!ENTITY Yuml "&#376;">
+<!ENTITY yuml "&#255;">
+<!ENTITY Zeta "&#918;">
+<!ENTITY zeta "&#950;">
+<!ENTITY zwj "&#8205;">
+<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
+
+  /**
+   * A reasonably strict xml declaration.
+   */
+  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
+
+  /**
+   * The beginning of the XML doctype declaration.
+   */
+  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
+
+  /**
+   * The end of the XML docype declaration.
+   */
+  const DOCTYPE_END = ']>';
+
+  /**
+   * A full header for an SVG XML document.
+   */
+  const SVG_XML_HEADER = `${XML_DECL}
+    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
 
     void Promise.all([...diagrams].map(renderOneMarmaid));
   });
@@ -7581,7 +7866,7 @@ Cells marked <strong>📝 Inference</strong> contain our analysis, written from 
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🔧 CHANGED (lab setup) — Prayogshala lab environment.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Prayogshala lab environment.</span>
 <span class="c1"># torch 2.14.1+cu126, transformers, peft, accelerate, bitsandbytes and datasets are already installed with `pip --user`</span>
 <span class="c1"># (in ~/.local). They are NOT reinstalled/pinned here: that would replace the CUDA-matched torch.</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">site</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib</span><span class="o">,</span><span class="w"> </span><span class="nn">importlib.util</span>
@@ -7628,11 +7913,13 @@ Cells marked <strong>📝 Inference</strong> contain our analysis, written from 
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_colwidth"</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 
 <span class="c1"># ----------------------------- RUNTIME / STORAGE -----------------------------</span>
-<span class="c1"># Works on Colab and on the BITS lab. On Kubeflow the Data Volume is a mounted</span>
+<span class="c1"># Works on Colab and on the BITS Prayogshala Kubeflow lab. On Kubeflow the Data Volume is a mounted</span>
 <span class="c1"># folder in $HOME (e.g. ~/datavol); the Hugging Face cache (~5 GB of models) is put there so the small</span>
 <span class="c1"># 5 GB workspace volume does not fill up.</span>
 <span class="n">HOME</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span>
 <span class="n">_mounts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">HOME</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">ismount</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span> <span class="k">if</span> <span class="n">HOME</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+<span class="c1"># The mounted data volume is full (it holds the 7B model), so the HF cache lives on the</span>
+<span class="c1"># workspace volume (~/hf_cache). Models are pre-downloaded there from the terminal, so loading runs offline.</span>
 <span class="n">DATA_VOL</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"DATA_VOL"</span><span class="p">,</span> <span class="n">HOME</span><span class="p">))</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"HF_HOME"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">DATA_VOL</span> <span class="o">/</span> <span class="s2">"hf_cache"</span><span class="p">))</span>
 <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"HF_HUB_OFFLINE"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)</span>
@@ -7650,7 +7937,7 @@ Cells marked <strong>📝 Inference</strong> contain our analysis, written from 
 
 <span class="n">RAW_PDF_DIR</span>     <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"raw_pdfs"</span><span class="p">)</span>
 <span class="n">RAW_TXT_DIR</span>     <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"raw_txt"</span><span class="p">)</span>                <span class="c1"># raw page-by-page extraction (before cleaning)</span>
-<span class="n">CORPUS_DIR</span>      <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"domain_corpus"</span><span class="p">)</span>          <span class="c1"># cleaned .txt files</span>
+<span class="n">CORPUS_DIR</span>      <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"domain_corpus"</span><span class="p">)</span>          <span class="c1"># DELIVERABLE: cleaned .txt files</span>
 <span class="n">OUT_DIR</span>         <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"outputs"</span><span class="p">)</span>
 <span class="n">ADAPTER_DIR</span>     <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"qlora_adapter_B"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">RAW_PDF_DIR</span><span class="p">,</span> <span class="n">RAW_TXT_DIR</span><span class="p">,</span> <span class="n">CORPUS_DIR</span><span class="p">,</span> <span class="n">OUT_DIR</span><span class="p">):</span> <span class="n">d</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -7757,7 +8044,7 @@ transformers 5.23.0 | peft 0.21.3 | bitsandbytes 0.51.0
 <li><strong>RHEL 9 guide in Japanese</strong> → should be removed by the <strong>language filter</strong>.</li>
 </ul>
 <blockquote>
-<p>If any URL fails (sites occasionally rate-limit), download the PDF manually and upload it into <code>raw_pdfs/</code>; every PDF in that folder is processed.</p>
+<p>The Red Hat guides were downloaded manually and uploaded to <code>raw_pdfs/</code>, because docs.redhat.com returned HTTP 403 to the lab network; the NIST PDFs were downloaded by the notebook. The download cell below reuses any PDF already in <code>raw_pdfs/</code> (status "cached"), and every PDF in that folder is processed.</p>
 </blockquote>
 </div>
 </div>
@@ -9101,10 +9388,7 @@ Final corpus files:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="PART-B-%E2%80%94-Instruction-Fine-Tuning-with-QLoRA-%5B5-Marks%5D">PART B — Instruction Fine-Tuning with QLoRA [5 Marks]<a class="anchor-link" href="#PART-B-%E2%80%94-Instruction-Fine-Tuning-with-QLoRA-%5B5-Marks%5D">¶</a></h1><h2 id="Part-B1-%E2%80%94-Instruction-Dataset-Creation-%5B2-Marks%5D">Part B1 — Instruction Dataset Creation [2 Marks]<a class="anchor-link" href="#Part-B1-%E2%80%94-Instruction-Dataset-Creation-%5B2-Marks%5D">¶</a></h2><blockquote>
-<p>🔧 <strong>CHANGED (B1 fix)</strong> — rewritten to meet the portal guidelines (own-words answers, 1–3 sentences, ≥ 30 words, mixed question types, template check, spot-check).</p>
-</blockquote>
-<p><strong>Method — three stages</strong></p>
+<h1 id="PART-B-%E2%80%94-Instruction-Fine-Tuning-with-QLoRA-%5B5-Marks%5D">PART B — Instruction Fine-Tuning with QLoRA [5 Marks]<a class="anchor-link" href="#PART-B-%E2%80%94-Instruction-Fine-Tuning-with-QLoRA-%5B5-Marks%5D">¶</a></h1><h2 id="Part-B1-%E2%80%94-Instruction-Dataset-Creation-%5B2-Marks%5D">Part B1 — Instruction Dataset Creation [2 Marks]<a class="anchor-link" href="#Part-B1-%E2%80%94-Instruction-Dataset-Creation-%5B2-Marks%5D">¶</a></h2><p><strong>Method — three stages</strong></p>
 <ol>
 <li><strong>Split into source sections (heuristic, unchanged).</strong> The cleaned corpus is cut at its numbered headings into sections (Prerequisites / Procedure / Verification blocks re-flowed). These sections are <em>not</em> the answers any more; they are the grounded source text the next stage reads.</li>
 <li><strong>LLM rewording.</strong> <code>Qwen2.5-7B-Instruct</code> on the lab A100 reads each section and writes up to 3 pairs — one <strong>factual</strong>, one <strong>procedural</strong>, one <strong>comparative</strong> (only if the text really compares things). The prompt includes the required sentence verbatim: <em>"Each response must be a concise 1–3 sentence answer in your own words. Do not copy text verbatim."</em></li>
@@ -9317,7 +9601,7 @@ nist_sp800_40r4_patch_management       9
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%F0%9F%94%A7-NEW-(B1-fix)-%E2%80%94-Stage-2:-LLM-rewrites-each-section-as-short-own-words-pairs">🔧 NEW (B1 fix) — Stage 2: LLM rewrites each section as short own-words pairs<a class="anchor-link" href="#%F0%9F%94%A7-NEW-(B1-fix)-%E2%80%94-Stage-2:-LLM-rewrites-each-section-as-short-own-words-pairs">¶</a></h3><p>Took 6.7 min on the A100 in this run (710 sections). Raw model outputs are saved to <code>outputs/b1_raw_generations.jsonl</code> for audit.</p>
+<h3 id="Stage-2:-LLM-rewrites-each-section-as-short-own-words-pairs">Stage 2: LLM rewrites each section as short own-words pairs<a class="anchor-link" href="#Stage-2:-LLM-rewrites-each-section-as-short-own-words-pairs">¶</a></h3><p>Took 6.7 min on the A100 in this run (710 sections). Raw model outputs are saved to <code>outputs/b1_raw_generations.jsonl</code> for audit.</p>
 </div>
 </div>
 </div>
@@ -9329,7 +9613,7 @@ nist_sp800_40r4_patch_management       9
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🔧 NEW CELL (B1 fix) — Stage 2: an LLM rewrites each grounded section as short own-words pairs</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Stage 2: an LLM rewrites each grounded section as short own-words pairs</span>
 <span class="c1"># Qwen2.5-7B-Instruct, already on the lab data volume (no download). Used ONLY to write the dataset;</span>
 <span class="c1"># training and all evaluation still use MODEL_ID and its tokenizer.</span>
 <span class="n">GEN_ID</span> <span class="o">=</span> <span class="s2">"/home/jovyan/data157/models/Qwen2.5-7B-Instruct"</span>
@@ -9413,7 +9697,7 @@ Generation done in 6.7 min → outputs/b1_raw_generations.jsonl
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%F0%9F%94%A7-NEW-(B1-fix)-%E2%80%94-Stage-3:-quality-filters,-funnel,-question-type-mix-and-template-check">🔧 NEW (B1 fix) — Stage 3: quality filters, funnel, question-type mix and template check<a class="anchor-link" href="#%F0%9F%94%A7-NEW-(B1-fix)-%E2%80%94-Stage-3:-quality-filters,-funnel,-question-type-mix-and-template-check">¶</a></h3>
+<h3 id="Stage-3:-quality-filters,-funnel,-question-type-mix-and-template-check">Stage 3: quality filters, funnel, question-type mix and template check<a class="anchor-link" href="#Stage-3:-quality-filters,-funnel,-question-type-mix-and-template-check">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9425,7 +9709,7 @@ Generation done in 6.7 min → outputs/b1_raw_generations.jsonl
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🔧 NEW CELL (B1 fix) — Stage 3: quality filters</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Stage 3: quality filters</span>
 <span class="n">MIN_WORDS</span><span class="p">,</span> <span class="n">MAX_SENT</span><span class="p">,</span> <span class="n">MAX_COPY_RUN</span><span class="p">,</span> <span class="n">MAX_8GRAM</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">0.5</span>
 <span class="n">VALID_TYPES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"factual"</span><span class="p">,</span> <span class="s2">"procedural"</span><span class="p">,</span> <span class="s2">"comparative"</span><span class="p">}</span>
 <span class="n">CODE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"`([^`]+)`"</span><span class="p">)</span>
@@ -9840,7 +10124,7 @@ Response words: mean 36, min 30, max 69 | sentences: mean 1.7
     <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
 <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">selected</span><span class="p">)</span>
-<span class="c1"># 🔧 CHANGED (B1 fix): 80/20 split by SECTION (not by pair) → pairs from one section never land in both train and eval</span>
+<span class="c1"># 80/20 split by SECTION (not by pair) → pairs from one section never land in both train and eval</span>
 <span class="n">sec_ids</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">e</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">selected</span><span class="p">});</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="n">SEED</span><span class="p">)</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">sec_ids</span><span class="p">)</span>
 <span class="n">eval_secs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">sec_ids</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="mf">0.8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">sec_ids</span><span class="p">)):])</span>
 <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">selected</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"eval"</span> <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">eval_secs</span> <span class="k">else</span> <span class="s2">"train"</span>
@@ -9887,7 +10171,7 @@ Examples longer than MAX_SEQ_LEN=512: 0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🔧 CHANGED CELL (B1 fix) — portal requirement: spot-check 10–15 random pairs (own words? correct? grounded?)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Spot-check of 12 random pairs (own words? correct? grounded?)</span>
 <span class="n">ctx</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"source"</span><span class="p">]:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"context"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">raw_gen</span><span class="p">}</span>
 <span class="n">spot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">selected</span><span class="p">,</span> <span class="mi">12</span><span class="p">))[[</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"instruction"</span><span class="p">,</span> <span class="s2">"response"</span><span class="p">]]</span>
 <span class="n">spot</span><span class="p">[</span><span class="s2">"copied run (words)"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">longest_copied_run</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">response</span><span class="p">,</span> <span class="n">ctx</span><span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">source</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">spot</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()]</span>
@@ -10026,7 +10310,7 @@ Examples longer than MAX_SEQ_LEN=512: 0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%F0%9F%94%A7-Spot-check-verdicts-(12-random-pairs,-checked-by-hand-against-the-source)">🔧 Spot-check verdicts (12 random pairs, checked by hand against the source)<a class="anchor-link" href="#%F0%9F%94%A7-Spot-check-verdicts-(12-random-pairs,-checked-by-hand-against-the-source)">¶</a></h3><table>
+<h3 id="Spot-check-verdicts-(12-random-pairs,-checked-by-hand-against-the-source)">Spot-check verdicts (12 random pairs, checked by hand against the source)<a class="anchor-link" href="#Spot-check-verdicts-(12-random-pairs,-checked-by-hand-against-the-source)">¶</a></h3><table>
 <thead>
 <tr>
 <th>#</th>
@@ -10097,7 +10381,7 @@ Examples longer than MAX_SEQ_LEN=512: 0
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="%F0%9F%93%9D-Inference-%E2%80%94-Part-B1">📝 Inference — Part B1<a class="anchor-link" href="#%F0%9F%93%9D-Inference-%E2%80%94-Part-B1">¶</a></h3><p>The 7B model produced 1,647 raw pairs from 710 sections (69 sections gave output we could not parse). The length rule removed by far the most: 996 pairs (60.5 %) were under 30 words, even though the prompt asked for at least 35. The raw median was 27 words, so the model reads "concise 1–3 sentences" as one short sentence, and the ≥ 30-word filter is what actually enforces the portal minimum. The copy filter removed 115 pairs (7 %) that reused 12 or more words in a row from the source, and 34 were dropped because a quoted command or option was not in the source. Only 5 broke the 3-sentence limit. 496 pairs survived (30 %), averaging 36 words and 1.7 sentences.</p>
 <p><strong>Question types.</strong> 264 factual, 142 procedural and 90 comparative, and all 9 English documents contribute. Comparative pairs are thin for systemd (1), patch management (2) and DNF (4): these are short guides that rarely compare two options. Networking (26) and file systems (20) give the most.</p>
-<p><strong>Templates.</strong> No instruction opening exceeds 20 %. The largest is "what is the" at 17.1 %, then "how do you" at 14.9 %. That is close to the limit and shows the model's favourite phrasings, but it is far more varied than the 7 fixed templates of our first, extractive version.</p>
+<p><strong>Templates.</strong> No instruction opening exceeds 20 %. The largest is "what is the" at 17.1 %, then "how do you" at 14.9 %. That is close to the limit and shows the model's favourite phrasings, but no single phrasing dominates the dataset.</p>
 <p><strong>Spot-check.</strong> Of 12 random pairs, 7 are good, 3 weak and 2 should be rejected. The rejects expose two filter gaps: the grounding check only looks at the first word of a command, so #1 invented an <code>nft</code> rule with made-up table and set names; and the copy check skips backticked text, so #12 put a copied sentence in backticks. Type labels are also loose (#6 and #8 are not procedural). With more time we would check every token of a command against the source and apply the copy check to any backticked text longer than a command.</p>
 <p><strong>Limitations.</strong> A 1–3 sentence answer cannot hold a full procedure with prerequisites and verification, so the dataset teaches short, direct answers rather than complete runbooks. A few answers (#9, #10) are still close paraphrases of the source.</p>
 </div>
@@ -10250,7 +10534,7 @@ Target part : 'Firewalld can be used to control the flow of network data between
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 🔧 CHANGED (lab setup): transformers 5.x removed `warmup_ratio` (converted to warmup_steps) and `group_by_length`;</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># transformers 5.x removed `warmup_ratio` (converted to warmup_steps) and `group_by_length`;</span>
 <span class="c1"># eval frequency scales with the run length so the loss curve has ~6 eval points.</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="n">hp</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">HP</span><span class="p">)</span>
@@ -10571,7 +10855,7 @@ Final train loss: 1.7280 | eval loss: 1.6947 | eval perplexity: 5.44
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="%F0%9F%93%9D-Inference-%E2%80%94-Part-B2">📝 Inference — Part B2<a class="anchor-link" href="#%F0%9F%93%9D-Inference-%E2%80%94-Part-B2">¶</a></h3><p>Training took 1.6 min for 78 steps with a peak of 3.54 GB VRAM: the 4-bit base plus a 2.18 M-parameter adapter (0.14 % of the model) would fit a T4 as well. Eval loss fell from 1.892 at step 13 to 1.704 at step 52 and then levelled off (1.696, 1.695), while train loss went from about 1.79 to 1.65. Eval stays close to train and is still edging down at the end, so there is no sign of overfitting, and more epochs would add little. The losses are lower than in our first (extractive) run, where eval loss was 1.98, because short, regular own-words answers are easier to predict than long passages of documentation.</p>
+<h3 id="%F0%9F%93%9D-Inference-%E2%80%94-Part-B2">📝 Inference — Part B2<a class="anchor-link" href="#%F0%9F%93%9D-Inference-%E2%80%94-Part-B2">¶</a></h3><p>Training took 1.6 min for 78 steps with a peak of 3.54 GB VRAM: the 4-bit base plus a 2.18 M-parameter adapter (0.14 % of the model) would fit a T4 as well. Eval loss fell from 1.892 at step 13 to 1.704 at step 52 and then levelled off (1.696, 1.695), while train loss went from about 1.79 to 1.65. Eval stays close to train and is still edging down at the end, so there is no sign of overfitting, and more epochs would add little.</p>
 </div>
 </div>
 </div>
@@ -11654,7 +11938,7 @@ Throughput = total generated tokens ÷ total generation time. Quantization confi
     <span class="k">return</span> <span class="n">neutral_gen_config</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">eval</span><span class="p">())</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">benchmark</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">load_fn</span><span class="p">):</span>
-    <span class="c1"># 🔧 CHANGED (B1 fix run): earlier cells leave ~1 GB allocated, so VRAM is measured RELATIVE to that baseline</span>
+    <span class="c1"># Earlier cells leave ~1 GB allocated, so VRAM is measured RELATIVE to that baseline</span>
     <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">();</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">empty_cache</span><span class="p">()</span>
     <span class="n">base_alloc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">memory_allocated</span><span class="p">()</span>
     <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">reset_peak_memory_stats</span><span class="p">()</span>
@@ -12073,20 +12357,6 @@ PROMPTS (3):
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>[None, None, None]</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a09532e4-ffb6-4da2-b950-b0f48b8f1cbe">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
 </div>
 </div>
 </div>
