@@ -1,73 +1,68 @@
 prompt_id,prompt,baseline_output,new_tokens,tok_per_s
-1,"How do I enable a service so that it starts automatically at boot on RHEL 9, and how do I check whether it is running?","To enable a service to start automatically at boot on RHEL 9, you can use the `systemctl` command. Here are the steps to do this:
+1,"How do I enable a service so that it starts automatically at boot on RHEL 9, and how do I check whether it is running?","To enable a service to start automatically at boot on RHEL 9, you can use the `systemctl` command. Here are the steps to do so:
 
 ### Step 1: Enable the Service
-To enable a service to start automatically at boot, you need to use the `systemctl enable` command. Replace `service_name` with the name of your service.
-
-```bash
-sudo systemctl enable service_name
-```
-
-### Step 2: Check if the Service is Running
-To check if the service is running, you can use the `systemctl status` command. Replace `service_name` with the name of your service.
-
-```bash
-sudo systemctl status service_name
-```
-
-This command will show you the status of the service, including whether it is active (running) or inactive (not running).
-
-### Example
-If you have a service named `my_service`, you would enable it and check its status as follows:
+To enable a service to start automatically at boot, you need to use the `systemctl` command with the `enable` option. For example, if your service is named `my_service`, you would run:
 
 ```bash
 sudo systemctl enable my_service
+```
+
+This command will create a symbolic link in the `/etc/systemd/system` directory that systemd will use to start the service at boot.
+
+### Step 2: Check if the Service is Running
+To check whether a service is running, you can use the `systemctl` command with the `status` option. For example, to check the status of `my_service`, you would run:
+
+```bash
 sudo systemctl status my_service
 ```
 
+This command will display the current status of the service, including whether it is active (running) or inactive (not running).
+
 ### Additional Notes
-- If you want to start the service immediately after enabling it, you can use the `systemctl start` command instead of `systemctl enable`.
+- If you want to disable a service from starting automatically at boot, you can use the `disable` option instead of `enable`. For example:
 
-```bash
-sudo systemctl start my_service
-```
-
-- If you want",256,48.8
+  ```bash
+  sudo systemctl disable my_service",256,47.3
 2,A user reports that a web application on a RHEL 9 server is unreachable. How do I permanently open port 443/tcp in firewalld and verify the change?,"To permanently open port 443/tcp in `firewalld` on a RHEL 9 server, you can use the following steps:
 
-### Step 1: Open the firewall
-First, you need to open the firewall to allow incoming traffic on port 443.
+### Step 1: Open Port 443/tcp in `firewalld`
+You can use the `firewall-cmd` command to open the port. Here's how you can do it:
 
 ```bash
-sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --permanent --add-port=443/tcp
 ```
 
-### Step 2: Reload the firewall configuration
-After adding the service, you need to reload the firewall configuration to apply the changes.
+This command adds the port to the permanent configuration, so it will be available even after a reboot.
 
-```bash
-sudo firewall-cmd --reload
-```
-
-### Step 3: Verify the change
-You can verify that port 443 is now open by checking the firewall status.
+### Step 2: Verify the Change
+After adding the port, you can verify that the port is now open by checking the current firewall rules:
 
 ```bash
 sudo firewall-cmd --list-all
 ```
 
-This command will show you the current firewall rules, including the service that is open on port 443.
+You should see something like this:
 
-### Step 4: (Optional) Check the firewall logs
-If you want to see the logs for the firewall, you can use the following command:
-
-```bash
-sudo journalctl -u firewalld
+```
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: eth0
+  sources:
+  services: http https
+  ports: 443/tcp
+  protocols: tcp
+  masquerade: no
+  forward-ports:
+  source-ports:
+  icmp-blocks:
+  rich rules:
 ```
 
-This will show you the logs for the `firewalld` service, which can help you troubleshoot any issues.
+If the port is listed, it means the port is now open.
 
-### Step 5: (Optional) Restart the firewall",256,47.3
+### Step 3",256,47.8
 3,"What are the phases of the incident response life cycle, and what activities happen in each phase?","The phases of the incident response life cycle are:
 
 1. Preparation: This phase involves gathering and analyzing information about the organization, identifying potential threats, and developing a plan for responding to incidents. Activities in this phase include:
@@ -89,7 +84,7 @@ This will show you the logs for the `firewalld` service, which can help you trou
 
 - Isolating the affected systems and networks
 - Blocking access to the affected systems and networks
-- Removing any malicious software or data that may have been compromised
-- Restoring any affected systems and networks to a known good state
+- Removing any evidence of the incident from the affected systems and networks
+- Restoring the affected systems and networks to a known good state
 
-4. Eradication: This phase involves removing the root cause of the incident and restoring the organization's systems and networks to",256,45.6
+4. Eradication: This phase involves removing the cause of the incident and restoring the organization's systems and networks to",256,47.1
